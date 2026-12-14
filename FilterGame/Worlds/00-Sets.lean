@@ -26,7 +26,7 @@ Elementen eines Typs `α`, und `x ∈ S` sagt, dass `x` in `S` liegt. In Lean:
 ```
 S ⊆ T          -- means: ∀ x, x ∈ S → x ∈ T
 x ∈ S ∩ T      -- means: x ∈ S ∧ x ∈ T      (mem_inter_iff)
-x ∈ univ       -- always true               (mem_univ)
+x ∈ univ       -- always true, univ = {x | True}  (mem_univ)
 x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage), the preimage of V under f
 ```
 ::::
@@ -154,13 +154,41 @@ exact ⟨hS hx, hT hx⟩
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (S : Set α) : S ⊆ univ") (lemma := "subset_univ") (new := "mem_univ") (uses := "mem_univ, subset_inter, inter_subset_right, mem_inter_iff, inter_subset_left, exact, intro")
+::::leanonly (proof := "{α : Type} (x : α) : x ∈ (univ : Set α)") (lemma := "mem_univ") (new := "univ, mem_ofPred_eq, trivial") (uses := "univ, mem_ofPred_eq, trivial, subset_inter, inter_subset_right, mem_inter_iff, inter_subset_left, exact, rw")
 :::en
-*Everything.* `univ : Set α` is the set of all elements of `α`: `mem_univ x : x ∈ univ`.
+*Everything.* `univ : Set α` is the set of all elements of `α`. Lean defines it as
+`univ = {x | True}`: the `x` for which `True` holds. `rw [univ]` unfolds it, and
+`mem_ofPred_eq : (a ∈ {x | p x}) = p a` says what it means to be in such a set.
+`trivial : True` proves `True`.
 :::
 
 :::de
-*Alles.* `univ : Set α` ist die Menge aller Elemente von `α`: `mem_univ x : x ∈ univ`.
+*Alles.* `univ : Set α` ist die Menge aller Elemente von `α`. Lean definiert sie als
+`univ = {x | True}`: die `x`, für die `True` gilt. `rw [univ]` entfaltet sie, und
+`mem_ofPred_eq : (a ∈ {x | p x}) = p a` sagt, was es heißt, in so einer Menge zu liegen.
+`trivial : True` beweist `True`.
+:::
+
+:::solution
+```
+rw [univ, mem_ofPred_eq]
+exact trivial
+```
+:::
+:::solution
+```
+exact trivial
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} (S : Set α) : S ⊆ univ") (lemma := "subset_univ") (new := "") (uses := "mem_univ, subset_inter, univ, mem_ofPred_eq, trivial, exact, intro")
+:::en
+*In univ.* Every set lies in `univ`: use what you proved, `mem_univ x : x ∈ univ`.
+:::
+
+:::de
+*In univ.* Jede Menge liegt in `univ`: Nimm, was du bewiesen hast, `mem_univ x : x ∈ univ`.
 :::
 
 :::solution
@@ -171,7 +199,7 @@ exact mem_univ x
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (S T : Set α) : S ∩ T = T ∩ S") (lemma := "inter_comm") (new := "ext, Subset.antisymm") (uses := "mem_inter_iff, Subset.antisymm, subset_inter, inter_subset_right, inter_subset_left, subset_univ, Subset.trans, Subset.refl, mem_univ, apply, constructor, exact, ext, intro, rw")
+::::leanonly (proof := "{α : Type} (S T : Set α) : S ∩ T = T ∩ S") (lemma := "inter_comm") (new := "ext, Subset.antisymm") (uses := "mem_inter_iff, Subset.antisymm, subset_inter, inter_subset_right, inter_subset_left, subset_univ, mem_univ, Subset.trans, Subset.refl, apply, constructor, exact, ext, intro, rw")
 :::en
 *Two sets are equal* when they have the same elements: `ext x` leaves `x ∈ S ∩ T ↔ x ∈ T ∩ S`.
 Or with `Subset.antisymm : S ⊆ T → T ⊆ S → S = T`, and what you proved already.
