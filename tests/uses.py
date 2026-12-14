@@ -20,7 +20,7 @@ import re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 js = (root / 'FilterGame/game.js').read_text()
 tactics = set(re.findall(r"\{ name: '([^']+)', kind: 'tactic'", js)) | set(re.findall(r'\{ name: "([^"]+)", kind: \'tactic\'', js))
-theorems = set(re.findall(r"\{ name: '([^']+)', kind: '(?:rule|lemma)'", js)) | set(re.findall(r'\{ name: "([^"]+)", kind: \'(?:rule|lemma)\'', js))
+theorems = set(n.replace("\\'", "'") for n in re.findall(r"\{ name: '((?:[^'\\]|\\.)+)', kind: '(?:rule|lemma)'", js)) | set(re.findall(r'\{ name: "([^"]+)", kind: \'(?:rule|lemma)\'', js))
 EXTRA = 4
 # Not shown as extras in a world (the user, 2026-12-11: the theorems on iidSequence are no help in Hypergeometric)
 sigs = dict(re.findall(r"\{ name: '([^']+)', kind: '(?:rule|lemma)', sig: '((?:[^'\\]|\\.)*)'", js))

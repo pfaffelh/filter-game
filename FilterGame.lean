@@ -3,6 +3,11 @@ import FilterGame.Level
 import FilterGame.Worlds.«00-Sets»
 import FilterGame.Worlds.«01-Filters»
 import FilterGame.Worlds.«02-Building»
+import FilterGame.Worlds.«03-Order»
+import FilterGame.Worlds.«04-Eventually»
+import FilterGame.Worlds.«05-Map»
+import FilterGame.Worlds.«06-Continuity»
+import FilterGame.Worlds.«07-Limits»
 import FilterGame.Lexicon
 
 open Verso.Genre Manual
@@ -79,5 +84,15 @@ dein Spielstand bleibt in deinem Browser.
 {include 1 FilterGame.Worlds.«01-Filters»}
 
 {include 1 FilterGame.Worlds.«02-Building»}
+
+{include 1 FilterGame.Worlds.«03-Order»}
+
+{include 1 FilterGame.Worlds.«04-Eventually»}
+
+{include 1 FilterGame.Worlds.«05-Map»}
+
+{include 1 FilterGame.Worlds.«06-Continuity»}
+
+{include 1 FilterGame.Worlds.«07-Limits»}
 
 {include 1 FilterGame.Lexicon}

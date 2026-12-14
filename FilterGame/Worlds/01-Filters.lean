@@ -127,7 +127,7 @@ exact h x
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) {S T U : Set α} (hS : S ∈ F) (hT : T ∈ F) (h : S ∩ T ⊆ U) : U ∈ F") (new := "") (uses := "mem_of_superset, inter_mem, univ_mem, mem_ofPred_eq, Subset.antisymm, subset_univ, subset_inter, apply, exact")
+::::leanonly (proof := "{α : Type} (F : Filter α) {S T U : Set α} (hS : S ∈ F) (hT : T ∈ F) (h : S ∩ T ⊆ U) : U ∈ F") (new := "") (uses := "mem_of_superset, inter_mem, univ_mem, mem_ofPred_eq, univ_mem', Subset.antisymm, subset_univ, apply, exact")
 :::en
 *The pattern of all filter proofs:* two sets in `F`, and what holds on both.
 :::
@@ -149,7 +149,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) {S T : Set α} : S ∩ T ∈ F ↔ S ∈ F ∧ T ∈ F") (lemma := "inter_mem_iff") (new := "") (uses := "mem_of_superset, inter_subset_left, inter_subset_right, inter_mem, univ_mem, Subset.antisymm, subset_univ, mem_ofPred_eq, subset_inter, constructor, exact, intro, obtain")
+::::leanonly (proof := "{α : Type} (F : Filter α) {S T : Set α} : S ∩ T ∈ F ↔ S ∈ F ∧ T ∈ F") (lemma := "inter_mem_iff") (new := "") (uses := "mem_of_superset, inter_subset_left, inter_subset_right, inter_mem, univ_mem, univ_mem', Subset.antisymm, subset_univ, mem_ofPred_eq, constructor, exact, intro, obtain")
 :::en
 *Boss: the intersection is in `F` exactly when both sets are.*
 :::

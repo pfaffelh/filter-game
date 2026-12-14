@@ -47,6 +47,7 @@
   const DE_TITLES = {
     'The Filter Game': 'Das Filterspiel',
     'Sets': 'Mengen', 'Filters': 'Filter', 'Building Filters': 'Filter bauen', 'Lexicon': 'Lexikon',
+    'Order': 'Ordnung', 'Eventually': 'Schließlich', 'Map and Limit': 'Bild und Grenzwert', 'Continuity': 'Stetigkeit', 'Limits in ℝ': 'Grenzwerte in ℝ',
   }
   // (whole words only, the longest first: Filters is not to be replaced in Filterspiel or in Building Filters)
   const DE_RE = new RegExp('(?<![\\w])(' + Object.keys(DE_TITLES).sort((x, y) => y.length - x.length).join('|') + ')(?![\\w])', 'g')
@@ -2206,7 +2207,49 @@
     "inter_mem_cofiniteSets": "theorem inter_mem_cofiniteSets {α : Type u_1} {U V : Set α} (hU : U ∈ cofiniteSets α) (hV : V ∈ cofiniteSets α) : U ∩ V ∈ cofiniteSets α",
     "univ_mem_atTopSets": "theorem univ_mem_atTopSets : univ ∈ atTopSets",
     "atTopSets_of_superset": "theorem atTopSets_of_superset {U V : Set ℕ} (hU : U ∈ atTopSets) (hUV : U ⊆ V) : V ∈ atTopSets",
-    "inter_mem_atTopSets": "theorem inter_mem_atTopSets {U V : Set ℕ} (hU : U ∈ atTopSets) (hV : V ∈ atTopSets) : U ∩ V ∈ atTopSets"
+    "inter_mem_atTopSets": "theorem inter_mem_atTopSets {U V : Set ℕ} (hU : U ∈ atTopSets) (hV : V ∈ atTopSets) : U ∩ V ∈ atTopSets",
+    "le_def": "theorem le_def {α : Type u_1} {f g : Filter α} : f ≤ g ↔ ∀ x ∈ g, x ∈ f",
+    "mem_principal": "theorem mem_principal {α : Type u_1} {s t : Set α} : s ∈ 𝓟 t ↔ t ⊆ s",
+    "mem_top": "theorem mem_top {α : Type u_1} {s : Set α} : s ∈ ⊤ ↔ s = univ",
+    "mem_bot": "theorem mem_bot {α : Type u_1} {s : Set α} : s ∈ ⊥",
+    "mem_sup": "theorem mem_sup {α : Type u} {f g : Filter α} {s : Set α} : s ∈ f ⊔ g ↔ s ∈ f ∧ s ∈ g",
+    "eventually_iff": "theorem eventually_iff {α : Type u} {f : Filter α} {P : α → Prop} : (∀ᶠ (x : α) in f, P x) ↔ {x | P x} ∈ f",
+    "eventually_atTop": "theorem eventually_atTop {α : Type u_3} [Preorder α] [IsDirectedOrder α] {p : α → Prop} [Nonempty α] : (∀ᶠ (x : α) in atTop, p x) ↔ ∃ a, ∀ (b : α), a ≤ b → p b",
+    "mem_map": "theorem mem_map {α : Type u_1} {β : Type u_2} {f : Filter α} {m : α → β} {t : Set β} : t ∈ map m f ↔ m ⁻¹' t ∈ f",
+    "preimage_id": "theorem preimage_id {α : Type u_1} {s : Set α} : id ⁻¹' s = s",
+    "preimage_comp": "theorem preimage_comp {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : α → β} {g : β → γ} {s : Set γ} : g ∘ f ⁻¹' s = f ⁻¹' g ⁻¹' s",
+    "Tendsto": "theorem Tendsto {α : Type u_1} {β : Type u_2} (f : α → β) (l₁ : Filter α) (l₂ : Filter β) : Prop",
+    "ContinuousAt": "theorem ContinuousAt {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (x : X) : Prop",
+    "continuousAt_iff_eps_delta": "theorem continuousAt_iff_eps_delta (f : ℝ → ℝ) (x : ℝ) : ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ (y : ℝ), dist y x < δ → dist (f y) (f x) < ε",
+    "continuous_iff_continuousAt": "theorem continuous_iff_continuousAt {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} : Continuous f ↔ ∀ (x : X), ContinuousAt f x",
+    "Metric.tendsto_atTop": "theorem Metric.tendsto_atTop {α : Type u} {β : Type v} [PseudoMetricSpace α] [Nonempty β] [SemilatticeSup β] {u : β → α} {a : α} : Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε",
+    "dist_self": "theorem dist_self {α : Type u} [PseudoMetricSpace α] (x : α) : dist x x = 0",
+    "StrictMono.tendsto_atTop": "theorem StrictMono.tendsto_atTop {φ : ℕ → ℕ} (h : StrictMono φ) : Tendsto φ atTop atTop",
+    "Tendsto.prodMk_nhds": "theorem Tendsto.prodMk_nhds {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {γ : Type u_5} {x : X} {y : Y} {f : Filter γ} {mx : γ → X} {my : γ → Y} (hx : Tendsto mx f (𝓝 x)) (hy : Tendsto my f (𝓝 y)) : Tendsto (fun c => (mx c, my c)) f (𝓝 (x, y))",
+    "tendsto_add": "theorem tendsto_add {M : Type u_3} [TopologicalSpace M] [Add M] [ContinuousAdd M] {a b : M} : Tendsto (fun p => p.1 + p.2) (𝓝 (a, b)) (𝓝 (a + b))",
+    "tendsto_mul": "theorem tendsto_mul {M : Type u_3} [TopologicalSpace M] [Mul M] [ContinuousMul M] {a b : M} : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))",
+    "le_refl": "theorem le_refl {α : Type u_1} [Preorder α] (a : α) : a ≤ a",
+    "le_principal_iff": "theorem le_principal_iff {α : Type u} {s : Set α} {f : Filter α} : f ≤ 𝓟 s ↔ s ∈ f",
+    "principal_mono": "theorem principal_mono {α : Type u} {s t : Set α} : 𝓟 s ≤ 𝓟 t ↔ s ⊆ t",
+    "le_top": "theorem le_top {α : Type u} [LE α] [OrderTop α] {a : α} : a ≤ ⊤",
+    "bot_le": "theorem bot_le {α : Type u} [LE α] [OrderBot α] {a : α} : ⊥ ≤ a",
+    "le_sup_left": "theorem le_sup_left {α : Type u} [SemilatticeSup α] {a b : α} : a ≤ a ⊔ b",
+    "sup_le": "theorem sup_le {α : Type u} [SemilatticeSup α] {a b c : α} : a ≤ c → b ≤ c → a ⊔ b ≤ c",
+    "Eventually.of_forall": "theorem Eventually.of_forall {α : Type u} {p : α → Prop} {f : Filter α} (hp : ∀ (x : α), p x) : ∀ᶠ (x : α) in f, p x",
+    "Eventually.mono": "theorem Eventually.mono {α : Type u} {p q : α → Prop} {f : Filter α} (hp : ∀ᶠ (x : α) in f, p x) (hq : ∀ (x : α), p x → q x) : ∀ᶠ (x : α) in f, q x",
+    "Eventually.and": "theorem Eventually.and {α : Type u} {p q : α → Prop} {f : Filter α} : Filter.Eventually p f → Filter.Eventually q f → ∀ᶠ (x : α) in f, p x ∧ q x",
+    "map_id": "theorem map_id {α : Type u_1} {f : Filter α} : map id f = f",
+    "map_mono": "theorem map_mono {α : Type u_1} {β : Type u_2} {m : α → β} : Monotone (map m)",
+    "map_map": "theorem map_map {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : Filter α} {m : α → β} {m' : β → γ} : map m' (map m f) = map (m' ∘ m) f",
+    "tendsto_def": "theorem tendsto_def {α : Type u_1} {β : Type u_2} {f : α → β} {l₁ : Filter α} {l₂ : Filter β} : Tendsto f l₁ l₂ ↔ ∀ s ∈ l₂, f ⁻¹' s ∈ l₁",
+    "tendsto_id": "theorem tendsto_id {α : Type u_1} {x : Filter α} : Tendsto id x x",
+    "Tendsto.mono_right": "theorem Tendsto.mono_right {α : Type u_1} {β : Type u_2} {f : α → β} {x : Filter α} {y z : Filter β} (hy : Tendsto f x y) (hz : y ≤ z) : Tendsto f x z",
+    "Tendsto.comp": "theorem Tendsto.comp {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : α → β} {g : β → γ} {x : Filter α} {y : Filter β} {z : Filter γ} (hg : Tendsto g y z) (hf : Tendsto f x y) : Tendsto (g ∘ f) x z",
+    "continuousAt_id": "theorem continuousAt_id {X : Type u_1} [TopologicalSpace X] {x : X} : ContinuousAt id x",
+    "ContinuousAt.comp": "theorem ContinuousAt.comp {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : X → Y} {x : X} {g : Y → Z} (hg : ContinuousAt g (f x)) (hf : ContinuousAt f x) : ContinuousAt (g ∘ f) x",
+    "Continuous.comp": "theorem Continuous.comp {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : X → Y} {g : Y → Z} (hg : Continuous g) (hf : Continuous f) : Continuous (g ∘ f)",
+    "tendsto_const_nhds": "theorem tendsto_const_nhds {X : Type u} [TopologicalSpace X] {α : Type u_1} {x : X} {f : Filter α} : Tendsto (fun x_1 => x) f (𝓝 x)",
+    "Tendsto.add": "theorem Tendsto.add {M : Type u_1} [TopologicalSpace M] [Add M] [ContinuousAdd M] {α : Type u_2} {f g : α → M} {x : Filter α} {a b : M} (hf : Tendsto f x (𝓝 a)) (hg : Tendsto g x (𝓝 b)) : Tendsto (fun x => f x + g x) x (𝓝 (a + b))"
     }
   // LEAN_SIGS end
   // (a theorem as it is written in a proof, the same way for every one, from a review of 2026-12-11:
@@ -2338,7 +2381,52 @@
     { name: 'inter_mem_cofiniteSets', kind: 'lemma', sig: 'U ∈ cofiniteSets α → V ∈ cofiniteSets α → U ∩ V ∈ cofiniteSets α', en: 'Proved by you in Building Filters: two finite complements give a finite one.', de: 'Von dir bewiesen in „Filter bauen“: Zwei endliche Komplemente ergeben ein endliches.' },
     { name: 'univ_mem_atTopSets', kind: 'lemma', sig: 'univ ∈ atTopSets', en: 'Proved by you in Building Filters: univ holds all numbers.', de: 'Von dir bewiesen in „Filter bauen“: univ enthält alle Zahlen.' },
     { name: 'atTopSets_of_superset', kind: 'lemma', sig: 'U ∈ atTopSets → U ⊆ V → V ∈ atTopSets', en: 'Proved by you in Building Filters: larger sets hold the large numbers too.', de: 'Von dir bewiesen in „Filter bauen“: Größere Mengen enthalten die großen Zahlen auch.' },
-    { name: 'inter_mem_atTopSets', kind: 'lemma', sig: 'U ∈ atTopSets → V ∈ atTopSets → U ∩ V ∈ atTopSets', en: 'Proved by you in Building Filters: from max a c on in both.', de: 'Von dir bewiesen in „Filter bauen“: Ab max a c in beiden.' }
+    { name: 'inter_mem_atTopSets', kind: 'lemma', sig: 'U ∈ atTopSets → V ∈ atTopSets → U ∩ V ∈ atTopSets', en: 'Proved by you in Building Filters: from max a c on in both.', de: 'Von dir bewiesen in „Filter bauen“: Ab max a c in beiden.' },
+    { name: 'filter_upwards', kind: 'tactic', insert: 'filter_upwards [', sig: 'filter_upwards [h₁, h₂] with x hx₁ hx₂', en: 'For a goal ∀ᶠ x in F, Q x and h₁ : ∀ᶠ x in F, P₁ x, …: leaves the goal Q x, with hx₁ : P₁ x, … for a point x.', de: 'Für ein Ziel ∀ᶠ x in F, Q x und h₁ : ∀ᶠ x in F, P₁ x, …: lässt das Ziel Q x, mit hx₁ : P₁ x, … für einen Punkt x.' },
+    { name: 'have', kind: 'tactic', insert: 'have h := ', sig: 'have h := t', en: 'Keeps the statement of t as an assumption h.', de: 'Merkt sich die Aussage von t als Annahme h.' },
+    { name: 'le_def', kind: 'rule', sig: 'F ≤ G ↔ ∀ S ∈ G, S ∈ F', en: 'F lies below G: every set of G is a set of F.', de: 'F liegt unter G: Jede Menge von G ist eine Menge von F.' },
+    { name: 'mem_principal', kind: 'rule', sig: 'T ∈ 𝓟 S ↔ S ⊆ T', en: 'The sets of the principal filter 𝓟 S: those that contain S.', de: 'Die Mengen des Hauptfilters 𝓟 S: die, die S enthalten.' },
+    { name: 'mem_top', kind: 'rule', sig: 'S ∈ ⊤ ↔ S = univ', en: 'The largest filter ⊤ has only univ.', de: 'Der größte Filter ⊤ hat nur univ.' },
+    { name: 'mem_bot', kind: 'rule', sig: 'S ∈ ⊥', en: 'The smallest filter ⊥ has every set.', de: 'Der kleinste Filter ⊥ hat jede Menge.' },
+    { name: 'mem_sup', kind: 'rule', sig: 'S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G', en: 'The sets of the supremum: those of both.', de: 'Die Mengen des Supremums: die von beiden.' },
+    { name: 'eventually_iff', kind: 'rule', sig: '(∀ᶠ x in F, P x) ↔ {x | P x} ∈ F', en: 'Eventually P: the set where P holds is in F.', de: 'Schließlich P: Die Menge, wo P gilt, liegt in F.' },
+    { name: 'eventually_atTop', kind: 'rule', sig: '(∀ᶠ n in atTop, P n) ↔ ∃ N, ∀ n ≥ N, P n', en: 'Eventually in atTop: from some N on.', de: 'Schließlich in atTop: ab einem N.' },
+    { name: 'mem_map', kind: 'rule', sig: 'S ∈ map f F ↔ f ⁻¹\' S ∈ F', en: 'The sets of the image filter: their preimage is in F.', de: 'Die Mengen des Bildfilters: Ihr Urbild liegt in F.' },
+    { name: 'preimage_id', kind: 'rule', sig: 'id ⁻¹\' S = S', en: 'The preimage under id.', de: 'Das Urbild unter id.' },
+    { name: 'preimage_comp', kind: 'rule', sig: '(g ∘ f) ⁻¹\' S = f ⁻¹\' (g ⁻¹\' S)', en: 'The preimage under a composition.', de: 'Das Urbild unter einer Verkettung.' },
+    { name: 'Tendsto', kind: 'rule', sig: 'Tendsto f F G = (map f F ≤ G)', en: 'f maps F into G (rw [Tendsto] unfolds it).', de: 'f bildet F in G ab (rw [Tendsto] entfaltet es).' },
+    { name: 'ContinuousAt', kind: 'rule', sig: 'ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))', en: 'Continuity at x (rw [ContinuousAt] unfolds it).', de: 'Stetigkeit in x (rw [ContinuousAt] entfaltet sie).' },
+    { name: 'continuousAt_iff_eps_delta', kind: 'rule', sig: 'ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε', en: 'Continuity at x is the ε-δ statement.', de: 'Stetigkeit in x ist die ε-δ-Aussage.' },
+    { name: 'continuous_iff_continuousAt', kind: 'rule', sig: 'Continuous f ↔ ∀ x, ContinuousAt f x', en: 'Continuous: continuous at every point.', de: 'Stetig: stetig in jedem Punkt.' },
+    { name: 'Metric.tendsto_atTop', kind: 'rule', sig: 'Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε', en: 'A limit of a sequence is the ε-N statement.', de: 'Ein Grenzwert einer Folge ist die ε-N-Aussage.' },
+    { name: 'dist_self', kind: 'rule', sig: 'dist x x = 0', en: 'The distance of a point to itself.', de: 'Der Abstand eines Punkts zu sich selbst.' },
+    { name: 'StrictMono.tendsto_atTop', kind: 'rule', sig: 'StrictMono φ → Tendsto φ atTop atTop', en: 'A strictly increasing φ : ℕ → ℕ tends to infinity.', de: 'Ein streng wachsendes φ : ℕ → ℕ geht gegen unendlich.' },
+    { name: 'Tendsto.prodMk_nhds', kind: 'rule', sig: 'Tendsto u F (𝓝 a) → Tendsto v F (𝓝 b) → Tendsto (fun n => (u n, v n)) F (𝓝 (a, b))', en: 'Two limits make a limit of pairs.', de: 'Zwei Grenzwerte ergeben einen Grenzwert von Paaren.' },
+    { name: 'tendsto_add', kind: 'rule', sig: 'Tendsto (fun p => p.1 + p.2) (𝓝 (a, b)) (𝓝 (a + b))', en: '+ is continuous.', de: '+ ist stetig.' },
+    { name: 'tendsto_mul', kind: 'rule', sig: 'Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))', en: '* is continuous.', de: '* ist stetig.' },
+    { name: 'le_refl', kind: 'lemma', sig: 'F ≤ F', en: 'Proved by you in Order: every filter lies below itself.', de: 'Von dir bewiesen in „Ordnung“: Jeder Filter liegt unter sich selbst.' },
+    { name: 'le_principal_iff', kind: 'lemma', sig: 'F ≤ 𝓟 S ↔ S ∈ F', en: 'Proved by you in Order: F lies inside S exactly when S ∈ F.', de: 'Von dir bewiesen in „Ordnung“: F liegt genau dann in S, wenn S ∈ F.' },
+    { name: 'principal_mono', kind: 'lemma', sig: '𝓟 S ≤ 𝓟 T ↔ S ⊆ T', en: 'Proved by you in Order: principal filters are ordered as their sets.', de: 'Von dir bewiesen in „Ordnung“: Hauptfilter sind geordnet wie ihre Mengen.' },
+    { name: 'le_top', kind: 'lemma', sig: 'F ≤ ⊤', en: 'Proved by you in Order: ⊤ is the largest filter.', de: 'Von dir bewiesen in „Ordnung“: ⊤ ist der größte Filter.' },
+    { name: 'bot_le', kind: 'lemma', sig: '⊥ ≤ F', en: 'Proved by you in Order: ⊥ is the smallest filter.', de: 'Von dir bewiesen in „Ordnung“: ⊥ ist der kleinste Filter.' },
+    { name: 'le_sup_left', kind: 'lemma', sig: 'F ≤ F ⊔ G', en: 'Proved by you in Order: F lies below the supremum.', de: 'Von dir bewiesen in „Ordnung“: F liegt unter dem Supremum.' },
+    { name: 'sup_le', kind: 'lemma', sig: 'F ≤ H → G ≤ H → F ⊔ G ≤ H', en: 'Proved by you in Order: the supremum is the least upper bound.', de: 'Von dir bewiesen in „Ordnung“: Das Supremum ist die kleinste obere Schranke.' },
+    { name: 'Eventually.of_forall', kind: 'lemma', sig: '(∀ x, P x) → ∀ᶠ x in F, P x', en: 'Proved by you in Eventually: always, so eventually.', de: 'Von dir bewiesen in „Schließlich“: Immer, also schließlich.' },
+    { name: 'Eventually.mono', kind: 'lemma', sig: '(∀ᶠ x in F, P x) → (∀ x, P x → Q x) → ∀ᶠ x in F, Q x', en: 'Proved by you in Eventually: eventually P, and P gives Q: eventually Q.', de: 'Von dir bewiesen in „Schließlich“: Schließlich P, und aus P folgt Q: schließlich Q.' },
+    { name: 'Eventually.and', kind: 'lemma', sig: '(∀ᶠ x in F, P x) → (∀ᶠ x in F, Q x) → ∀ᶠ x in F, P x ∧ Q x', en: 'Proved by you in Eventually: eventually both.', de: 'Von dir bewiesen in „Schließlich“: Schließlich beides.' },
+    { name: 'map_id', kind: 'lemma', sig: 'map id F = F', en: 'Proved by you in Map and Limit: the image under id.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Das Bild unter id.' },
+    { name: 'map_mono', kind: 'lemma', sig: 'F ≤ G → map f F ≤ map f G', en: 'Proved by you in Map and Limit: map is monotone.', de: 'Von dir bewiesen in „Bild und Grenzwert“: map ist monoton.' },
+    { name: 'map_map', kind: 'lemma', sig: 'map g (map f F) = map (g ∘ f) F', en: 'Proved by you in Map and Limit: the image of the image.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Das Bild des Bilds.' },
+    { name: 'tendsto_def', kind: 'lemma', sig: 'Tendsto f F G ↔ ∀ S ∈ G, f ⁻¹\' S ∈ F', en: 'Proved by you in Map and Limit: the preimage of each set of G is in F.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Das Urbild jeder Menge von G liegt in F.' },
+    { name: 'tendsto_id', kind: 'lemma', sig: 'Tendsto id F F', en: 'Proved by you in Map and Limit: the identity.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Die Identität.' },
+    { name: 'Tendsto.mono_right', kind: 'lemma', sig: 'Tendsto f F G → G ≤ H → Tendsto f F H', en: 'Proved by you in Map and Limit: a larger target.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Ein größeres Ziel.' },
+    { name: 'Tendsto.comp', kind: 'lemma', sig: 'Tendsto g G H → Tendsto f F G → Tendsto (g ∘ f) F H', en: 'Proved by you in Map and Limit: limits compose.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Grenzwerte hintereinander.' },
+    { name: 'continuousAt_id', kind: 'lemma', sig: 'ContinuousAt id x', en: 'Proved by you in Continuity: id is continuous.', de: 'Von dir bewiesen in „Stetigkeit“: id ist stetig.' },
+    { name: 'ContinuousAt.comp', kind: 'lemma', sig: 'ContinuousAt g (f x) → ContinuousAt f x → ContinuousAt (g ∘ f) x', en: 'Proved by you in Continuity: the composition is continuous at x.', de: 'Von dir bewiesen in „Stetigkeit“: Die Verkettung ist stetig in x.' },
+    { name: 'Continuous.comp', kind: 'lemma', sig: 'Continuous g → Continuous f → Continuous (g ∘ f)', en: 'Proved by you in Continuity: continuous maps compose.', de: 'Von dir bewiesen in „Stetigkeit“: Verkettungen stetiger Abbildungen sind stetig.' },
+    { name: 'tendsto_const_nhds', kind: 'lemma', sig: 'Tendsto (fun n => c) atTop (𝓝 c)', en: 'Proved by you in Limits in ℝ: a constant sequence converges.', de: 'Von dir bewiesen in „Grenzwerte in ℝ“: Eine konstante Folge konvergiert.' },
+    { name: 'Tendsto.congr\'', kind: 'lemma', sig: '(∀ᶠ n in F, u n = v n) → Tendsto u F G → Tendsto v F G', en: 'Proved by you in Limits in ℝ: eventually equal maps have the same limits.', de: 'Von dir bewiesen in „Grenzwerte in ℝ“: Schließlich gleiche Abbildungen haben dieselben Grenzwerte.' },
+    { name: 'Tendsto.add', kind: 'lemma', sig: 'Tendsto u F (𝓝 a) → Tendsto v F (𝓝 b) → Tendsto (fun n => u n + v n) F (𝓝 (a + b))', en: 'Proved by you in Limits in ℝ: the limit of a sum.', de: 'Von dir bewiesen in „Grenzwerte in ℝ“: Der Grenzwert einer Summe.' }
   ]
   Object.assign(DE, {
     'without generalizing': 'ohne generalizing', Proof: 'Beweis', 'Run': 'Ausführen', 'Inventory': 'Inventar', Tactics: 'Taktiken', Theorems: 'Sätze',
@@ -2925,7 +3013,8 @@
         const term = tac === 'have' || tac === 'apply' || tac === 'exact'
         for (const arg of (term ? [inside ?? ''] : (inside ?? '').split(',')).map(a => a.replace('←', '').trim()).filter(Boolean)) {
           // (`[t + f]_c.length`, the game's falling factorial: `_c` is no name)
-          const ids = arg.replace(/\]_/g, '] ').match(/[A-Za-z_][\w.']*/g) ?? []
+          // (names in any letters: hε, hφ are names of the goal, not h)
+          const ids = arg.replace(/\]_/g, '] ').match(/[\p{L}_][\p{L}\p{N}_.'₀-₉]*/gu) ?? []
           // (the names a `fun` in the argument binds: its own, `fun s => (s.toLeft, s.toRight)`)
           const bound = new Set([...arg.matchAll(/\bfun\s+([^=:]+?)\s*(?::[^=]*)?=>/g)].flatMap(m => m[1].replace(/[()]/g, ' ').trim().split(/\s+/)))
           for (const [k, id] of ids.entries()) {
@@ -3190,6 +3279,14 @@
         case 'simp': {
           const facts = this.vars().filter(f => /^[A-Za-z]\w*'?$/.test(f.name) && isFact(f.type))
           return ask(['simp', ...facts.map(f => `simp at ${f.name}`)])
+        }
+        case 'filter_upwards': {
+          // (all assumptions ∀ᶠ … at once, and a name for each at the point: hP → hp, else hP')
+          const vs = this.vars(), ev = vs.filter(v => /^∀ᶠ/.test(v.type)), taken = new Set(vs.map(v => v.name))
+          if (!ev.length) return this.put('filter_upwards')
+          const x = this.fresh('x', 'n', 'y', 'z')
+          const ns = ev.map(v => { const l = v.name.toLowerCase(); const n = l !== v.name && !taken.has(l) ? l : v.name + "'"; taken.add(n); return n })
+          return this.put(`filter_upwards [${ev.map(v => v.name).join(', ')}] with ${x} ${ns.join(' ')}`)
         }
         case 'apply': case 'exists': return this.put(it.name + ' ')
         default: return this.put(it.insert.trim())
@@ -3763,9 +3860,8 @@
     'To prove': 'Zu zeigen', 'Fill the gap ▢ in the statement first.': 'Erst die Lücke ▢ in der Aussage füllen.', 'First, fill in the gaps in the statement.': 'Fülle zuerst die Lücken in der Aussage.', 'Fill the gaps anew': 'Lücken neu füllen',
     'what goes into ▢: choose it above': 'was in ▢ gehört: wähl es oben aus',
     'What belongs in the gap ▢?': 'Was gehört in die Lücke ▢?',
-    'Legal notice': 'Impressum', 'Provider': 'Anbieter', 'a program of Renaissance Philanthropy': 'ein Programm von Renaissance Philanthropy',
+    'Legal notice': 'Impressum', 'Provider': 'Anbieter',
     'Contact': 'Kontakt', 'Email:': 'E-Mail:', 'Web:': 'Web:',
-    'The probability game is a commissioned work for the Mathlib Initiative. © 2026 Mathlib Initiative.': 'Das Wahrscheinlichkeitsspiel ist eine Auftragsarbeit für die Mathlib Initiative. © 2026 Mathlib Initiative.',
     'Then you prove the statement as you filled it: if it is wrong, the proof will not come to an end.': 'Dann beweist du die Aussage so, wie du sie gefüllt hast: Ist sie falsch, kommt der Beweis nie ans Ende.',
     'What belongs in the gap ▢? Put it together below and take it with Run. Then you prove the statement as you filled it: if it is wrong, the proof will not come to an end.': 'Was gehört in die Lücke ▢? Setz es unten zusammen und übernimm es mit Ausführen. Dann beweist du die Aussage so, wie du sie gefüllt hast: Ist sie falsch, kommt der Beweis nie ans Ende.',
     'what goes into ▢, e.g. p': 'was in ▢ kommt, z. B. p',
@@ -4499,7 +4595,7 @@
   // drawing without putting back is a multi-stage experiment (each draw depends on the ones before). Since
   // 2026-12-07 (later) Binomial comes first, with Sequences in it; the side way in the middle column under
   // [0, 1], the user)
-  const PREDS = { 'Sets': [], 'Filters': ['Sets'], 'Building': ['Filters'] }
+  const PREDS = { 'Sets': [], 'Filters': ['Sets'], 'Building': ['Filters'], 'Order': ['Building'], 'Eventually': ['Order'], 'Map': ['Eventually'], 'Continuity': ['Map'], 'Limits': ['Continuity'] }
   // (Hypergeometric straight under Binomial since 2026-12-10, the user)
   const COLUMN = {}
   const fetched = new Set()
@@ -4558,7 +4654,7 @@
       // (the worlds before chance have no number: a sign of their own)
       const sign = /Circuits\/$/.test(w.path) ? '∧' : /Discrete\/$/.test(w.path) ? 'P' : /ENNReal\/$/.test(w.path) ? '∞' : /Unit-Interval\/$/.test(w.path) ? 'I' : '•'
       // (the worlds of chance: a sign of their own too; a two-stage tree for the stages, a ring for the coin)
-      const SIGNS = { 'Sets': '{ }', 'Filters': '𝓕', 'Building': '𝓟' }
+      const SIGNS = { 'Sets': '{ }', 'Filters': '𝓕', 'Building': '𝓟', 'Order': '≤', 'Eventually': '∀ᶠ', 'Map': '→', 'Continuity': '𝓝', 'Limits': 'ℝ' }
       const ws = slug(w)
       if (ws === 'Bernoulli') g.append(svg('circle', { cx: x, cy: y, r: r - 4, class: 'pg-map-coin' }))
       g.append(svg('text', { x, y: y + 5.5, 'text-anchor': 'middle', class: 'pg-map-n' + (/^Discrete$/.test(ws) ? ' pg-map-bf' : '') }, SIGNS[ws] ?? (/^Discrete$/.test(ws) ? 'P' : w.num || sign)))
@@ -4588,7 +4684,7 @@
     // (and who wrote it, for feedback; the user, 2026-12-12)
     const con = el('a', '', tr('Contact'))
     con.href = '#'; con.addEventListener('click', ev => { ev.preventDefault(); tipBox(tr('Contact'), [{ nodes: contactNotice(), full: true }]) })
-    legal.append('© 2026 Mathlib Initiative · ', imp, ' · ', con)
+    legal.append('© 2026 Peter Pfaffelhuber · ', imp, ' · ', con)
     box.append(legal)
     ;(toc.querySelector('.first') ?? toc).prepend(box)
     toc.classList.add('pg-has-map')
@@ -4613,17 +4709,15 @@
     })
   })()
 
-  // The legal notice (Impressum): the game is a commissioned work of the Mathlib Initiative (from its
-  // site, mathlib-initiative.org: its terms of use and its contact page)
+  // The legal notice (Impressum): the author, at the University of Freiburg (the user, 2026-12-14: no
+  // Mathlib Initiative in this game)
   const legalNotice = () => {
     const link = (href, text) => { const a = el('a', '', text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a }
     const p = (...xs) => { const e = el('p'); e.append(...xs); return e }
     return [
-      p(el('strong', '', tr('Provider')), el('br'), 'Mathlib Initiative', el('br'), tr('a program of Renaissance Philanthropy'), el('br'),
-        '160 Alewife Brook Pkwy #1212', el('br'), 'Cambridge, MA 02138-1121, USA'),
-      p(el('strong', '', tr('Contact')), el('br'), tr('Email:') + ' ', link('mailto:info@mathlib-initiative.org', 'info@mathlib-initiative.org'), el('br'),
-        tr('Web:') + ' ', link('https://mathlib-initiative.org', 'mathlib-initiative.org')),
-      p(tr('The probability game is a commissioned work for the Mathlib Initiative. © 2026 Mathlib Initiative.')),
+      p(el('strong', '', tr('Provider')), el('br'), 'Peter Pfaffelhuber', el('br'), 'Albert-Ludwigs-Universität Freiburg', el('br'),
+        'Abteilung für Mathematische Stochastik', el('br'), 'Ernst-Zermelo-Str. 1, 79104 Freiburg'),
+      p(el('strong', '', tr('Contact')), el('br'), tr('Email:') + ' ', link('mailto:Peter.pfaffelhuber@stochastik.uni-freiburg.de', 'Peter.pfaffelhuber@stochastik.uni-freiburg.de')),
     ]
   }
 

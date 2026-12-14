@@ -187,6 +187,14 @@ theorem inter_mem_atTopSets {U V : Set ℕ} (hU : U ∈ atTopSets) (hV : V ∈ a
   exact ha b (le_trans (le_max_left a c) hb)
   exact hc b (le_trans (le_max_right a c) hb)
 
+/-! ## Continuity: the bridge between `ε`-`δ` and filters (Mathlib's `Metric.continuousAt_iff`,
+with an explicit `y`) -/
+
+/-- Given: continuity at `x` is the `ε`-`δ` statement. -/
+theorem continuousAt_iff_eps_delta (f : ℝ → ℝ) (x : ℝ) :
+    ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε := by
+  exact Metric.continuousAt_iff
+
 end FilterGame
 
 open FilterGame

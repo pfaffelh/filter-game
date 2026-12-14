@@ -15,4 +15,4 @@ Main goal (the user, 2026-12-14): to see that many proofs become simpler with fi
 | 8 | Closure | `ClusterPt`, `NeBot`, `mem_closure_iff_clusterPt` | MIL 5 | MIL 5 |
 | + | Cofinite (extra) | cofinite = ⊥ on finite types, = atTop on ℕ, ≠ on ℤ, not principal | FM S3 | not principal |
 
-Done (2026-12-14): worlds 0–2.
+Done (2026-12-14): worlds 0–7 (Order 8, Eventually 9, Map and Limit 7, Continuity 6, Limits in ℝ 7 levels). Open: 8 Closure (optional), Cofinite (extra).
