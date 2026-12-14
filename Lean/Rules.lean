@@ -114,7 +114,7 @@ variable {α : Type*}
 /-- The sets that contain `X`: they make the principal filter `𝓟 X`. -/
 def principalSets (X : Set α) : Set (Set α) := {t | X ⊆ t}
 
-/-- Given: what `t ∈ principalSets X` means. -/
+/-- Given: what `t ∈ 𝓟ˢ X` means. -/
 theorem mem_principalSets {X t : Set α} : t ∈ principalSets X ↔ X ⊆ t := Iff.rfl
 
 theorem univ_mem_principalSets (X : Set α) : univ ∈ principalSets X := by
@@ -134,7 +134,7 @@ theorem inter_mem_principalSets {X U V : Set α} (hU : U ∈ principalSets X) (h
 /-- The sets whose complement is finite: they make the cofinite filter. -/
 def cofiniteSets (α : Type*) : Set (Set α) := {s | sᶜ.Finite}
 
-/-- Given: what `s ∈ cofiniteSets α` means. -/
+/-- Given: what `s ∈ cofiniteˢ α` means. -/
 theorem mem_cofiniteSets {s : Set α} : s ∈ cofiniteSets α ↔ sᶜ.Finite := Iff.rfl
 
 theorem univ_mem_cofiniteSets : (univ : Set α) ∈ cofiniteSets α := by
@@ -159,7 +159,7 @@ end build
 /-- The sets of natural numbers that contain everything from some `a` on: they make `atTop`. -/
 def atTopSets : Set (Set ℕ) := {s | ∃ a, ∀ b, a ≤ b → b ∈ s}
 
-/-- Given: what `s ∈ atTopSets` means. -/
+/-- Given: what `s ∈ atTopˢ` means. -/
 theorem mem_atTopSets {s : Set ℕ} : s ∈ atTopSets ↔ ∃ a, ∀ b, a ≤ b → b ∈ s := Iff.rfl
 
 theorem univ_mem_atTopSets : univ ∈ atTopSets := by
@@ -186,6 +186,12 @@ theorem inter_mem_atTopSets {U V : Set ℕ} (hU : U ∈ atTopSets) (hV : V ∈ a
   constructor
   exact ha b (le_trans (le_max_left a c) hb)
   exact hc b (le_trans (le_max_right a c) hb)
+
+/-! The game writes the three sets of sets as Mathlib's filters with a `ˢ` ("the sets of"):
+`𝓟ˢ X`, `cofiniteˢ α`, `atTopˢ`. (Mathlib's `𝓟 X`, `cofinite`, `atTop` are the finished filters.) -/
+notation:max "𝓟ˢ " X:max => principalSets X
+notation:max "cofiniteˢ " α:max => cofiniteSets α
+notation "atTopˢ" => atTopSets
 
 /-! ## Continuity: the bridge between `ε`-`δ` and filters (Mathlib's `Metric.continuousAt_iff`,
 with an explicit `y`) -/

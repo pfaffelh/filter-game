@@ -2034,6 +2034,8 @@
   // the same list rules for rw; a name with ↓ is a simproc of Lean, always there; these are in simp even
   // in the level that brings them: the user 2026-12-14, simp for the bookkeeping)
   const SIMP_WORLD = {}
+  // (the game's notation for the sets of sets of Building Filters: words, but no names to refuse)
+  const NOTATION_WORDS = new Set(['𝓟ˢ', 'cofiniteˢ', 'atTopˢ'])
   const SIMP_ITEMS = ['mem_inter_iff', 'mem_preimage', 'mem_univ', 'mem_principalSets', 'mem_cofiniteSets', 'mem_atTopSets', 'compl_univ', 'compl_inter']
   // (and_self, and_true, true_and: a review of 2026-12-11 had `True ∧ True` left over after simp, with
   // neither constructor nor trivial at hand; Lean's simp closes it)
@@ -2187,9 +2189,9 @@
     "inter_mem": "theorem inter_mem {α : Type u_1} {f : Filter α} {s t : Set α} (hs : s ∈ f) (ht : t ∈ f) : s ∩ t ∈ f",
     "inter_mem_iff": "theorem inter_mem_iff {α : Type u} {f : Filter α} {s t : Set α} : s ∩ t ∈ f ↔ s ∈ f ∧ t ∈ f",
     "principalSets": "theorem principalSets {α : Type u_1} (X : Set α) : Set (Set α)",
-    "mem_principalSets": "theorem mem_principalSets {α : Type u_1} {X t : Set α} : t ∈ principalSets X ↔ X ⊆ t",
-    "mem_cofiniteSets": "theorem mem_cofiniteSets {α : Type u_1} {s : Set α} : s ∈ cofiniteSets α ↔ sᶜ.Finite",
-    "mem_atTopSets": "theorem mem_atTopSets {s : Set ℕ} : s ∈ atTopSets ↔ ∃ a, ∀ (b : ℕ), a ≤ b → b ∈ s",
+    "mem_principalSets": "theorem mem_principalSets {α : Type u_1} {X t : Set α} : t ∈ 𝓟ˢ X ↔ X ⊆ t",
+    "mem_cofiniteSets": "theorem mem_cofiniteSets {α : Type u_1} {s : Set α} : s ∈ cofiniteˢ α ↔ sᶜ.Finite",
+    "mem_atTopSets": "theorem mem_atTopSets {s : Set ℕ} : s ∈ atTopˢ ↔ ∃ a, ∀ (b : ℕ), a ≤ b → b ∈ s",
     "compl_univ": "theorem compl_univ {α : Type u_1} : univᶜ = ∅",
     "finite_empty": "theorem finite_empty {α : Type u} : ∅.Finite",
     "Finite.subset": "theorem Finite.subset {α : Type u} {s : Set α} (hs : s.Finite) {t : Set α} (ht : t ⊆ s) : t.Finite",
@@ -2199,15 +2201,15 @@
     "le_max_left": "theorem le_max_left {α : Type u_1} [LinearOrder α] (a b : α) : a ≤ max a b",
     "le_max_right": "theorem le_max_right {α : Type u_1} [LinearOrder α] (a b : α) : b ≤ max a b",
     "le_trans": "theorem le_trans {α : Type u_1} [Preorder α] {a b c : α} : a ≤ b → b ≤ c → a ≤ c",
-    "univ_mem_principalSets": "theorem univ_mem_principalSets {α : Type u_1} (X : Set α) : univ ∈ principalSets X",
-    "principalSets_of_superset": "theorem principalSets_of_superset {α : Type u_1} {X U V : Set α} (hU : U ∈ principalSets X) (hUV : U ⊆ V) : V ∈ principalSets X",
-    "inter_mem_principalSets": "theorem inter_mem_principalSets {α : Type u_1} {X U V : Set α} (hU : U ∈ principalSets X) (hV : V ∈ principalSets X) : U ∩ V ∈ principalSets X",
-    "univ_mem_cofiniteSets": "theorem univ_mem_cofiniteSets {α : Type u_1} : univ ∈ cofiniteSets α",
-    "cofiniteSets_of_superset": "theorem cofiniteSets_of_superset {α : Type u_1} {U V : Set α} (hU : U ∈ cofiniteSets α) (hUV : U ⊆ V) : V ∈ cofiniteSets α",
-    "inter_mem_cofiniteSets": "theorem inter_mem_cofiniteSets {α : Type u_1} {U V : Set α} (hU : U ∈ cofiniteSets α) (hV : V ∈ cofiniteSets α) : U ∩ V ∈ cofiniteSets α",
-    "univ_mem_atTopSets": "theorem univ_mem_atTopSets : univ ∈ atTopSets",
-    "atTopSets_of_superset": "theorem atTopSets_of_superset {U V : Set ℕ} (hU : U ∈ atTopSets) (hUV : U ⊆ V) : V ∈ atTopSets",
-    "inter_mem_atTopSets": "theorem inter_mem_atTopSets {U V : Set ℕ} (hU : U ∈ atTopSets) (hV : V ∈ atTopSets) : U ∩ V ∈ atTopSets",
+    "univ_mem_principalSets": "theorem univ_mem_principalSets {α : Type u_1} (X : Set α) : univ ∈ 𝓟ˢ X",
+    "principalSets_of_superset": "theorem principalSets_of_superset {α : Type u_1} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hUV : U ⊆ V) : V ∈ 𝓟ˢ X",
+    "inter_mem_principalSets": "theorem inter_mem_principalSets {α : Type u_1} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hV : V ∈ 𝓟ˢ X) : U ∩ V ∈ 𝓟ˢ X",
+    "univ_mem_cofiniteSets": "theorem univ_mem_cofiniteSets {α : Type u_1} : univ ∈ cofiniteˢ α",
+    "cofiniteSets_of_superset": "theorem cofiniteSets_of_superset {α : Type u_1} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hUV : U ⊆ V) : V ∈ cofiniteˢ α",
+    "inter_mem_cofiniteSets": "theorem inter_mem_cofiniteSets {α : Type u_1} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hV : V ∈ cofiniteˢ α) : U ∩ V ∈ cofiniteˢ α",
+    "univ_mem_atTopSets": "theorem univ_mem_atTopSets : univ ∈ atTopˢ",
+    "atTopSets_of_superset": "theorem atTopSets_of_superset {U V : Set ℕ} (hU : U ∈ atTopˢ) (hUV : U ⊆ V) : V ∈ atTopˢ",
+    "inter_mem_atTopSets": "theorem inter_mem_atTopSets {U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ",
     "le_def": "theorem le_def {α : Type u_1} {f g : Filter α} : f ≤ g ↔ ∀ x ∈ g, x ∈ f",
     "mem_principal": "theorem mem_principal {α : Type u_1} {s t : Set α} : s ∈ 𝓟 t ↔ t ⊆ s",
     "mem_top": "theorem mem_top {α : Type u_1} {s : Set α} : s ∈ ⊤ ↔ s = univ",
@@ -2360,10 +2362,10 @@
     { name: 'inter_mem', kind: 'rule', sig: 'S ∈ F → T ∈ F → S ∩ T ∈ F', en: 'A filter contains the intersection of two of its sets (the third property).', de: 'Ein Filter enthält den Schnitt zweier seiner Mengen (die dritte Eigenschaft).' },
     { name: 'univ_mem\'', kind: 'lemma', sig: '(∀ x, x ∈ S) → S ∈ F', en: 'Proved by you in Filters: a set that holds every element is in the filter.', de: 'Von dir bewiesen in „Filter“: Eine Menge, die jedes Element enthält, liegt im Filter.' },
     { name: 'inter_mem_iff', kind: 'lemma', sig: 'S ∩ T ∈ F ↔ S ∈ F ∧ T ∈ F', en: 'Proved by you in Filters: the intersection is in F exactly when both sets are.', de: 'Von dir bewiesen in „Filter“: Der Schnitt liegt genau dann in F, wenn beide Mengen es tun.' },
-    { name: 'principalSets', kind: 'rule', sig: 'principalSets X : Set (Set α)', en: 'The sets that contain X.', de: 'Die Mengen, die X enthalten.' },
-    { name: 'mem_principalSets', kind: 'rule', sig: 't ∈ principalSets X ↔ X ⊆ t', en: 'What it means to be in principalSets X.', de: 'Was es heißt, in principalSets X zu liegen.' },
-    { name: 'mem_cofiniteSets', kind: 'rule', sig: 's ∈ cofiniteSets α ↔ sᶜ.Finite', en: 'What it means to be in cofiniteSets α: a finite complement.', de: 'Was es heißt, in cofiniteSets α zu liegen: ein endliches Komplement.' },
-    { name: 'mem_atTopSets', kind: 'rule', sig: 's ∈ atTopSets ↔ ∃ a, ∀ b, a ≤ b → b ∈ s', en: 'What it means to be in atTopSets: everything from some a on.', de: 'Was es heißt, in atTopSets zu liegen: alles ab einem a.' },
+    { name: 'principalSets', kind: 'rule', aka: '𝓟ˢ', sig: '𝓟ˢ X : Set (Set α)', en: 'The sets that contain X, written 𝓟ˢ X.', de: 'Die Mengen, die X enthalten, geschrieben 𝓟ˢ X.' },
+    { name: 'mem_principalSets', kind: 'rule', sig: 't ∈ 𝓟ˢ X ↔ X ⊆ t', en: 'What it means to be in 𝓟ˢ X.', de: 'Was es heißt, in 𝓟ˢ X zu liegen.' },
+    { name: 'mem_cofiniteSets', kind: 'rule', sig: 's ∈ cofiniteˢ α ↔ sᶜ.Finite', en: 'What it means to be in cofiniteˢ α: a finite complement.', de: 'Was es heißt, in cofiniteˢ α zu liegen: ein endliches Komplement.' },
+    { name: 'mem_atTopSets', kind: 'rule', sig: 's ∈ atTopˢ ↔ ∃ a, ∀ b, a ≤ b → b ∈ s', en: 'What it means to be in atTopˢ: everything from some a on.', de: 'Was es heißt, in atTopˢ zu liegen: alles ab einem a.' },
     { name: 'compl_univ', kind: 'rule', sig: 'univᶜ = ∅', en: 'The complement of everything is empty.', de: 'Das Komplement von allem ist leer.' },
     { name: 'finite_empty', kind: 'rule', sig: '∅.Finite', en: 'The empty set is finite.', de: 'Die leere Menge ist endlich.' },
     { name: 'Finite.subset', kind: 'rule', sig: 'S.Finite → T ⊆ S → T.Finite', en: 'A subset of a finite set is finite.', de: 'Eine Teilmenge einer endlichen Menge ist endlich.' },
@@ -2373,15 +2375,15 @@
     { name: 'le_max_left', kind: 'rule', sig: 'le_max_left a b : a ≤ max a b', en: 'The maximum is at least the left number.', de: 'Das Maximum ist mindestens die linke Zahl.' },
     { name: 'le_max_right', kind: 'rule', sig: 'le_max_right a b : b ≤ max a b', en: 'The maximum is at least the right number.', de: 'Das Maximum ist mindestens die rechte Zahl.' },
     { name: 'le_trans', kind: 'rule', sig: 'a ≤ b → b ≤ c → a ≤ c', en: '≤ is transitive.', de: '≤ ist transitiv.' },
-    { name: 'univ_mem_principalSets', kind: 'lemma', sig: 'univ ∈ principalSets X', en: 'Proved by you in Building Filters: univ contains X.', de: 'Von dir bewiesen in „Filter bauen“: univ enthält X.' },
-    { name: 'principalSets_of_superset', kind: 'lemma', sig: 'U ∈ principalSets X → U ⊆ V → V ∈ principalSets X', en: 'Proved by you in Building Filters: larger sets contain X too.', de: 'Von dir bewiesen in „Filter bauen“: Größere Mengen enthalten X auch.' },
-    { name: 'inter_mem_principalSets', kind: 'lemma', sig: 'U ∈ principalSets X → V ∈ principalSets X → U ∩ V ∈ principalSets X', en: 'Proved by you in Building Filters: the intersection contains X too.', de: 'Von dir bewiesen in „Filter bauen“: Der Schnitt enthält X auch.' },
-    { name: 'univ_mem_cofiniteSets', kind: 'lemma', sig: 'univ ∈ cofiniteSets α', en: 'Proved by you in Building Filters: the complement of univ is finite.', de: 'Von dir bewiesen in „Filter bauen“: Das Komplement von univ ist endlich.' },
-    { name: 'cofiniteSets_of_superset', kind: 'lemma', sig: 'U ∈ cofiniteSets α → U ⊆ V → V ∈ cofiniteSets α', en: 'Proved by you in Building Filters: a larger set has a smaller complement.', de: 'Von dir bewiesen in „Filter bauen“: Eine größere Menge hat ein kleineres Komplement.' },
-    { name: 'inter_mem_cofiniteSets', kind: 'lemma', sig: 'U ∈ cofiniteSets α → V ∈ cofiniteSets α → U ∩ V ∈ cofiniteSets α', en: 'Proved by you in Building Filters: two finite complements give a finite one.', de: 'Von dir bewiesen in „Filter bauen“: Zwei endliche Komplemente ergeben ein endliches.' },
-    { name: 'univ_mem_atTopSets', kind: 'lemma', sig: 'univ ∈ atTopSets', en: 'Proved by you in Building Filters: univ holds all numbers.', de: 'Von dir bewiesen in „Filter bauen“: univ enthält alle Zahlen.' },
-    { name: 'atTopSets_of_superset', kind: 'lemma', sig: 'U ∈ atTopSets → U ⊆ V → V ∈ atTopSets', en: 'Proved by you in Building Filters: larger sets hold the large numbers too.', de: 'Von dir bewiesen in „Filter bauen“: Größere Mengen enthalten die großen Zahlen auch.' },
-    { name: 'inter_mem_atTopSets', kind: 'lemma', sig: 'U ∈ atTopSets → V ∈ atTopSets → U ∩ V ∈ atTopSets', en: 'Proved by you in Building Filters: from max a c on in both.', de: 'Von dir bewiesen in „Filter bauen“: Ab max a c in beiden.' },
+    { name: 'univ_mem_principalSets', kind: 'lemma', sig: 'univ ∈ 𝓟ˢ X', en: 'Proved by you in Building Filters: univ contains X.', de: 'Von dir bewiesen in „Filter bauen“: univ enthält X.' },
+    { name: 'principalSets_of_superset', kind: 'lemma', sig: 'U ∈ 𝓟ˢ X → U ⊆ V → V ∈ 𝓟ˢ X', en: 'Proved by you in Building Filters: larger sets contain X too.', de: 'Von dir bewiesen in „Filter bauen“: Größere Mengen enthalten X auch.' },
+    { name: 'inter_mem_principalSets', kind: 'lemma', sig: 'U ∈ 𝓟ˢ X → V ∈ 𝓟ˢ X → U ∩ V ∈ 𝓟ˢ X', en: 'Proved by you in Building Filters: the intersection contains X too.', de: 'Von dir bewiesen in „Filter bauen“: Der Schnitt enthält X auch.' },
+    { name: 'univ_mem_cofiniteSets', kind: 'lemma', sig: 'univ ∈ cofiniteˢ α', en: 'Proved by you in Building Filters: the complement of univ is finite.', de: 'Von dir bewiesen in „Filter bauen“: Das Komplement von univ ist endlich.' },
+    { name: 'cofiniteSets_of_superset', kind: 'lemma', sig: 'U ∈ cofiniteˢ α → U ⊆ V → V ∈ cofiniteˢ α', en: 'Proved by you in Building Filters: a larger set has a smaller complement.', de: 'Von dir bewiesen in „Filter bauen“: Eine größere Menge hat ein kleineres Komplement.' },
+    { name: 'inter_mem_cofiniteSets', kind: 'lemma', sig: 'U ∈ cofiniteˢ α → V ∈ cofiniteˢ α → U ∩ V ∈ cofiniteˢ α', en: 'Proved by you in Building Filters: two finite complements give a finite one.', de: 'Von dir bewiesen in „Filter bauen“: Zwei endliche Komplemente ergeben ein endliches.' },
+    { name: 'univ_mem_atTopSets', kind: 'lemma', sig: 'univ ∈ atTopˢ', en: 'Proved by you in Building Filters: univ holds all numbers.', de: 'Von dir bewiesen in „Filter bauen“: univ enthält alle Zahlen.' },
+    { name: 'atTopSets_of_superset', kind: 'lemma', sig: 'U ∈ atTopˢ → U ⊆ V → V ∈ atTopˢ', en: 'Proved by you in Building Filters: larger sets hold the large numbers too.', de: 'Von dir bewiesen in „Filter bauen“: Größere Mengen enthalten die großen Zahlen auch.' },
+    { name: 'inter_mem_atTopSets', kind: 'lemma', sig: 'U ∈ atTopˢ → V ∈ atTopˢ → U ∩ V ∈ atTopˢ', en: 'Proved by you in Building Filters: from max a c on in both.', de: 'Von dir bewiesen in „Filter bauen“: Ab max a c in beiden.' },
     { name: 'filter_upwards', kind: 'tactic', insert: 'filter_upwards [', sig: 'filter_upwards [h₁, h₂] with x hx₁ hx₂', en: 'For a goal ∀ᶠ x in F, Q x and h₁ : ∀ᶠ x in F, P₁ x, …: leaves the goal Q x, with hx₁ : P₁ x, … for a point x.', de: 'Für ein Ziel ∀ᶠ x in F, Q x und h₁ : ∀ᶠ x in F, P₁ x, …: lässt das Ziel Q x, mit hx₁ : P₁ x, … für einen Punkt x.' },
     { name: 'have', kind: 'tactic', insert: 'have h := ', sig: 'have h := t', en: 'Keeps the statement of t as an assumption h.', de: 'Merkt sich die Aussage von t als Annahme h.' },
     { name: 'le_def', kind: 'rule', sig: 'F ≤ G ↔ ∀ S ∈ G, S ∈ F', en: 'F lies below G: every set of G is a set of F.', de: 'F liegt unter G: Jede Menge von G ist eine Menge von F.' },
@@ -3018,7 +3020,7 @@
           // (the names a `fun` in the argument binds: its own, `fun s => (s.toLeft, s.toRight)`)
           const bound = new Set([...arg.matchAll(/\bfun\s+([^=:]+?)\s*(?::[^=]*)?=>/g)].flatMap(m => m[1].replace(/[()]/g, ' ').trim().split(/\s+/)))
           for (const [k, id] of ids.entries()) {
-            let it = INVENTORY.find(i => i.name === id)
+            let it = INVENTORY.find(i => i.name === id || i.aka === id)
             // (`Nat.cast_ne_zero.mpr`, `h.trans`: a theorem of the inventory, with what Lean's dot makes of it)
             for (let ps = id.split('.'), j = ps.length - 1; !it && j > 0; j--) it = INVENTORY.find(i => i.name === ps.slice(0, j).join('.') && i.kind !== 'tactic')
             const name = it ? it.name : id
@@ -3027,7 +3029,7 @@
             if (it && it.kind !== 'tactic' && !this.available(it)) return tr(this.without.has(name) ? '{x} is taken away in this level: it would give the answer away.'
               : this.inventory.has(name) ? '{x} you have, but this level does not offer it: its inventory shows only what fits here.' : '{x} is not unlocked yet.', { x: name })
             // (`x.toNat` with a local x is the player's own: the name before the first dot counts)
-            if (!it && !local.has(id) && !local.has(id.split('.')[0]) && !bound.has(id.split('.')[0]) && id !== '_' && (k === 0 || /[._]/.test(id))) return tr('{x} is not in your inventory.', { x: id })
+            if (!it && !NOTATION_WORDS.has(id) && !local.has(id) && !local.has(id.split('.')[0]) && !bound.has(id.split('.')[0]) && id !== '_' && (k === 0 || /[._]/.test(id))) return tr('{x} is not in your inventory.', { x: id })
           }
         }
       }
