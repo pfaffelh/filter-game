@@ -48,17 +48,19 @@
     'The Filter Game': 'Das Filterspiel',
     'Sets': 'Mengen', 'Filters': 'Filter', 'Building Filters': 'Filter bauen', 'Lexicon': 'Lexikon',
   }
+  // (whole words only, the longest first: Filters is not to be replaced in Filterspiel or in Building Filters)
+  const DE_RE = new RegExp('(?<![\\w])(' + Object.keys(DE_TITLES).sort((x, y) => y.length - x.length).join('|') + ')(?![\\w])', 'g')
+  const deTitles = t => t.replace(DE_RE, m => DE_TITLES[m])
   function translatePage() {
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       if (n.parentElement?.closest('.pg-level, .pg-lang')) continue
-      if (LANG === 'de')
-        for (const [en, de] of Object.entries(DE_TITLES)) if (n.nodeValue.includes(en)) n.nodeValue = n.nodeValue.replace(en, de)
+      if (LANG === 'de') n.nodeValue = deTitles(n.nodeValue)
       // The worlds are numbered anyway (1. …): "1. World 1: One Coin" is shown as "1. One Coin".
       n.nodeValue = n.nodeValue.replace(/(World|Welt) \d+: /g, '')
     }
     if (LANG === 'de') {
-      for (const [en, de] of Object.entries(DE_TITLES)) document.title = document.title.replace(en, de.replace('\u00AD', ''))
+      document.title = deTitles(document.title).replace('\u00AD', '')
       document.querySelectorAll('input[placeholder="Search..."]').forEach(i => { i.placeholder = 'Suchen …' })
     }
   }
