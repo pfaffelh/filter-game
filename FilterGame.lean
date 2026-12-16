@@ -18,7 +18,7 @@ open FilterGame
 #doc (Manual) "The Filter Game" =>
 
 %%%
-authors := ["Peter Pfaffelhuber"]
+authors := []
 %%%
 
 :::en
