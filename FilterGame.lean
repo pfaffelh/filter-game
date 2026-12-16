@@ -34,18 +34,6 @@ welche und siehst, wie Beweise über Grenzwerte und Stetigkeit mit ihnen kurz we
 :::
 
 :::en
-*How to play.* Each world is a row of short levels. You prove in Lean, line by line, by tapping tactics
-and theorems of your inventory or by typing them. Lean checks every line, and what you have proved
-goes into your inventory for the levels to come.
-:::
-
-:::de
-*So spielst du.* Jede Welt ist eine Reihe kurzer Level. Du beweist in Lean, Zeile für Zeile: Du
-tippst Taktiken und Sätze aus deinem Inventar an oder schreibst sie. Lean prüft jede Zeile, und was
-du bewiesen hast, kommt in dein Inventar für die nächsten Level.
-:::
-
-:::en
 *Prerequisites.* The basic tactics of Lean (`intro`, `exact`, `apply`, `rw`, `constructor`,
 `obtain`), as in the Natural Number Game or the Probability Game.
 :::
