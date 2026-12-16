@@ -28,6 +28,8 @@ mkdir -p $L/sites
 rm -rf $N/_out/html-multi && (cd $N && lake exe filtergame > /dev/null)
 rm -rf $L/sites/fg.new && cp -r $N/_out/html-multi $L/sites/fg.new && cp -r $N/FilterGame/img $L/sites/fg.new/img
 rm -rf $L/sites/fg.old && { [ -d $L/sites/fg ] && mv $L/sites/fg $L/sites/fg.old || true; } && mv $L/sites/fg.new $L/sites/fg && rm -rf $L/sites/fg.old
+# (the sitemap of the whole site, with the pages of this game: the probability game's server/sitemap.py)
+[ -f $L/probability-game/server/sitemap.py ] && python3 $L/probability-game/server/sitemap.py $L/sites || true
 (cd $N && sha256sum Lean/*.lean) > $L/fg-allowed.txt
 rm -rf $L/fg-contexts && mkdir -p $L/fg-contexts
 for f in $N/Lean/*.lean; do cp "$f" "$L/fg-contexts/$(sha256sum "$f" | cut -c1-16).lean"; done
