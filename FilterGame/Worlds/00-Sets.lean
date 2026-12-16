@@ -27,7 +27,8 @@ Elementen eines Typs `α`, und `x ∈ S` sagt, dass `x` in `S` liegt. In Lean:
 S ⊆ T          -- means: ∀ x, x ∈ S → x ∈ T
 x ∈ S ∩ T      -- means: x ∈ S ∧ x ∈ T      (mem_inter_iff)
 x ∈ univ       -- always true, univ = {x | True}  (mem_univ)
-x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage), the preimage of V under f
+x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage)
+               -- f ⁻¹' V is the preimage of V under f
 ```
 ::::
 

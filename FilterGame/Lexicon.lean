@@ -105,7 +105,8 @@ Elementen eines Typs `α`, und `x ∈ S` sagt, dass `x` in `S` liegt. In Lean:
 S ⊆ T          -- means: ∀ x, x ∈ S → x ∈ T
 x ∈ S ∩ T      -- means: x ∈ S ∧ x ∈ T      (mem_inter_iff)
 x ∈ univ       -- always true, univ = {x | True}  (mem_univ)
-x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage), the preimage of V under f
+x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage)
+               -- f ⁻¹' V is the preimage of V under f
 ```
 
 :::en
@@ -304,9 +305,12 @@ Filter mit einem `ˢ` für „die Mengen von“: `𝓟ˢ X`, `cofiniteˢ α`, `a
 :::
 
 ```
-def principalSets (X : Set α) : Set (Set α) := {t | X ⊆ t}    -- written 𝓟ˢ X
-def cofiniteSets (α : Type*) : Set (Set α) := {s | sᶜ.Finite}  -- written cofiniteˢ α
-def atTopSets : Set (Set ℕ) := {s | ∃ a, ∀ b, a ≤ b → b ∈ s}    -- written atTopˢ
+-- written 𝓟ˢ X
+def principalSets (X : Set α) : Set (Set α) := {t | X ⊆ t}
+-- written cofiniteˢ α
+def cofiniteSets (α : Type*) : Set (Set α) := {s | sᶜ.Finite}
+-- written atTopˢ
+def atTopSets : Set (Set ℕ) := {s | ∃ a, ∀ b, a ≤ b → b ∈ s}
 -- what membership means (given):
 mem_principalSets : t ∈ 𝓟ˢ X ↔ X ⊆ t
 mem_cofiniteSets  : s ∈ cofiniteˢ α ↔ sᶜ.Finite
@@ -692,9 +696,11 @@ Zuerst die Verkettung wie üblich, mit `ε` und `δ`; dann mit Filtern. In Lean 
 :::
 
 ```
-ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))      -- rw [ContinuousAt] unfolds it
+-- rw [ContinuousAt] unfolds it
+ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))
 continuousAt_iff_eps_delta :
-  ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε
+  ContinuousAt f x ↔
+    ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε
 continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 ```
 
@@ -765,7 +771,8 @@ Grenzwertsätze jonglieren mit `ε`, `N` und `max`; mit Filtern sind es Verkettu
 :::
 
 ```
-Metric.tendsto_atTop : Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε
+Metric.tendsto_atTop :
+  Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε
 ```
 
 :::en

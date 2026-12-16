@@ -30,9 +30,12 @@ Filter mit einem `ˢ` für „die Mengen von“: `𝓟ˢ X`, `cofiniteˢ α`, `a
 :::
 
 ```
-def principalSets (X : Set α) : Set (Set α) := {t | X ⊆ t}    -- written 𝓟ˢ X
-def cofiniteSets (α : Type*) : Set (Set α) := {s | sᶜ.Finite}  -- written cofiniteˢ α
-def atTopSets : Set (Set ℕ) := {s | ∃ a, ∀ b, a ≤ b → b ∈ s}    -- written atTopˢ
+-- written 𝓟ˢ X
+def principalSets (X : Set α) : Set (Set α) := {t | X ⊆ t}
+-- written cofiniteˢ α
+def cofiniteSets (α : Type*) : Set (Set α) := {s | sᶜ.Finite}
+-- written atTopˢ
+def atTopSets : Set (Set ℕ) := {s | ∃ a, ∀ b, a ≤ b → b ∈ s}
 -- what membership means (given):
 mem_principalSets : t ∈ 𝓟ˢ X ↔ X ⊆ t
 mem_cofiniteSets  : s ∈ cofiniteˢ α ↔ sᶜ.Finite

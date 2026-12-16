@@ -26,9 +26,11 @@ Zuerst die Verkettung wie üblich, mit `ε` und `δ`; dann mit Filtern. In Lean 
 :::
 
 ```
-ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))      -- rw [ContinuousAt] unfolds it
+-- rw [ContinuousAt] unfolds it
+ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))
 continuousAt_iff_eps_delta :
-  ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε
+  ContinuousAt f x ↔
+    ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε
 continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 ```
 ::::

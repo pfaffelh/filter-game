@@ -24,7 +24,8 @@ Grenzwertsätze jonglieren mit `ε`, `N` und `max`; mit Filtern sind es Verkettu
 :::
 
 ```
-Metric.tendsto_atTop : Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε
+Metric.tendsto_atTop :
+  Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε
 ```
 ::::
 
