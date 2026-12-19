@@ -2174,6 +2174,8 @@
   let HOVER = null
   function hoverShow(chip, sig, text) {
     hoverHide()
+    // (a choice bubble is open: it stays on top, no statement box over it, the user 2026-12-19)
+    if ([...document.querySelectorAll('.pg-chip-pop')].some(p => p.isConnected && p.offsetParent)) return
     HOVER = document.createElement('div'); HOVER.className = 'pg-chip-peek pg-chip-hover'
     const c = document.createElement('code'); c.className = 'pg-inv-sig'; c.textContent = sig
     const d = document.createElement('div'); d.textContent = text ?? ''
@@ -3263,6 +3265,10 @@
             next: ['true', 'false'].map(v => ({ text: `cases ${x.name} ${v}`, label: v })) }))
           if (fs.length) { this.choice = { from: it.name, options: [...pick.map(o => ({ text: o, label: o.startsWith('obtain ') ? o : o.replace(/^cases /, '') })), ...fs] }; return this.render() }
           const lab = o => o.startsWith('obtain ') ? o : o.replace(/^cases /, '')
+          // (a name in the input first, with its key, then the chip: that one, without a question; a player
+          // who tapped n and then cases, 2026-12-19)
+          const typed = pick.find(o => o === `cases ${v.trim()}`)
+          if (typed) return this.put(typed)
           return pick.length ? ask(pick, lab) : this.nothing(tr('No variable in this goal to split with cases.'))
         }
         case "induction'": {
@@ -3284,6 +3290,8 @@
           const bases = [...nats.map(x => [x, `induction' ${x} with ${x} ih`]),
             ...this.vars().filter(x => /^List\b/.test(x.type)).map(x => [x.name, `induction' ${x.name} with ${this.fresh('y', 'a', 'b')} ${x.name} ih`])]
           if (!bases.length) return this.nothing(tr('No natural number or list in this goal for induction.'))
+          // (a name in the input first, then the chip: only that one, as in cases)
+          { const b = bases.find(([x]) => x === v.trim()); if (b) { this.input.value = this.typed = ''; bases.splice(0, bases.length, b) } }
           const second = ([x, base]) => with_(base, x).map(o => ({ text: o, label: o === base ? tr('without generalizing') : o.slice(base.length + 1) }))
           if (bases.length === 1) { const opts = second(bases[0]); if (opts.length === 1) return this.put(opts[0].text); this.choice = { from: it.name, options: opts }; return this.render() }
           this.choice = { from: it.name, options: bases.map(b => { const opts = second(b); return opts.length > 1 ? { label: b[0], text: b[1], next: opts } : { label: b[0], text: b[1] } }) }
@@ -3368,7 +3376,8 @@
       if (k < 0) return null
       const body = s.slice(k + 3), eq = topSplit(body, '=') ?? topSplit(body, '↔')
       if (!eq) return null
-      const from = back ? eq[1] : eq[0]
+      // (`[n]_k`: the k after `]_` is there too, the user)
+      const from = (back ? eq[1] : eq[0]).replace(/\]_/g, '] ')
       const word = x => new RegExp(`(?<![\\w'.₀-₉])${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w'₀-₉])`)
       const missing = a => !a.prop && !word(a.name).test(from)
       const last = args.reduce((j, a, i) => missing(a) ? i : j, -1)
@@ -3487,14 +3496,15 @@
       // is a statement, not a thing such as `P : Measure Bool`)
       if (ways.some(([k]) => k === 'rw')) {
         const facts = this.vars().filter(v => usable(v.name) && isFact(v.type))
-        ways.splice(1, 0, ...facts.map(f => [`rw at ${f.name}`, x => `rw [${x}] at ${f.name}`]))
+        // (and backwards, rw [← h] at h2, right after each, the user; not at the tapped fact itself)
+        ways.splice(1, 0, ...facts.filter(f => f.name !== n).flatMap(f => [[`rw at ${f.name}`, x => `rw [${x}] at ${f.name}`], [`rw ← at ${f.name}`, x => `rw [← ${x}] at ${f.name}`]]))
       }
       // (and simp [x] at h, right after simp [x], the same way)
       { const j = ways.findIndex(([k]) => k === 'simp')
         if (j >= 0) ways.splice(j + 1, 0, ...this.vars().filter(v => usable(v.name) && isFact(v.type)).map(f => [`simp at ${f.name}`, x => `simp [${x}] at ${f.name}`])) }
       // (first the tactic, then, for a theorem about a distribution, which one)
       const opt = ([label, make]) => {
-        const nm = /^(rw|simp_rw)\b/.test(label) ? fill(/ ←$/.test(label)) : names
+        const nm = /^(rw|simp_rw)\b/.test(label) ? fill(/ ←(\s|$)/.test(label)) : names
         return nm.length > 1 ? { label, next: nm.map(x => ({ label: x, text: make(x) })) } : { label, text: make(nm[0]) }
       }
       if (ways.length > 1) { this.choice = { from: n, options: ways.map(opt) }; return this.render() }
@@ -3506,6 +3516,7 @@
     // the choice of a tapped theorem or fact, right at it: rw, apply, exact, …
     choicePop() {
       if (this.diagFor !== this.choice) { this.diagFor = this.choice; this.diagN = 0 }
+      hoverHide()
       const pop = el('span', 'pg-chip-pop')
       for (const o of this.choice.options) {
         const c = el('button', 'pg-chip pg-chip-choice', o.label); c.type = 'button'; c.title = o.text
@@ -3852,13 +3863,11 @@
             const pop = this.choicePop(); pop.classList.add('pg-chip-pop-above'); group.append(pop)
             requestAnimationFrame(() => {
               pop.style.left = `${Math.max(0, Math.min(b.offsetLeft, group.clientWidth - pop.offsetWidth))}px`
-              pop.style.top = `${b.offsetTop - pop.offsetHeight - 4}px`
-              // (no room above it in the scrolled inventory, as right under the input on a phone: below
-              // it; and then scrolled into view, so that the choice is always seen)
+              // (below the item: the items are mostly high up, and above them the bubble went out of view, the
+              // user 2026-12-19; then scrolled into view, so that the choice is always seen)
+              pop.style.top = `${b.offsetTop + b.offsetHeight + 4}px`
               let sc = pop.parentElement; while (sc && sc !== document.body && getComputedStyle(sc).overflowY === 'visible') sc = sc.parentElement
               if (sc === document.body) sc = null
-              const r = pop.getBoundingClientRect()
-              if (sc && r.top < sc.getBoundingClientRect().top) pop.style.top = `${b.offsetTop + b.offsetHeight + 4}px`
               pop.style.visibility = 'visible'
               if (sc) { const p = pop.getBoundingClientRect(), q = sc.getBoundingClientRect(); if (p.bottom > q.bottom) sc.scrollTop += p.bottom - q.bottom + 4; else if (p.top < q.top) sc.scrollTop -= q.top - p.top + 4 }
             })
@@ -4071,7 +4080,10 @@
       // (a tip in the proof, at an item, the gap or the statement: right at it, on a phone too)
       const near = has && !!a.closest('.pg-proof')
       // (the strip: where the bubble goes when it is one)
-      if (stage && (!has || (!WIDE.matches && !near))) {
+      // (an item of the inventory or a key on a large screen: the tip in the left column too, the item lit;
+      // beside it, the bubble lay over the input line, the user 2026-12-19)
+      const side = has && WIDE.matches && !!a.closest('.pg-inventory, .pg-keys')
+      if (stage && (!has || side || (!WIDE.matches && !near))) {
         // (on a large screen: on top of the left column, the proof or the board, so that the right one, the
         // keys and the inventory, stays where it is, the user; elsewhere below the title and the dots)
         const left = WIDE.matches ? [...stage.querySelectorAll('.pg-level:not([hidden]) .pg-proof-main, .pg-level:not([hidden]) .pg-main')].find(shown) : null
@@ -4112,6 +4124,9 @@
           Object.assign(card.style, { left: `${col.left + 8}px`, top: `${top}px`, maxWidth: `${col.width - 16}px`, width: `${col.width - 16}px`, maxHeight: `${Math.max(160, above ? above - ctop : max)}px` })
           if (above) card.style.top = `${Math.max(ctop, above - card.offsetHeight)}px`
           tail.hidden = true
+          const r = side ? a.getBoundingClientRect() : null
+          spot.hidden = !(r && r.width > 0 && r.bottom > 0 && r.top < innerHeight)
+          if (!spot.hidden) Object.assign(spot.style, { left: `${r.left - PAD}px`, top: `${r.top - PAD}px`, width: `${r.width + 2 * PAD}px`, height: `${r.height + 2 * PAD}px` })
           return
         }
         card.classList.remove('pg-tip-float'); card.style.width = ''
@@ -4202,7 +4217,13 @@
     ok.addEventListener('click', () => (i < steps.length - 1 ? show(i + 1) : close()))
     document.addEventListener('keydown', esc); addEventListener('resize', place); document.addEventListener('scroll', place, true)
     // (a new render of the level replaces its columns, and the strip with them: put it back)
-    const back = new MutationObserver(() => { if (!strip.isConnected && card.parentNode === strip) place() })
+    // (and a floating tip follows the column when the goal arrives and moves the input line down; the
+    // user, 2026-12-19: "Der Tip sitzt falsch", it lay over the goal and the input)
+    let queued = false
+    const back = new MutationObserver(() => {
+      if (!strip.isConnected && card.parentNode === strip) place()
+      else if (card.classList.contains('pg-tip-float') && !queued) { queued = true; requestAnimationFrame(() => { queued = false; place() }) }
+    })
     if (stage) back.observe(stage, { childList: true, subtree: true })
     top.append(title, x)
     foot.append(count, ok)
@@ -4349,7 +4370,9 @@
     // (a text that is only the name of the level, `*At most one.*`, is no tip)
     const nameOnly = k => {
       const t = [...roots[k].querySelectorAll(':scope > .pg-text > .pg-lang:not(.pg-proof-text)')].find(e => e.lang === LANG)
-      return !!t && !!levelName(k) && t.textContent.trim().replace(/[.:]$/, '') === levelName(k)
+      // (without the hidden copy of the maths, as in levelName: `*$k$ times true.*`, the user 2026-12-19)
+      const c = t?.cloneNode(true); c?.querySelectorAll('.katex-mathml, annotation').forEach(e => e.remove())
+      return !!c && !!levelName(k) && c.textContent.trim().replace(/[.:]$/, '') === levelName(k)
     }
     const levelText = k => nameOnly(k) ? [] : clone([...roots[k].querySelectorAll(':scope > .pg-text > .pg-lang:not(.pg-proof-text)')])
     const worldText = () => clone([...world.childNodes].filter(n => !n.classList?.contains('pg-hint')))
