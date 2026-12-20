@@ -2022,6 +2022,24 @@
 
   // ---------------------------------------------------------------- the proof
 
+  // The namespace Lean's dot looks in after a hypothesis of this type (its last part: `s.Finite` and
+  // `Set.Finite` give Finite, `a ⊆ b` Subset, `G →* H` MonoidHom); null for a function or a ∀.
+  function dotHead(type) {
+    type = type.trim()
+    if (/^∀ᶠ/.test(type)) return 'Eventually'
+    if (/^∃ᶠ/.test(type)) return 'Frequently'
+    if (/^∃/.test(type)) return 'Exists'
+    if (/^¬/.test(type)) return 'Not'
+    // (the operators outside parentheses, the weakest first)
+    let depth = 0, flat = ''
+    for (const ch of type) { if ('([{⟨'.includes(ch)) depth++; flat += depth ? ' ' : ch; if (')]}⟩'.includes(ch)) depth-- }
+    for (const [op, head] of [[' ↔ ', 'Iff'], [' → ', null], [' ∨ ', 'Or'], [' ∧ ', 'And'], [' = ', 'Eq'], [' ≠ ', 'Ne'], [' ≤ ', 'le'], [' < ', 'lt'],
+      [' ∈ ', 'mem'], [' ⊆ ', 'Subset'], [' →o ', 'OrderHom'], [' →+* ', 'RingHom'], [' →* ', 'MonoidHom'], [' →+ ', 'AddMonoidHom'], [' ≃ ', 'Equiv']])
+      if (flat.includes(op)) return head
+    const name = /^[\p{L}_][\p{L}\p{N}_.']*/u.exec(type)?.[0]
+    return name ? name.split('.').pop() : null
+  }
+
   // The second part of a level, as in the Natural Number Game: once the board is solved, its statement
   // is to be proved in Lean, one tactic after another (`/start` and `/check` of the bridge, in the
   // context Lean/Rules.lean). The inventory holds the tactics and rules introduced so far (by the
@@ -3040,6 +3058,11 @@
     // the game's rules for a line: only tactics and theorems of the inventory
     refuse(line) {
       const local = new Set((this.goals ?? []).join('\n').split('\n').flatMap(l => (/^([^⊢:][^:]*?) :/.exec(l.trim())?.[1] ?? '').split(/\s+/)).filter(Boolean))
+      // the types of the hypotheses, for Lean's dot: `hf.comp hg` with `hf : Tendsto f l₁ l₂` is Tendsto.comp
+      const types = new Map((this.goals ?? []).join('\n').split('\n').flatMap(l => {
+        const m = /^([^⊢:][^:]*?) : (.*)$/.exec(l.trim())
+        return m ? m[1].split(/\s+/).map(n => [n, m[2]]) : []
+      }))
       if (/sorry|\?|DiscreteMeasure|MeasureTheory|FilterGame\./.test(line)) return tr('{x} is not in your inventory.', { x: line })
       // (one tactic a line: what stands after `;` or `<|>`, or in a term after `by`, would reach Lean
       // without being checked against the inventory)
@@ -3075,6 +3098,19 @@
             // locked later, though one had it before": each level shows only what fits it, said so)
             if (it && it.kind !== 'tactic' && !this.available(it)) return tr(this.without.has(name) ? '{x} is taken away in this level: it would give the answer away.'
               : this.inventory.has(name) ? '{x} you have, but this level does not offer it: its inventory shows only what fits here.' : '{x} is not unlocked yet.', { x: name })
+            // (Lean's dot after a hypothesis: `hf.comp`, `gc.le_u_l`, `f.map_lfp` are theorems of the
+            // namespace of its type; when the inventory has theorems of that namespace, this one must be
+            // among them, or the level's lemma would be one word after a dot)
+            const ps = id.split('.')
+            if (!it && ps.length > 1 && types.has(ps[0])) {
+              const head = dotHead(types.get(ps[0]))
+              const ns = head && INVENTORY.filter(i => i.kind !== 'tactic' && new RegExp(`(^|\\.)${head}\\.[^.]+$`).test(i.name))
+              if (ns?.length) {
+                const d = ns.find(i => i.name.endsWith('.' + ps[1]))
+                if (!d) return tr('{x} is not in your inventory.', { x: head + '.' + ps[1] })
+                if (!this.available(d)) return tr(this.inventory.has(d.name) ? '{x} you have, but this level does not offer it: its inventory shows only what fits here.' : '{x} is not unlocked yet.', { x: d.name })
+              }
+            }
             // (`x.toNat` with a local x is the player's own: the name before the first dot counts)
             if (!it && !NOTATION_WORDS.has(id) && !local.has(id) && !local.has(id.split('.')[0]) && !bound.has(id.split('.')[0]) && id !== '_' && (k === 0 || /[._]/.test(id))) return tr('{x} is not in your inventory.', { x: id })
           }
