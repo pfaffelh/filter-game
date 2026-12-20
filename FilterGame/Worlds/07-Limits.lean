@@ -137,7 +137,7 @@ exact Tendsto.congr' h hu
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u (n + 1)) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, tendsto_add_atTop_nat, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, apply, exact")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u (n + 1)) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, tendsto_add_atTop_nat, ContinuousAt.comp, Continuous.comp, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, apply, exact")
 :::en
 *Shifted by one:* `u` after `n ↦ n + 1`.
 
@@ -168,7 +168,7 @@ exact tendsto_add_atTop_nat 1
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, tendsto_add_atTop_nat, tendsto_def, apply, exact")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, Continuous.comp, ContinuousAt.comp, apply, exact")
 :::en
 *Subsequences.* `StrictMono.tendsto_atTop : StrictMono φ → Tendsto φ atTop atTop`.
 :::
@@ -190,7 +190,7 @@ exact StrictMono.tendsto_atTop hφ
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, Tendsto.congr', tendsto_const_nhds, inter_mem_atTopSets, atTopSets_of_superset, constructor, exact, have, intro, linarith, obtain, rw, use")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, Tendsto.congr', tendsto_const_nhds, inter_mem_atTopSets, atTopSets_of_superset, constructor, have, intro, linarith, obtain, rw, use")
 :::en
 *The sum, the usual way:* with `ε / 2` and `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` closes a goal `<`, `≤` or `=` that follows from the assumptions by adding them up.
 
@@ -229,10 +229,13 @@ use max N₁ N₂
 intro n hn
 have a1 := h₁ n (le_trans (le_max_left N₁ N₂) hn)
 have a2 := h₂ n (le_trans (le_max_right N₁ N₂) hn)
-rw [abs_lt] at a1 a2 ⊢
+rw [abs_lt] at a1 a2
+rw [abs_lt]
 obtain ⟨a1l, a1r⟩ := a1
 obtain ⟨a2l, a2r⟩ := a2
-exact ⟨by linarith, by linarith⟩
+constructor
+linarith
+linarith
 ```
 :::
 ::::

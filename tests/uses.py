@@ -95,6 +95,13 @@ for n, L in enumerate(levels):
         used = []
         for t in re.findall(r"[A-Za-z_][\w.']*", text):
             if t in theorems and t not in used: used.append(t)
+            elif '.' in t and t not in theorems:
+                # (Lean's dot: `neg_lt_zero.mpr` is the theorem neg_lt_zero; `hu.add` after a hypothesis is
+                # Tendsto.add, and game.js wants it in the level: the earned theorems that end in `.add`)
+                ps = t.split('.')
+                pre = next(('.'.join(ps[:j]) for j in range(len(ps) - 1, 0, -1) if '.'.join(ps[:j]) in theorems), None)
+                for u in ([pre] if pre else [x for x in earned if x in theorems and x.endswith('.' + ps[1])]):
+                    if u not in used: used.append(u)
         shown = list(used)
         for t in used:
             for u in partners.get(t, []):

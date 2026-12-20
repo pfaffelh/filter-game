@@ -37,9 +37,10 @@ case of 4.3), 24 (the proof of 2.8–2.10 on a linear order); 2.6-a 3 with ε an
 `n ↦ (n : ℝ)` and `x ↦ x⁻¹`; the Archimedean argument would need fractions and casts the game has no
 tactics for).
 
-Changes from the plan: 8.9 (uniqueness) takes `Eventually.and` and `Eventually.exists` with `linarith`
-instead of `filter_upwards` into `False` (the game takes one tactic a line, and `have e : P` without
-`:=` is not available); 8.6 (`c *`) builds the pair with `have h1 : … := …` (Lean cannot find the
+Changes from the plan: the game refuses `by` inside a line, so no `(by omega)`, `(by linarith)`: 4.9
+gives `omega` the implication `h1 := hN (2 * N + 1)`; 8.9 (uniqueness) takes `Eventually.and` of the two
+bounds at the midpoint (`left_lt_add_div_two`, `add_div_two_lt_right`), `Eventually.exists` and
+`linarith`, instead of `filter_upwards` into `False`; 8.6 (`c *`) builds the pair with `have h1 : … := …` (Lean cannot find the
 constant of `tendsto_const_nhds` otherwise); the lemma of 4.9 is the game's `evens_notMem_atTop`;
 `tendsto_one_div_atTop_nhds_zero_nat` and `tendsto_one_div_add_atTop_nhds_zero_nat` are proved in
 `Lean/Rules.lean`, as Mathlib's are in a file the game does not import.

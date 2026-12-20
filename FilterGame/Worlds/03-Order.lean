@@ -79,7 +79,7 @@ exact hS
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {S : Set α} : F ≤ 𝓟 S ↔ S ∈ F") (lemma := "le_principal_iff") (new := "mem_principal") (uses := "le_def, Subset.refl, mem_principal, mem_of_superset, Subset.trans, univ_mem, inter_mem, le_refl, inter_mem_iff, univ_mem', Subset.antisymm, apply, constructor, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {S : Set α} : F ≤ 𝓟 S ↔ S ∈ F") (lemma := "le_principal_iff") (new := "mem_principal") (uses := "le_def, mem_principal, Subset.refl, mem_of_superset, Subset.trans, univ_mem, inter_mem, le_refl, inter_mem_iff, univ_mem', Subset.antisymm, apply, constructor, exact, intro, rw")
 :::en
 *Inside a set.* `mem_principal : T ∈ 𝓟 S ↔ S ⊆ T`.
 :::
