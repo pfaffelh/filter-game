@@ -240,15 +240,13 @@ linarith
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add, have") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, Tendsto.congr', tendsto_const_nhds, abs_lt, half_pos, exact, have")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, Tendsto.congr', tendsto_const_nhds, abs_lt, half_pos, exact, have")
 :::en
 *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
-`have h := …` keeps a statement.
 :::
 
 :::de
 *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
-`have h := …` merkt sich eine Aussage.
 :::
 
 :::solution

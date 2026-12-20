@@ -599,13 +599,13 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 9.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. Then try `2 * N + 1`. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
+*Level 9.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. Then try `2 * N + 1`: `have h1 := hN (2 * N + 1)` keeps what `hN` says about it. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
 
 Source: Lean course, sheet 2.6-b, exercise 8.
 :::
 
 :::de
-*Level 9.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. Dann probiere `2 * N + 1`. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
+*Level 9.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. Dann probiere `2 * N + 1`: `have h1 := hN (2 * N + 1)` merkt sich, was `hN` darüber sagt. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
 
 Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 8.
 :::
@@ -978,12 +978,10 @@ Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 4.
 
 :::en
 *Level 9.* *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
-`have h := …` keeps a statement.
 :::
 
 :::de
 *Level 9.* *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
-`have h := …` merkt sich eine Aussage.
 :::
 
 :::en
