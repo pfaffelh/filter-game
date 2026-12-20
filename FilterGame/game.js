@@ -135,19 +135,21 @@
   // ---------------------------------------------------------------- Lean
 
   // A backend with Lean (server/bridge.py, with the journal's Journal.Notes.RandDoUnbundled as base): on a server,
-  // `/lean` next to the site; else `?backend=http://127.0.0.1:8091` in the address (kept;
+  // `/lean` next to the site; on a local page `?backend=http://127.0.0.1:8091` in the address (kept;
   // `?backend=` switches it off). It checks the proofs line by line.
+  // (only on a local page: on the public site a link with ?backend= would send a visitor's proofs to
+  // another server, or switch Lean off, for good; the probability game's review 2026-12-19)
   let BACKEND = (() => {
     const local = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
     // (the bridge beside the site: /pg/lean/ for the game at /pg/, else /lean/)
     // (the bridge beside the site, at /fg/lean/)
     const served = local ? null : location.origin + '/fg/lean'
+    if (!local) return served
     try {
       const q = new URLSearchParams(location.search).get('backend')
-      if (q !== null) { if (q) localStorage.setItem('fg:backend', q); else localStorage.setItem('fg:backend', '') }
-      const stored = localStorage.getItem('fg:backend')
-      return stored === null ? served : stored || null
-    } catch { return served }
+      if (q !== null) localStorage.setItem('fg:backend', q)
+      return localStorage.getItem('fg:backend') || null
+    } catch { return null }
   })()
 
   // ---------------------------------------------------------------- exact fractions
@@ -622,7 +624,9 @@
       const a = t.slice(j, k).trim()
       // (not a cast ↑n: Lean does not know into which type, and add_comm ↑n finds nothing)
       if (!a || /^[∑∏∀∃λ↑]|^fun\b/.test(a)) continue
-      out.push(/\s/.test(a) && !/^\(.*\)$/.test(a) ? `(${a})` : a)
+      // (in brackets as a whole: the bracket that opens it closes at its end, not (a + b) * (c + d))
+      const whole = (() => { if (a[0] !== '(') return false; let d = 0; for (let q = 0; q < a.length; q++) { if (a[q] === '(') d++; if (a[q] === ')' && --d === 0) return q === a.length - 1 } return false })()
+      out.push(/\s/.test(a) && !whole ? `(${a})` : a)
     }
     return out
   }
@@ -1513,7 +1517,8 @@
         flip(m)
       }
     }
-    flash(text) { if (!this.info) return; this.info.textContent = text; this.info.classList.add('pg-warn'); setTimeout(() => this.info.classList.remove('pg-warn'), 1500) }
+    // (kept for the redraw that follows a refused wire: it builds a new info line)
+    flash(text, again = false) { if (!again) this.flashed = { text, at: Date.now() }; if (!this.info) return; this.info.textContent = text; this.info.classList.add('pg-warn'); setTimeout(() => this.info.classList.remove('pg-warn'), 1500) }
 
     // ---- dragging
     toSvg(e) { const pt = this.svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(this.svg.getScreenCTM().inverse()) }
@@ -1884,6 +1889,7 @@
       undo.addEventListener('click', () => this.undo()); reset.addEventListener('click', () => this.reset())
       tools.append(undo, reset)
       this.info = el('div', 'pg-info', '')
+      if (this.flashed && Date.now() - this.flashed.at < 1500) this.flash(this.flashed.text, true)
       const ln = el('div', 'pg-lean-state')
       ln.append(el('span', 'pg-lean-label', tr('Lean:') + ' '), el('code', '', this.leanState()))
       // (with coins: what the target is, a distribution; without: the hint at the game piece says it)
@@ -2278,6 +2284,7 @@
   // its name and its explicit arguments in front, `binomial_succ p n : binomial p (n + 1) = …`, the hypotheses
   // as `(h : …)`; the implicit ones ({…}) and the instances ([…]) left out, Lean finds them. The arguments
   // from Lean's own signature (LEAN_SIGS); only where their names are those of the shown statement.)
+  // (an argument `f : α → β` is data, not a hypothesis)
   const explicitArgs = name => {
     const full = LEAN_SIGS[name]
     if (!full) return null
@@ -2292,7 +2299,7 @@
       const b = s.slice(i + 1, j), open = s[i]; i = j + 1
       if (open !== '(') continue
       const k = b.indexOf(' : '), type = b.slice(k + 3)
-      for (const n of b.slice(0, k).split(' ')) out.push({ name: n, type, prop: /[=≠≤<↔∧∨¬∈∉⊆∀∃→]|IsProbabilityMeasure|\.Nodup\b/.test(type) })
+      for (const n of b.slice(0, k).split(' ')) out.push({ name: n, type, prop: /[=≠≤<↔∧∨¬∈∉⊆∀∃]|IsProbabilityMeasure|\.Nodup\b/.test(type) })
     }
     return out
   }
@@ -3314,7 +3321,7 @@
         case 'decide': return this.put('decide')
         case 'revert': {
           // (all the names of the goal, in their order: the player may take some away)
-          const ns = this.vars().map(x => x.name).filter(n => !/^inst/.test(n) && !/†/.test(n))
+          const ns = this.vars().map(x => x.name).filter(usable)
           return ns.length ? this.put(`revert ${ns.join(' ')}`) : this.nothing(tr('No variable in this goal to revert.'))
         }
         case 'funext': return this.put(`funext ${this.fresh('x', 'y', 'z', 'b')}`)
@@ -3852,7 +3859,7 @@
           // a long press shows what it says (a phone has no hover); a tap puts it into the input
           let timer = null
           const stop = () => { clearTimeout(timer); timer = null }
-          b.addEventListener('pointerdown', () => { stop(); timer = setTimeout(() => { timer = null; this.pressed = true; this.peek = this.peek === item.name ? null : item.name; this.render() }, 450) })
+          b.addEventListener('pointerdown', () => { stop(); this.pressed = false; timer = setTimeout(() => { timer = null; this.pressed = true; this.peek = this.peek === item.name ? null : item.name; this.render() }, 450) })
           for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, stop)
           b.addEventListener('contextmenu', e => e.preventDefault())
           b.addEventListener('click', () => {
@@ -3939,7 +3946,7 @@
         // closed keeps the place; again when the proof comes into view, or its space changes)
         // (at the start of a level, nothing played yet: its top, the statement, in view)
         const end = () => { scroll.scrollTop = this.atStart() ? 0 : scroll.scrollHeight }
-        if (this.keepScroll && top) scroll.scrollTop = top; else { end(); requestAnimationFrame(end) }
+        if (this.keepScroll && top != null) scroll.scrollTop = top; else { end(); requestAnimationFrame(end) }
         new ResizeObserver(() => { if (scroll.clientHeight && !this.keptAt) end() }).observe(scroll)
         scroll.addEventListener('scroll', () => { this.keptAt = scroll.scrollTop + scroll.clientHeight < scroll.scrollHeight - 4 }, { passive: true })
         this.keptAt = false
@@ -3982,7 +3989,7 @@
     'Lean did not take the line: see why above the input.': 'Lean hat die Zeile nicht genommen: warum, steht über der Eingabe.',
     'Type a tactic, or tap one in the inventory.': 'Tippe eine Taktik ein, oder tippe eine im Inventar an.', 'One goal left.': 'Noch ein Ziel.', '{n} goals left.': 'Noch {n} Ziele.',
     'Tips': 'Tipps', 'Types at the arrows': 'Typen an den Pfeilen', 'Types': 'Typen', 'Picture': 'Bild', 'constructor splits a goal A ∧ B or A ↔ B, and only such a goal.': 'constructor teilt ein Ziel A ∧ B oder A ↔ B, und nur ein solches.', 'Signature': 'Unterschrift', 'unknown': 'unbekannt', 'engraving, c. 1865': 'Stich, um 1865', 'photo, 1886': 'Foto, 1886', 'after François Quesnel': 'nach François Quesnel', 'Tip': 'Tipp', 'Got it': 'Verstanden', 'Close': 'Schließen', 'Restart': 'Neu', 'Next': 'Weiter', 'Next ›': 'Weiter ›',
-    'Next world ›': 'Nächste Welt ›', 'Show statements': 'Aussagen zeigen', 'simp: the simplifier uses it by itself.': 'simp: der Simplifier benutzt es von selbst.', 'simp: new here, so not yet by itself; give it: simp [{x}].': 'simp: neu hier, daher noch nicht von selbst; gib es mit: simp [{x}].', 'Hide statements': 'Aussagen verbergen', 'Tap {x}, then the Output.': 'Tippe {x} an, dann den Ausgang.', 'No variable in this goal to split with cases.': 'In diesem Ziel gibt es keine Variable, die cases aufteilen könnte.', 'No natural number or list in this goal for induction.': 'In diesem Ziel gibt es keine natürliche Zahl und keine Liste für eine Induktion.',  'No variable in this goal to revert.': 'In diesem Ziel gibt es keine Variable für revert.', 'No assumption ∃ … or A ∧ B to take apart.': 'Keine Annahme ∃ … oder A ∧ B zum Auseinandernehmen.', plain: 'ohne', 'This wire belongs to the level; it stays.': 'Diese Leitung gehört zum Level; sie bleibt.', '{x} is wired by the level; it stays so.': '{x} ist vom Level verdrahtet; das bleibt so.', 'World': 'Welt', 'Board': 'Spielfeld', 'Proof ': 'Beweis', 'This world': 'Diese Welt',
+    'Next world ›': 'Nächste Welt ›', 'Show statements': 'Aussagen zeigen', 'simp: the simplifier uses it by itself.': 'simp: der Simplifier benutzt es von selbst.', 'simp: new here, so not yet by itself; give it: simp [{x}].': 'simp: neu hier, daher noch nicht von selbst; gib es mit: simp [{x}].', 'Hide statements': 'Aussagen verbergen', 'Tap {x}, then the Output.': 'Tippe {x} an, dann den Ausgang.', 'No variable in this goal to split with cases.': 'In diesem Ziel gibt es keine Variable, die cases aufteilen könnte.', 'No natural number or list in this goal for induction.': 'In diesem Ziel gibt es keine natürliche Zahl und keine Liste für eine Induktion.',  'No variable in this goal to revert.': 'In diesem Ziel gibt es keine Variable für revert.', 'No assumption ∃ …, A ∧ B or A ∨ B to take apart.': 'Keine Annahme ∃ …, A ∧ B oder A ∨ B zum Auseinandernehmen.', plain: 'ohne', 'This wire belongs to the level; it stays.': 'Diese Leitung gehört zum Level; sie bleibt.', '{x} is wired by the level; it stays so.': '{x} ist vom Level verdrahtet; das bleibt so.', 'World': 'Welt', 'Board': 'Spielfeld', 'Proof ': 'Beweis', 'This world': 'Diese Welt',
     'no goals': 'keine Ziele', '+ {n} more': '+ {n} weitere', 'the statement': 'die Aussage', 'goal 1 of {n}': 'Ziel 1 von {n}',
     '→ {n} goals': '→ {n} Ziele', '✓ goal closed, {n} left': '✓ Ziel geschlossen, noch {n}', 'Remove the proof from this line on': 'Den Beweis ab dieser Zeile entfernen',
     'goal 1 of {n}: the next line works on this one': 'Ziel 1 von {n}: die nächste Zeile arbeitet an diesem',
@@ -4215,10 +4222,11 @@
       ok.textContent = i < steps.length - 1 ? tr('Next ›') : tr('Got it')
       place()
       s.anchor?.()?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
-      place(); requestAnimationFrame(() => place()); setTimeout(place, 250)
+      place(); requestAnimationFrame(() => closed || place()); setTimeout(() => closed || place(), 250)
     }
+    let closed = false
     const close = () => {
-      tour = null; overlay.remove(); back.disconnect(); strip.remove()
+      closed = true; tour = null; overlay.remove(); back.disconnect(); strip.remove()
       document.removeEventListener('keydown', esc); document.removeEventListener('pointerdown', beside, true)
       removeEventListener('resize', place); document.removeEventListener('scroll', place, true)
       dones.forEach(f => f())
@@ -4497,7 +4505,8 @@
     const lean = barButton('pg-lean-button', 'λ', 'Lean'), tips = barButton('pg-tips-button', '💡', tr('Tips'))
     const next = barButton('pg-next-button', '›', tr('Next ›'), tr('Next'))
     const types = barButton('pg-types-button', '↑:', tr('Types at the arrows'), tr('Types'))
-    const nextWorld = document.querySelector('nav.prev-next-buttons a[rel="next"]')
+    // (the page after the last world is the Lexicon: no world, and so no Next at the last level)
+    const nextWorld = [document.querySelector('nav.prev-next-buttons a[rel="next"]')].find(a => a && !/(^|\/)Lexicon\/?(#.*)?$/.test(a.getAttribute('href')))
     // On phones the gates of a circuit are behind ＋ (as in the IPM): a popover above the tool bar;
     // a tap takes a gate, a finger held on one drags it onto the board.
     const add = barButton('pg-add-button', '＋', tr('Add a gate'), tr('Gate')), pop = el('div', 'pg-popover')
@@ -4625,6 +4634,7 @@
       tabLean.title = ''
       const last = current === levels.length - 1, lean2 = toLean()
       next.disabled = last && !nextWorld && !lean2
+      next.style.display = next.disabled ? 'none' : ''
       // (Next names where it goes: to the proof of the board just solved, else on; and it is green only
       // when this level, or its board, is solved: before, it is a button like the others)
       const nextLabel = tr(lean2 ? 'To the proof ›' : last ? 'Next world ›' : 'Next ›')
@@ -4907,7 +4917,7 @@
 
   // The front page: one button, which starts at the first world or goes on where one left off.
   function startButton() {
-    if (document.querySelector('.pg-level, .pg-lexicon')) return
+    if (document.querySelector('.pg-level, .pg-lexicon') || location.pathname.replace(/index\.html$/, '') !== siteRoot()) return
     const first = worldLinks()[0], h1 = document.querySelector('main h1')
     if (!first || !h1) return
     let last = null
