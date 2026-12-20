@@ -2,7 +2,8 @@
 # The rules of the filter game
 
 The context in which the levels are proved (base: Mathlib's filters and the topology of `ℝ`,
-`import Mathlib.Topology.Instances.Real.Lemmas`). Most statements are
+`import Mathlib.Topology.Instances.Real.Lemmas` and `import Mathlib.Order.Filter.AtTopBot.Archimedean`,
+the latter for `tendsto_natCast_atTop_atTop`). Most statements are
 Mathlib's own, with Mathlib's names: the game unlocks them one after another, the player proves
 many of them first. What Mathlib does not have (the sets of sets from which the player builds the
 first filters) is defined here, in `FilterGame`.
@@ -192,6 +193,62 @@ theorem inter_mem_atTopSets {U V : Set ℕ} (hU : U ∈ atTopSets) (hV : V ∈ a
 notation:max "𝓟ˢ " X:max => principalSets X
 notation:max "cofiniteˢ " α:max => cofiniteSets α
 notation "atTopˢ" => atTopSets
+
+/-! ## The image of a filter, by hand (world *Map and Limit*): the sets whose preimage is in `F`;
+Mathlib's `map m F` is this filter. -/
+
+section map
+variable {α β : Type*}
+
+/-- The sets whose preimage under `m` is in `F`: they make the image filter `map m F`. -/
+def mapSets (F : Filter α) (m : α → β) : Set (Set β) := {s | m ⁻¹' s ∈ F}
+
+/-- Given: what `s ∈ mapˢ F m` means. -/
+theorem mem_mapSets {F : Filter α} {m : α → β} {s : Set β} : s ∈ mapSets F m ↔ m ⁻¹' s ∈ F := Iff.rfl
+
+theorem univ_mem_mapSets (F : Filter α) (m : α → β) : univ ∈ mapSets F m := by
+  rw [mem_mapSets, preimage_univ]
+  exact univ_mem
+
+theorem mapSets_of_superset {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapSets F m) (hUV : U ⊆ V) :
+    V ∈ mapSets F m := by
+  rw [mem_mapSets] at hU ⊢
+  exact mem_of_superset hU (preimage_mono hUV)
+
+theorem inter_mem_mapSets {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapSets F m)
+    (hV : V ∈ mapSets F m) : U ∩ V ∈ mapSets F m := by
+  rw [mem_mapSets] at hU hV ⊢
+  rw [preimage_inter]
+  exact inter_mem hU hV
+
+end map
+
+notation:max "mapˢ " F:max m:max => mapSets F m
+
+/-! ## Statements a level proves that Mathlib has not (or not under the game's imports) -/
+
+/-- The even numbers are not in `atTop`: they do not contain everything from some `N` on (world
+*Eventually*). -/
+theorem evens_notMem_atTop : {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ) := by
+  intro h
+  rw [mem_atTop_sets] at h
+  obtain ⟨N, hN⟩ := h
+  have h1 := hN (2 * N + 1) (by omega)
+  rw [mem_ofPred_eq] at h1
+  omega
+
+/-- `1 / n → 0` (world *Limit Theorems*; Mathlib's, in `Mathlib.Analysis.SpecificLimits.Basic`, which
+the game does not import). -/
+theorem tendsto_one_div_atTop_nhds_zero_nat : Tendsto (fun n : ℕ => 1 / (n : ℝ)) atTop (𝓝 0) := by
+  simp only [one_div]
+  exact tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
+
+/-- `1 / (n + 1) → 0` (as the one before). -/
+theorem tendsto_one_div_add_atTop_nhds_zero_nat :
+    Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0) := by
+  have h := tendsto_one_div_atTop_nhds_zero_nat.comp (tendsto_add_atTop_nat 1)
+  simp only [Function.comp_def, Nat.cast_add, Nat.cast_one] at h
+  exact h
 
 /-! ## Continuity: the bridge between `ε`-`δ` and filters (Mathlib's `Metric.continuousAt_iff`,
 with an explicit `y`) -/

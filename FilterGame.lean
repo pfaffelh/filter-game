@@ -8,6 +8,7 @@ import FilterGame.Worlds.«04-Eventually»
 import FilterGame.Worlds.«05-Map»
 import FilterGame.Worlds.«06-Continuity»
 import FilterGame.Worlds.«07-Limits»
+import FilterGame.Worlds.«08-Theorems»
 import FilterGame.Lexicon
 
 open Verso.Genre Manual
@@ -45,12 +46,16 @@ welche und siehst, wie Beweise über Grenzwerte und Stetigkeit mit ihnen kurz we
 
 :::en
 *Sources.* The exercises follow *Mathematics in Lean* (chapter Topology, section Filters) and
-*Formalising Mathematics* by Bhavik Mehta and Kevin Buzzard (section Filters).
+*Formalising Mathematics* by Bhavik Mehta and Kevin Buzzard (section Filters), and the exercise sheets
+2.6-a (limits with `ε` and `N`) and 2.6-b (filters) of Peter Pfaffelhuber's Lean course at the
+University of Freiburg, which this game replaces. Each level from a sheet names its exercise.
 :::
 
 :::de
 *Quellen.* Die Aufgaben folgen *Mathematics in Lean* (Kapitel Topology, Abschnitt Filters) und
-*Formalising Mathematics* von Bhavik Mehta und Kevin Buzzard (Abschnitt Filters).
+*Formalising Mathematics* von Bhavik Mehta und Kevin Buzzard (Abschnitt Filters) sowie den
+Übungsblättern 2.6-a (Grenzwerte mit `ε` und `N`) und 2.6-b (Filter) von Peter Pfaffelhubers Lean-Kurs
+an der Universität Freiburg, die dieses Spiel ersetzt. Jedes Level aus einem Blatt nennt seine Aufgabe.
 :::
 
 :::en
@@ -84,5 +89,7 @@ dein Spielstand bleibt in deinem Browser.
 {include 1 FilterGame.Worlds.«06-Continuity»}
 
 {include 1 FilterGame.Worlds.«07-Limits»}
+
+{include 1 FilterGame.Worlds.«08-Theorems»}
 
 {include 1 FilterGame.Lexicon}

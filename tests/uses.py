@@ -29,11 +29,14 @@ NOT_EXTRA = {}
 # The natural partners of a theorem: shown with it (when earned)
 PAIRS = [('inter_subset_left', 'inter_subset_right'), ('le_max_left', 'le_max_right'), ('Subset.refl', 'Subset.trans'),
          ('univ_mem', 'mem_of_superset'), ('mem_of_superset', 'inter_mem'), ('compl_univ', 'finite_empty'),
-         ('Finite.subset', 'compl_subset_compl'), ('compl_inter', 'Finite.union')]
+         ('Finite.subset', 'compl_subset_compl'), ('compl_inter', 'Finite.union'),
+         ('lt_of_lt_of_le', 'lt_of_le_of_lt'), ('abs_lt', 'abs_le'), ('Tendsto.add_const', 'Tendsto.sub_const'),
+         ('Nat.cast_add', 'Nat.cast_one'), ('not_eventually', 'frequently_atTop'), ('mem_cofinite', 'mem_atTop_sets'),
+         ('univ_mem_mapSets', 'mapSets_of_superset'), ('mapSets_of_superset', 'inter_mem_mapSets')]
 partners = {}
 for a, b in PAIRS: partners.setdefault(a, []).append(b); partners.setdefault(b, []).append(a)
 # The families: statements about the same thing (the first pattern that matches)
-FAMILIES = [('principal', r'principalSets'), ('cofinite', r'cofiniteSets|^compl_|^Finite\.|finite'), ('atTop', r'atTopSets|max|le_trans'),
+FAMILIES = [('principal', r'principalSets'), ('map', r'mapSets'), ('abs', r'^abs_'), ('tendstoOps', r'^Tendsto\.(neg|sub|add|const_mul|abs)'), ('cofinite', r'cofiniteSets|^compl_|^Finite\.|finite'), ('atTop', r'atTopSets|max|le_trans'),
             ('filter', r'_mem|mem_of'), ('subset', r'[Ss]ubset'), ('preimage', r'preimage'), ('inter', r'inter')]
 def family(t):
     for k, p in FAMILIES:

@@ -15,19 +15,23 @@ file := "Eventually"
 ::::hint (anchor := "intro")
 :::en
 `∀ᶠ x in F, P x` ("eventually `P`") means `{x | P x} ∈ F`. For `atTop` on `ℕ`, Mathlib's filter of
-*Building Filters*: `P n` holds from some `N` on. This world proves one statement twice: first the usual
-way, with `max`; at the end with filters, without `max`. In Lean:
+*Building Filters*: `P n` holds from some `N` on. Its partner `∃ᶠ x in F, P x` ("frequently `P`") means
+`¬ ∀ᶠ x in F, ¬ P x`; for `atTop`: `P n` for arbitrarily large `n`. This world proves one statement
+twice: first the usual way, with `max`; at the end with filters, without `max`. In Lean:
 :::
 
 :::de
 `∀ᶠ x in F, P x` („schließlich `P`“) heißt `{x | P x} ∈ F`. Für `atTop` auf `ℕ`, Mathlibs Filter aus
-*Filter bauen*: `P n` gilt ab einem `N`. Diese Welt beweist eine Aussage zweimal: zuerst wie üblich,
-mit `max`; am Ende mit Filtern, ohne `max`. In Lean:
+*Filter bauen*: `P n` gilt ab einem `N`. Sein Partner `∃ᶠ x in F, P x` („häufig `P`“) heißt
+`¬ ∀ᶠ x in F, ¬ P x`; für `atTop`: `P n` für beliebig große `n`. Diese Welt beweist eine Aussage
+zweimal: zuerst wie üblich, mit `max`; am Ende mit Filtern, ohne `max`. In Lean:
 :::
 
 ```
 eventually_iff   : (∀ᶠ x in F, P x) ↔ {x | P x} ∈ F
 eventually_atTop : (∀ᶠ n in atTop, P n) ↔ ∃ N, ∀ n ≥ N, P n
+not_eventually   : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x
+frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 ```
 ::::
 
@@ -209,7 +213,93 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "eventually_atTop, Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, exact, filter_upwards, rw")
+::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega") (uses := "mem_atTop_sets, mem_ofPred_eq, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
+:::en
+*Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
+
+Source: Lean course, sheet 2.6-b, exercise 8.
+:::
+
+:::de
+*Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
+
+Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 8.
+:::
+
+:::solution
+```
+intro h
+rw [mem_atTop_sets] at h
+obtain ⟨N, hN⟩ := h
+have h1 := hN (2 * N + 1) (by omega)
+rw [mem_ofPred_eq] at h1
+omega
+```
+:::
+::::
+
+::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, evens_notMem_atTop, Eventually.and, Eventually.mono, mem_cofinite, mem_atTop_sets, exact, intro, rw")
+:::en
+*Frequently odd.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
+
+Source: Lean course, sheet 2.6-b, between exercise 8 and 31.
+:::
+
+:::de
+*Häufig ungerade.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
+
+Quelle: Lean-Kurs, Blatt 2.6-b, zwischen Aufgabe 8 und 31.
+:::
+
+:::solution
+```
+rw [← not_eventually]
+exact evens_notMem_atTop
+```
+:::
+:::solution
+```
+rw [← not_eventually]
+intro h
+exact evens_notMem_atTop h
+```
+:::
+::::
+
+::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, Eventually.mono, mem_cofinite, constructor, intro, omega, rw, use")
+:::en
+*Frequently even.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
+
+Source: Lean course, sheet 2.6-b, exercise 31.
+:::
+
+:::de
+*Häufig gerade.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
+
+Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 31.
+:::
+
+:::solution
+```
+rw [frequently_atTop]
+intro N
+use 2 * N
+constructor
+omega
+omega
+```
+:::
+:::solution
+```
+rw [frequently_atTop]
+intro N
+use 2 * N
+omega
+```
+:::
+::::
+
+::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "eventually_atTop, evens_notMem_atTop, Eventually.and, frequently_atTop, not_eventually, exact, filter_upwards, rw")
 :::en
 *Boss: once more, without max.* The statement of the first level.
 :::

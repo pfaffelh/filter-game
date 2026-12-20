@@ -47,7 +47,7 @@
   const DE_TITLES = {
     'The Filter Game': 'Das Filterspiel',
     'Sets': 'Mengen', 'Filters': 'Filter', 'Building Filters': 'Filter bauen', 'Lexicon': 'Lexikon',
-    'Order': 'Ordnung', 'Eventually': 'Schließlich', 'Map and Limit': 'Bild und Grenzwert', 'Continuity': 'Stetigkeit', 'Limits in ℝ': 'Grenzwerte in ℝ',
+    'Order': 'Ordnung', 'Eventually': 'Schließlich', 'Map and Limit': 'Bild und Grenzwert', 'Continuity': 'Stetigkeit', 'Limits in ℝ': 'Grenzwerte in ℝ', 'Limit Theorems': 'Grenzwertsätze',
   }
   // (whole words only, the longest first: Filters is not to be replaced in Filterspiel or in Building Filters)
   const DE_RE = new RegExp('(?<![\\w])(' + Object.keys(DE_TITLES).sort((x, y) => y.length - x.length).join('|') + ')(?![\\w])', 'g')
@@ -2075,7 +2075,7 @@
   // in the level that brings them: the user 2026-12-14, simp for the bookkeeping)
   const SIMP_WORLD = {}
   // (the game's notation for the sets of sets of Building Filters: words, but no names to refuse)
-  const NOTATION_WORDS = new Set(['𝓟ˢ', 'cofiniteˢ', 'atTopˢ'])
+  const NOTATION_WORDS = new Set(['𝓟ˢ', 'cofiniteˢ', 'atTopˢ', 'mapˢ'])
   const SIMP_ITEMS = ['mem_inter_iff', 'mem_preimage', 'mem_univ', 'mem_principalSets', 'mem_cofiniteSets', 'mem_atTopSets', 'compl_univ', 'compl_inter']
   // (and_self, and_true, true_and: a review of 2026-12-11 had `True ∧ True` left over after simp, with
   // neither constructor nor trivial at hand; Lean's simp closes it)
@@ -2258,12 +2258,24 @@
     "mem_top": "theorem mem_top {α : Type u_1} {s : Set α} : s ∈ ⊤ ↔ s = univ",
     "mem_bot": "theorem mem_bot {α : Type u_1} {s : Set α} : s ∈ ⊥",
     "mem_sup": "theorem mem_sup {α : Type u} {f g : Filter α} {s : Set α} : s ∈ f ⊔ g ↔ s ∈ f ∧ s ∈ g",
+    "mem_cofinite": "theorem mem_cofinite {α : Type u_2} {s : Set α} : s ∈ cofinite ↔ sᶜ.Finite",
+    "mem_atTop_sets": "theorem mem_atTop_sets {α : Type u_3} [Preorder α] [IsDirectedOrder α] [Nonempty α] {s : Set α} : s ∈ atTop ↔ ∃ a, ∀ (b : α), a ≤ b → b ∈ s",
+    "finite_Iio": "theorem finite_Iio {α : Type u_1} [Preorder α] [LocallyFiniteOrderBot α] (a : α) : (Iio a).Finite",
+    "mem_Iio": "theorem mem_Iio {α : Type u_1} [Preorder α] {b x : α} : x ∈ Iio b ↔ x < b",
+    "lt_of_not_ge": "theorem lt_of_not_ge {α : Type u_1} [LinearOrder α] {a b : α} (h : ¬b ≤ a) : a < b",
+    "absurd": "theorem absurd {a : Prop} {b : Sort v} (h₁ : a) (h₂ : ¬a) : b",
     "eventually_iff": "theorem eventually_iff {α : Type u} {f : Filter α} {P : α → Prop} : (∀ᶠ (x : α) in f, P x) ↔ {x | P x} ∈ f",
     "eventually_atTop": "theorem eventually_atTop {α : Type u_3} [Preorder α] [IsDirectedOrder α] {p : α → Prop} [Nonempty α] : (∀ᶠ (x : α) in atTop, p x) ↔ ∃ a, ∀ (b : α), a ≤ b → p b",
+    "not_eventually": "theorem not_eventually {α : Type u} {p : α → Prop} {f : Filter α} : (¬∀ᶠ (x : α) in f, p x) ↔ ∃ᶠ (x : α) in f, ¬p x",
+    "frequently_atTop": "theorem frequently_atTop {α : Type u_3} [Preorder α] [IsDirectedOrder α] {p : α → Prop} [Nonempty α] : (∃ᶠ (x : α) in atTop, p x) ↔ ∀ (a : α), ∃ b, a ≤ b ∧ p b",
+    "mapSets": "theorem mapSets {α : Type u_1} {β : Type u_2} (F : Filter α) (m : α → β) : Set (Set β)",
+    "mem_mapSets": "theorem mem_mapSets {α : Type u_1} {β : Type u_2} {F : Filter α} {m : α → β} {s : Set β} : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F",
+    "preimage_univ": "theorem preimage_univ {α : Type u_1} {β : Type u_2} {f : α → β} : f ⁻¹' univ = univ",
     "mem_map": "theorem mem_map {α : Type u_1} {β : Type u_2} {f : Filter α} {m : α → β} {t : Set β} : t ∈ map m f ↔ m ⁻¹' t ∈ f",
     "preimage_id": "theorem preimage_id {α : Type u_1} {s : Set α} : id ⁻¹' s = s",
     "preimage_comp": "theorem preimage_comp {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : α → β} {g : β → γ} {s : Set γ} : g ∘ f ⁻¹' s = f ⁻¹' g ⁻¹' s",
     "Tendsto": "theorem Tendsto {α : Type u_1} {β : Type u_2} (f : α → β) (l₁ : Filter α) (l₂ : Filter β) : Prop",
+    "tendsto_atTop_atTop": "theorem tendsto_atTop_atTop {α : Type u_3} {β : Type u_4} [Nonempty α] [Preorder α] [IsDirectedOrder α] {f : α → β} [Preorder β] : Tendsto f atTop atTop ↔ ∀ (b : β), ∃ i, ∀ (a : α), i ≤ a → b ≤ f a",
     "ContinuousAt": "theorem ContinuousAt {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (x : X) : Prop",
     "continuousAt_iff_eps_delta": "theorem continuousAt_iff_eps_delta (f : ℝ → ℝ) (x : ℝ) : ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ (y : ℝ), dist y x < δ → dist (f y) (f x) < ε",
     "continuous_iff_continuousAt": "theorem continuous_iff_continuousAt {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} : Continuous f ↔ ∀ (x : X), ContinuousAt f x",
@@ -2273,6 +2285,31 @@
     "Tendsto.prodMk_nhds": "theorem Tendsto.prodMk_nhds {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {γ : Type u_5} {x : X} {y : Y} {f : Filter γ} {mx : γ → X} {my : γ → Y} (hx : Tendsto mx f (𝓝 x)) (hy : Tendsto my f (𝓝 y)) : Tendsto (fun c => (mx c, my c)) f (𝓝 (x, y))",
     "tendsto_add": "theorem tendsto_add {M : Type u_3} [TopologicalSpace M] [Add M] [ContinuousAdd M] {a b : M} : Tendsto (fun p => p.1 + p.2) (𝓝 (a, b)) (𝓝 (a + b))",
     "tendsto_mul": "theorem tendsto_mul {M : Type u_3} [TopologicalSpace M] [Mul M] [ContinuousMul M] {a b : M} : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))",
+    "Real.dist_eq": "theorem Real.dist_eq (x y : ℝ) : dist x y = |x - y|",
+    "abs_lt": "theorem abs_lt {α : Type u_1} [AddGroup α] [LinearOrder α] [AddLeftMono α] {a b : α} [AddRightMono α] : |a| < b ↔ -b < a ∧ a < b",
+    "half_pos": "theorem half_pos {α : Type u_1} [Semifield α] [PartialOrder α] [PosMulReflectLT α] {a : α} [IsStrictOrderedRing α] (h : 0 < a) : 0 < a / 2",
+    "tendsto_order": "theorem tendsto_order {α : Type u} {β : Type v} [ts : TopologicalSpace α] [Preorder α] [OrderTopology α] {f : β → α} {a : α} {x : Filter β} : Tendsto f x (𝓝 a) ↔ (∀ a' < a, ∀ᶠ (b : β) in x, a' < f b) ∧ ∀ a' > a, ∀ᶠ (b : β) in x, f b < a'",
+    "neg_lt_zero": "theorem neg_lt_zero {α : Type u} [AddGroup α] [LT α] [AddLeftStrictMono α] {a : α} : -a < 0 ↔ 0 < a",
+    "tendsto_neg": "theorem tendsto_neg {G : Type u_1} [TopologicalSpace G] [Neg G] [ContinuousNeg G] (a : G) : Tendsto Neg.neg (𝓝 a) (𝓝 (-a))",
+    "sub_eq_add_neg": "theorem sub_eq_add_neg {G : Type u_1} [SubNegMonoid G] (a b : G) : a - b = a + -b",
+    "tendsto_inv_atTop_zero": "theorem tendsto_inv_atTop_zero {𝕜 : Type u_1} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜] : Tendsto (fun r => r⁻¹) atTop (𝓝 0)",
+    "tendsto_natCast_atTop_atTop": "theorem tendsto_natCast_atTop_atTop {R : Type u_2} [Semiring R] [PartialOrder R] [IsOrderedRing R] [Archimedean R] : Tendsto Nat.cast atTop atTop",
+    "one_div": "theorem one_div {G : Type u_1} [DivInvMonoid G] (a : G) : 1 / a = a⁻¹",
+    "Function.comp_def": "theorem Function.comp_def {α : Sort u_1} {β : Sort u_2} {δ : Sort u_3} (f : β → δ) (g : α → β) : f ∘ g = fun x => f (g x)",
+    "Nat.cast_add": "theorem Nat.cast_add {R : Type u_1} [AddMonoidWithOne R] (m n : ℕ) : (↑(m + n) : R) = (↑m : R) + (↑n : R)",
+    "Nat.cast_one": "theorem Nat.cast_one {R : Type u_1} [AddMonoidWithOne R] : (↑1 : R) = 1",
+    "lt_trichotomy": "theorem lt_trichotomy {α : Type u_1} [LinearOrder α] (a b : α) : a < b ∨ a = b ∨ b < a",
+    "Eventually.exists": "theorem Eventually.exists {α : Type u} {p : α → Prop} {f : Filter α} [f.NeBot] (hp : ∀ᶠ (x : α) in f, p x) : ∃ x, p x",
+    "lt_of_lt_of_le": "theorem lt_of_lt_of_le {α : Type u_1} [Preorder α] {a b c : α} (hab : a < b) (hbc : b ≤ c) : a < c",
+    "lt_of_le_of_lt": "theorem lt_of_le_of_lt {α : Type u_1} [Preorder α] {a b c : α} (hab : a ≤ b) (hbc : b < c) : a < c",
+    "Tendsto.abs": "theorem Tendsto.abs {G : Type u_1} [TopologicalSpace G] [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] [OrderTopology G] {α : Type u_2} {l : Filter α} {f : α → G} {a : G} (h : Tendsto f l (𝓝 a)) : Tendsto (fun x => |f x|) l (𝓝 |a|)",
+    "abs_zero": "theorem abs_zero {α : Type u_1} [Lattice α] [AddGroup α] [AddLeftMono α] : |0| = 0",
+    "mul_zero": "theorem mul_zero {M₀ : Type u} [self : MulZeroClass M₀] (a : M₀) : a * 0 = 0",
+    "neg_zero": "theorem neg_zero {G : Type u_1} [NegZeroClass G] : -0 = 0",
+    "abs_mul": "theorem abs_mul {α : Type u_1} [Ring α] [LinearOrder α] [IsOrderedRing α] (a b : α) : |a * b| = |a| * |b|",
+    "abs_le": "theorem abs_le {G : Type u_1} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] {a b : G} : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b",
+    "abs_nonneg": "theorem abs_nonneg {α : Type u_1} [Lattice α] [AddGroup α] [AddLeftMono α] [AddRightMono α] (a : α) : 0 ≤ |a|",
+    "mul_le_mul_of_nonneg_right": "theorem mul_le_mul_of_nonneg_right {α : Type u_1} [Mul α] [Zero α] [Preorder α] {a b c : α} [MulPosMono α] (hbc : b ≤ c) (ha : 0 ≤ a) : b * a ≤ c * a",
     "le_refl": "theorem le_refl {α : Type u_1} [Preorder α] (a : α) : a ≤ a",
     "le_principal_iff": "theorem le_principal_iff {α : Type u} {s : Set α} {f : Filter α} : f ≤ 𝓟 s ↔ s ∈ f",
     "principal_mono": "theorem principal_mono {α : Type u} {s t : Set α} : 𝓟 s ≤ 𝓟 t ↔ s ⊆ t",
@@ -2283,18 +2320,30 @@
     "Eventually.of_forall": "theorem Eventually.of_forall {α : Type u} {p : α → Prop} {f : Filter α} (hp : ∀ (x : α), p x) : ∀ᶠ (x : α) in f, p x",
     "Eventually.mono": "theorem Eventually.mono {α : Type u} {p q : α → Prop} {f : Filter α} (hp : ∀ᶠ (x : α) in f, p x) (hq : ∀ (x : α), p x → q x) : ∀ᶠ (x : α) in f, q x",
     "Eventually.and": "theorem Eventually.and {α : Type u} {p q : α → Prop} {f : Filter α} : Filter.Eventually p f → Filter.Eventually q f → ∀ᶠ (x : α) in f, p x ∧ q x",
+    "evens_notMem_atTop": "theorem evens_notMem_atTop : {n | n % 2 = 0} ∉ atTop",
+    "univ_mem_mapSets": "theorem univ_mem_mapSets {α : Type u_1} {β : Type u_2} (F : Filter α) (m : α → β) : univ ∈ mapˢ F m",
+    "mapSets_of_superset": "theorem mapSets_of_superset {α : Type u_1} {β : Type u_2} {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapˢ F m) (hUV : U ⊆ V) : V ∈ mapˢ F m",
+    "inter_mem_mapSets": "theorem inter_mem_mapSets {α : Type u_1} {β : Type u_2} {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapˢ F m) (hV : V ∈ mapˢ F m) : U ∩ V ∈ mapˢ F m",
     "map_id": "theorem map_id {α : Type u_1} {f : Filter α} : map id f = f",
     "map_mono": "theorem map_mono {α : Type u_1} {β : Type u_2} {m : α → β} : Monotone (map m)",
     "map_map": "theorem map_map {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : Filter α} {m : α → β} {m' : β → γ} : map m' (map m f) = map (m' ∘ m) f",
     "tendsto_def": "theorem tendsto_def {α : Type u_1} {β : Type u_2} {f : α → β} {l₁ : Filter α} {l₂ : Filter β} : Tendsto f l₁ l₂ ↔ ∀ s ∈ l₂, f ⁻¹' s ∈ l₁",
     "tendsto_id": "theorem tendsto_id {α : Type u_1} {x : Filter α} : Tendsto id x x",
+    "tendsto_add_atTop_nat": "theorem tendsto_add_atTop_nat (k : ℕ) : Tendsto (fun a => a + k) atTop atTop",
     "Tendsto.mono_right": "theorem Tendsto.mono_right {α : Type u_1} {β : Type u_2} {f : α → β} {x : Filter α} {y z : Filter β} (hy : Tendsto f x y) (hz : y ≤ z) : Tendsto f x z",
     "Tendsto.comp": "theorem Tendsto.comp {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : α → β} {g : β → γ} {x : Filter α} {y : Filter β} {z : Filter γ} (hg : Tendsto g y z) (hf : Tendsto f x y) : Tendsto (g ∘ f) x z",
     "continuousAt_id": "theorem continuousAt_id {X : Type u_1} [TopologicalSpace X] {x : X} : ContinuousAt id x",
     "ContinuousAt.comp": "theorem ContinuousAt.comp {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : X → Y} {x : X} {g : Y → Z} (hg : ContinuousAt g (f x)) (hf : ContinuousAt f x) : ContinuousAt (g ∘ f) x",
     "Continuous.comp": "theorem Continuous.comp {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : X → Y} {g : Y → Z} (hg : Continuous g) (hf : Continuous f) : Continuous (g ∘ f)",
     "tendsto_const_nhds": "theorem tendsto_const_nhds {X : Type u} [TopologicalSpace X] {α : Type u_1} {x : X} {f : Filter α} : Tendsto (fun x_1 => x) f (𝓝 x)",
-    "Tendsto.add": "theorem Tendsto.add {M : Type u_1} [TopologicalSpace M] [Add M] [ContinuousAdd M] {α : Type u_2} {f g : α → M} {x : Filter α} {a b : M} (hf : Tendsto f x (𝓝 a)) (hg : Tendsto g x (𝓝 b)) : Tendsto (fun x => f x + g x) x (𝓝 (a + b))"
+    "Tendsto.add": "theorem Tendsto.add {M : Type u_1} [TopologicalSpace M] [Add M] [ContinuousAdd M] {α : Type u_2} {f g : α → M} {x : Filter α} {a b : M} (hf : Tendsto f x (𝓝 a)) (hg : Tendsto g x (𝓝 b)) : Tendsto (fun x => f x + g x) x (𝓝 (a + b))",
+    "Tendsto.neg": "theorem Tendsto.neg {G : Type u_1} {α : Type u_2} [TopologicalSpace G] [Neg G] [ContinuousNeg G] {f : α → G} {l : Filter α} {y : G} (h : Tendsto f l (𝓝 y)) : Tendsto (fun x => -f x) l (𝓝 (-y))",
+    "Tendsto.add_const": "theorem Tendsto.add_const {M : Type u_1} [TopologicalSpace M] [Add M] [SeparatelyContinuousAdd M] {α : Type u_2} {f : α → M} {x : Filter α} {a : M} (b : M) (hf : Tendsto f x (𝓝 a)) : Tendsto (fun x => f x + b) x (𝓝 (a + b))",
+    "Tendsto.sub": "theorem Tendsto.sub {G : Type u_1} {α : Type u_2} [TopologicalSpace G] [Sub G] [ContinuousSub G] {f g : α → G} {l : Filter α} {a b : G} (hf : Tendsto f l (𝓝 a)) (hg : Tendsto g l (𝓝 b)) : Tendsto (fun x => f x - g x) l (𝓝 (a - b))",
+    "Tendsto.sub_const": "theorem Tendsto.sub_const {G : Type u_1} {α : Type u_2} [TopologicalSpace G] [Sub G] [ContinuousSub G] {c : G} {f : α → G} {l : Filter α} (h : Tendsto f l (𝓝 c)) (b : G) : Tendsto (fun x => f x - b) l (𝓝 (c - b))",
+    "Tendsto.const_mul": "theorem Tendsto.const_mul {M : Type u_1} [TopologicalSpace M] [Mul M] [SeparatelyContinuousMul M] {α : Type u_2} {f : α → M} {x : Filter α} {a : M} (b : M) (hf : Tendsto f x (𝓝 a)) : Tendsto (fun x => b * f x) x (𝓝 (b * a))",
+    "tendsto_one_div_atTop_nhds_zero_nat": "theorem tendsto_one_div_atTop_nhds_zero_nat : Tendsto (fun n => 1 / (↑n : ℝ)) atTop (𝓝 0)",
+    "tendsto_one_div_add_atTop_nhds_zero_nat": "theorem tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto (fun n => 1 / ((↑n : ℝ) + 1)) atTop (𝓝 0)"
     }
   // LEAN_SIGS end
   // (a theorem as it is written in a proof, the same way for every one, from a review of 2026-12-11:
@@ -2358,14 +2407,14 @@
     { name: 'cases', kind: 'tactic', insert: 'cases x', sig: 'cases x',
      
      
-      en: 'Splits into the cases of x: for x : Bool, the goals for false and for true, one after the other.',
-      de: 'Teilt in die Fälle von x: für x : Bool die Ziele für false und für true, eines nach dem anderen.' },
+      en: 'Splits h into its cases: for h : False there is none, and the goal is closed.',
+      de: 'Zerlegt h in seine Fälle: Für h : False gibt es keinen, und das Ziel ist geschlossen.' },
     { name: 'revert', kind: 'tactic', insert: 'revert ', sig: 'revert x y',
       en: 'Takes variables back into the statement: from x : Bool and ⊢ P x it makes ⊢ ∀ x, P x.',
       de: 'Nimmt Variablen zurück in die Aussage: Aus x : Bool und ⊢ P x macht es ⊢ ∀ x, P x.' },
     { name: 'simp', kind: 'tactic', insert: 'simp', sig: 'simp   simp [h₁, h₂, …]   simp at h',
-      en: 'The simplifier: rewrites with the rules marked simp, again and again, until none applies, and computes bif true then a else b and the like. simp [h] adds your rule h; simp at h simplifies the assumption h instead of the goal.',
-      de: 'Der Simplifier: schreibt mit den Regeln mit der Marke simp um, immer wieder, bis keine mehr passt, und rechnet bif true then a else b und Ähnliches aus. simp [h] nimmt deine Regel h dazu; simp at h vereinfacht die Annahme h statt des Ziels.' },
+      en: 'The simplifier: rewrites with the rules marked simp, again and again, until none applies, also under fun, ∀ and ∃, where rw cannot. simp [h] adds your rule h; simp at h simplifies the assumption h instead of the goal.',
+      de: 'Der Simplifier: schreibt mit den Regeln mit der Marke simp um, immer wieder, bis keine mehr passt, auch unter fun, ∀ und ∃, wo rw es nicht kann. simp [h] nimmt deine Regel h dazu; simp at h vereinfacht die Annahme h statt des Ziels.' },
     { name: '<;>', kind: 'tactic', insert: ' <;> ', sig: 't₁ <;> t₂',
       en: 'Runs t₂ on every goal that t₁ leaves: cases x <;> cases y <;> rfl.',
       de: 'Führt t₂ auf jedem Ziel aus, das t₁ übrig lässt: cases x <;> cases y <;> rfl.' },
@@ -2385,6 +2434,8 @@
     { name: 'use', kind: 'tactic', insert: 'use ', sig: 'use a',
       en: 'For a goal ∃ a, P a: use a names the a, and leaves P a.',
       de: 'Für ein Ziel ∃ a, P a: use a nennt das a und lässt P a übrig.' },
+    { name: 'omega', kind: 'tactic', insert: 'omega', sig: 'omega', en: 'Closes goals of linear arithmetic on ℕ and ℤ (+, * by a number, %, /), also from such assumptions: 2 * N + 1 ≥ N, ¬ (2 * N + 1) % 2 = 0.', de: 'Schließt Ziele linearer Arithmetik auf ℕ und ℤ (+, * mit einer Zahl, %, /), auch aus solchen Annahmen: 2 * N + 1 ≥ N, ¬ (2 * N + 1) % 2 = 0.' },
+    { name: 'linarith', kind: 'tactic', insert: 'linarith', sig: 'linarith', en: 'Closes a goal <, ≤ or = (or False) that follows from the assumptions by adding them up, with numbers as factors.', de: 'Schließt ein Ziel <, ≤ oder = (oder False), das durch Addieren der Annahmen folgt, mit Zahlen als Faktoren.' },
     { name: 'mem_inter_iff', kind: 'rule', sig: 'x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T', en: 'In the intersection: in both.', de: 'Im Schnitt: in beiden.' },
     { name: 'univ', kind: 'rule', sig: 'univ = {x | True}', en: 'The set of all elements (rw [univ] unfolds it).', de: 'Die Menge aller Elemente (rw [univ] entfaltet sie).' },
     { name: 'mem_ofPred_eq', kind: 'rule', sig: '(a ∈ {x | p x}) = p a', en: 'In the set of the x with p x: p holds.', de: 'In der Menge der x mit p x: p gilt.' },
@@ -2435,12 +2486,24 @@
     { name: 'mem_top', kind: 'rule', sig: 'S ∈ ⊤ ↔ S = univ', en: 'The largest filter ⊤ has only univ.', de: 'Der größte Filter ⊤ hat nur univ.' },
     { name: 'mem_bot', kind: 'rule', sig: 'S ∈ ⊥', en: 'The smallest filter ⊥ has every set.', de: 'Der kleinste Filter ⊥ hat jede Menge.' },
     { name: 'mem_sup', kind: 'rule', sig: 'S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G', en: 'The sets of the supremum: those of both.', de: 'Die Mengen des Supremums: die von beiden.' },
+    { name: 'mem_cofinite', kind: 'rule', sig: 's ∈ cofinite ↔ sᶜ.Finite', en: 'Mathlib\'s cofinite filter: its sets have a finite complement (as cofiniteˢ).', de: 'Mathlibs kofiniter Filter: Seine Mengen haben ein endliches Komplement (wie cofiniteˢ).' },
+    { name: 'mem_atTop_sets', kind: 'rule', sig: 's ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s', en: 'Mathlib\'s atTop: its sets contain everything from some a on (as atTopˢ).', de: 'Mathlibs atTop: Seine Mengen enthalten alles ab einem a (wie atTopˢ).' },
+    { name: 'finite_Iio', kind: 'rule', sig: 'finite_Iio a : (Iio a).Finite', en: 'On ℕ: the numbers below a are finitely many.', de: 'Auf ℕ: Die Zahlen unter a sind endlich viele.' },
+    { name: 'mem_Iio', kind: 'rule', sig: 'x ∈ Iio a ↔ x < a', en: 'Iio a: the numbers below a.', de: 'Iio a: die Zahlen unter a.' },
+    { name: 'lt_of_not_ge', kind: 'rule', sig: '¬ b ≤ a → a < b', en: 'Not b ≤ a: then a < b.', de: 'Nicht b ≤ a: dann a < b.' },
+    { name: 'absurd', kind: 'rule', sig: 'absurd : P → ¬ P → Q', en: 'From P and not P: anything.', de: 'Aus P und nicht P: alles.' },
     { name: 'eventually_iff', kind: 'rule', sig: '(∀ᶠ x in F, P x) ↔ {x | P x} ∈ F', en: 'Eventually P: the set where P holds is in F.', de: 'Schließlich P: Die Menge, wo P gilt, liegt in F.' },
     { name: 'eventually_atTop', kind: 'rule', sig: '(∀ᶠ n in atTop, P n) ↔ ∃ N, ∀ n ≥ N, P n', en: 'Eventually in atTop: from some N on.', de: 'Schließlich in atTop: ab einem N.' },
+    { name: 'not_eventually', kind: 'rule', sig: '(¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x', en: 'Not eventually P: frequently not P.', de: 'Nicht schließlich P: häufig nicht P.' },
+    { name: 'frequently_atTop', kind: 'rule', sig: '(∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b', en: 'Frequently in atTop: above every a there is a b with P b.', de: 'Häufig in atTop: Über jedem a gibt es ein b mit P b.' },
+    { name: 'mapSets', kind: 'rule', aka: 'mapˢ', sig: 'mapˢ F m : Set (Set β)', en: 'The sets whose preimage under m is in F, written mapˢ F m.', de: 'Die Mengen, deren Urbild unter m in F liegt, geschrieben mapˢ F m.' },
+    { name: 'mem_mapSets', kind: 'rule', sig: 's ∈ mapˢ F m ↔ m ⁻¹\' s ∈ F', en: 'What it means to be in mapˢ F m.', de: 'Was es heißt, in mapˢ F m zu liegen.' },
+    { name: 'preimage_univ', kind: 'rule', sig: 'm ⁻¹\' univ = univ', en: 'The preimage of everything is everything.', de: 'Das Urbild von allem ist alles.' },
     { name: 'mem_map', kind: 'rule', sig: 'S ∈ map f F ↔ f ⁻¹\' S ∈ F', en: 'The sets of the image filter: their preimage is in F.', de: 'Die Mengen des Bildfilters: Ihr Urbild liegt in F.' },
     { name: 'preimage_id', kind: 'rule', sig: 'id ⁻¹\' S = S', en: 'The preimage under id.', de: 'Das Urbild unter id.' },
     { name: 'preimage_comp', kind: 'rule', sig: '(g ∘ f) ⁻¹\' S = f ⁻¹\' (g ⁻¹\' S)', en: 'The preimage under a composition.', de: 'Das Urbild unter einer Verkettung.' },
     { name: 'Tendsto', kind: 'rule', sig: 'Tendsto f F G = (map f F ≤ G)', en: 'f maps F into G (rw [Tendsto] unfolds it).', de: 'f bildet F in G ab (rw [Tendsto] entfaltet es).' },
+    { name: 'tendsto_atTop_atTop', kind: 'rule', sig: 'Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a', en: 'f tends to infinity: above every b from some i on.', de: 'f geht gegen unendlich: über jedem b ab einem i.' },
     { name: 'ContinuousAt', kind: 'rule', sig: 'ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))', en: 'Continuity at x (rw [ContinuousAt] unfolds it).', de: 'Stetigkeit in x (rw [ContinuousAt] entfaltet sie).' },
     { name: 'continuousAt_iff_eps_delta', kind: 'rule', sig: 'ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε', en: 'Continuity at x is the ε-δ statement.', de: 'Stetigkeit in x ist die ε-δ-Aussage.' },
     { name: 'continuous_iff_continuousAt', kind: 'rule', sig: 'Continuous f ↔ ∀ x, ContinuousAt f x', en: 'Continuous: continuous at every point.', de: 'Stetig: stetig in jedem Punkt.' },
@@ -2450,6 +2513,31 @@
     { name: 'Tendsto.prodMk_nhds', kind: 'rule', sig: 'Tendsto u F (𝓝 a) → Tendsto v F (𝓝 b) → Tendsto (fun n => (u n, v n)) F (𝓝 (a, b))', en: 'Two limits make a limit of pairs.', de: 'Zwei Grenzwerte ergeben einen Grenzwert von Paaren.' },
     { name: 'tendsto_add', kind: 'rule', sig: 'Tendsto (fun p => p.1 + p.2) (𝓝 (a, b)) (𝓝 (a + b))', en: '+ is continuous.', de: '+ ist stetig.' },
     { name: 'tendsto_mul', kind: 'rule', sig: 'Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))', en: '* is continuous.', de: '* ist stetig.' },
+    { name: 'Real.dist_eq', kind: 'rule', sig: 'dist x y = |x - y|', en: 'The distance in ℝ.', de: 'Der Abstand in ℝ.' },
+    { name: 'abs_lt', kind: 'rule', sig: '|a| < b ↔ -b < a ∧ a < b', en: 'The absolute value below b: a between -b and b.', de: 'Der Betrag unter b: a zwischen -b und b.' },
+    { name: 'half_pos', kind: 'rule', sig: '0 < ε → 0 < ε / 2', en: 'Half of a positive number is positive.', de: 'Die Hälfte einer positiven Zahl ist positiv.' },
+    { name: 'tendsto_order', kind: 'rule', sig: 'Tendsto f F (𝓝 a) ↔ (∀ a\' < a, ∀ᶠ x in F, a\' < f x) ∧ (∀ a\' > a, ∀ᶠ x in F, f x < a\')', en: 'A limit in ℝ: eventually above every a\' < a and below every a\' > a.', de: 'Ein Grenzwert in ℝ: schließlich über jedem a\' < a und unter jedem a\' > a.' },
+    { name: 'neg_lt_zero', kind: 'rule', sig: '-a < 0 ↔ 0 < a', en: '-a is negative exactly when a is positive.', de: '-a ist genau dann negativ, wenn a positiv ist.' },
+    { name: 'tendsto_neg', kind: 'rule', sig: 'tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))', en: '- is continuous.', de: '- ist stetig.' },
+    { name: 'sub_eq_add_neg', kind: 'rule', sig: 'a - b = a + -b', en: 'Minus is plus the negative.', de: 'Minus ist plus das Negative.' },
+    { name: 'tendsto_inv_atTop_zero', kind: 'rule', sig: 'Tendsto (fun x => x⁻¹) atTop (𝓝 0)', en: 'x⁻¹ tends to 0 as x tends to infinity.', de: 'x⁻¹ geht gegen 0, wenn x gegen unendlich geht.' },
+    { name: 'tendsto_natCast_atTop_atTop', kind: 'rule', sig: 'Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop', en: 'The natural numbers in ℝ tend to infinity.', de: 'Die natürlichen Zahlen in ℝ gehen gegen unendlich.' },
+    { name: 'one_div', kind: 'rule', sig: '1 / a = a⁻¹', en: 'One over a is the inverse.', de: 'Eins durch a ist das Inverse.' },
+    { name: 'Function.comp_def', kind: 'rule', sig: 'f ∘ g = fun x => f (g x)', en: 'The composition, written out.', de: 'Die Verkettung, ausgeschrieben.' },
+    { name: 'Nat.cast_add', kind: 'rule', sig: '((m + n : ℕ) : ℝ) = m + n', en: 'The cast of a sum.', de: 'Die Umwandlung einer Summe.' },
+    { name: 'Nat.cast_one', kind: 'rule', sig: '((1 : ℕ) : ℝ) = 1', en: 'The cast of 1.', de: 'Die Umwandlung von 1.' },
+    { name: 'lt_trichotomy', kind: 'rule', sig: 'lt_trichotomy a b : a < b ∨ a = b ∨ b < a', en: 'Two real numbers: smaller, equal or larger.', de: 'Zwei reelle Zahlen: kleiner, gleich oder größer.' },
+    { name: 'Eventually.exists', kind: 'rule', sig: '(∀ᶠ n in atTop, P n) → ∃ n, P n', en: 'Eventually P: then P holds somewhere.', de: 'Schließlich P: dann gilt P irgendwo.' },
+    { name: 'lt_of_lt_of_le', kind: 'rule', sig: 'a < b → b ≤ c → a < c', en: '< then ≤ gives <.', de: '< und dann ≤ ergibt <.' },
+    { name: 'lt_of_le_of_lt', kind: 'rule', sig: 'a ≤ b → b < c → a < c', en: '≤ then < gives <.', de: '≤ und dann < ergibt <.' },
+    { name: 'Tendsto.abs', kind: 'rule', sig: 'Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)', en: 'The absolute value is continuous.', de: 'Der Betrag ist stetig.' },
+    { name: 'abs_zero', kind: 'rule', sig: '|0| = 0', en: 'The absolute value of 0.', de: 'Der Betrag von 0.' },
+    { name: 'mul_zero', kind: 'rule', sig: 'a * 0 = 0', en: 'Times 0 is 0.', de: 'Mal 0 ist 0.' },
+    { name: 'neg_zero', kind: 'rule', sig: '-0 = 0', en: 'Minus 0 is 0.', de: 'Minus 0 ist 0.' },
+    { name: 'abs_mul', kind: 'rule', sig: 'abs_mul a b : |a * b| = |a| * |b|', en: 'The absolute value of a product.', de: 'Der Betrag eines Produkts.' },
+    { name: 'abs_le', kind: 'rule', sig: '|a| ≤ b ↔ -b ≤ a ∧ a ≤ b', en: 'The absolute value at most b: a between -b and b.', de: 'Der Betrag höchstens b: a zwischen -b und b.' },
+    { name: 'abs_nonneg', kind: 'rule', sig: 'abs_nonneg a : 0 ≤ |a|', en: 'An absolute value is not negative.', de: 'Ein Betrag ist nicht negativ.' },
+    { name: 'mul_le_mul_of_nonneg_right', kind: 'rule', sig: 'b ≤ c → 0 ≤ a → b * a ≤ c * a', en: 'Multiplying by a ≥ 0 keeps ≤.', de: 'Multiplizieren mit a ≥ 0 erhält ≤.' },
     { name: 'le_refl', kind: 'lemma', sig: 'F ≤ F', en: 'Proved by you in Order: every filter lies below itself.', de: 'Von dir bewiesen in „Ordnung“: Jeder Filter liegt unter sich selbst.' },
     { name: 'le_principal_iff', kind: 'lemma', sig: 'F ≤ 𝓟 S ↔ S ∈ F', en: 'Proved by you in Order: F lies inside S exactly when S ∈ F.', de: 'Von dir bewiesen in „Ordnung“: F liegt genau dann in S, wenn S ∈ F.' },
     { name: 'principal_mono', kind: 'lemma', sig: '𝓟 S ≤ 𝓟 T ↔ S ⊆ T', en: 'Proved by you in Order: principal filters are ordered as their sets.', de: 'Von dir bewiesen in „Ordnung“: Hauptfilter sind geordnet wie ihre Mengen.' },
@@ -2460,11 +2548,16 @@
     { name: 'Eventually.of_forall', kind: 'lemma', sig: '(∀ x, P x) → ∀ᶠ x in F, P x', en: 'Proved by you in Eventually: always, so eventually.', de: 'Von dir bewiesen in „Schließlich“: Immer, also schließlich.' },
     { name: 'Eventually.mono', kind: 'lemma', sig: '(∀ᶠ x in F, P x) → (∀ x, P x → Q x) → ∀ᶠ x in F, Q x', en: 'Proved by you in Eventually: eventually P, and P gives Q: eventually Q.', de: 'Von dir bewiesen in „Schließlich“: Schließlich P, und aus P folgt Q: schließlich Q.' },
     { name: 'Eventually.and', kind: 'lemma', sig: '(∀ᶠ x in F, P x) → (∀ᶠ x in F, Q x) → ∀ᶠ x in F, P x ∧ Q x', en: 'Proved by you in Eventually: eventually both.', de: 'Von dir bewiesen in „Schließlich“: Schließlich beides.' },
+    { name: 'evens_notMem_atTop', kind: 'lemma', sig: '{n : ℕ | n % 2 = 0} ∉ atTop', en: 'Proved by you in Eventually: the even numbers are not eventually all numbers.', de: 'Von dir bewiesen in „Schließlich“: Die geraden Zahlen sind nicht schließlich alle Zahlen.' },
+    { name: 'univ_mem_mapSets', kind: 'lemma', sig: 'univ ∈ mapˢ F m', en: 'Proved by you in Map and Limit: the preimage of univ is in F.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Das Urbild von univ liegt in F.' },
+    { name: 'mapSets_of_superset', kind: 'lemma', sig: 'U ∈ mapˢ F m → U ⊆ V → V ∈ mapˢ F m', en: 'Proved by you in Map and Limit: a larger set has a larger preimage.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Eine größere Menge hat ein größeres Urbild.' },
+    { name: 'inter_mem_mapSets', kind: 'lemma', sig: 'U ∈ mapˢ F m → V ∈ mapˢ F m → U ∩ V ∈ mapˢ F m', en: 'Proved by you in Map and Limit: the preimage of an intersection.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Das Urbild eines Schnitts.' },
     { name: 'map_id', kind: 'lemma', sig: 'map id F = F', en: 'Proved by you in Map and Limit: the image under id.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Das Bild unter id.' },
     { name: 'map_mono', kind: 'lemma', sig: 'F ≤ G → map f F ≤ map f G', en: 'Proved by you in Map and Limit: map is monotone.', de: 'Von dir bewiesen in „Bild und Grenzwert“: map ist monoton.' },
     { name: 'map_map', kind: 'lemma', sig: 'map g (map f F) = map (g ∘ f) F', en: 'Proved by you in Map and Limit: the image of the image.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Das Bild des Bilds.' },
     { name: 'tendsto_def', kind: 'lemma', sig: 'Tendsto f F G ↔ ∀ S ∈ G, f ⁻¹\' S ∈ F', en: 'Proved by you in Map and Limit: the preimage of each set of G is in F.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Das Urbild jeder Menge von G liegt in F.' },
     { name: 'tendsto_id', kind: 'lemma', sig: 'Tendsto id F F', en: 'Proved by you in Map and Limit: the identity.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Die Identität.' },
+    { name: 'tendsto_add_atTop_nat', kind: 'lemma', sig: 'tendsto_add_atTop_nat k : Tendsto (fun n => n + k) atTop atTop', en: 'Proved by you in Map and Limit: n + k tends to infinity.', de: 'Von dir bewiesen in „Bild und Grenzwert“: n + k geht gegen unendlich.' },
     { name: 'Tendsto.mono_right', kind: 'lemma', sig: 'Tendsto f F G → G ≤ H → Tendsto f F H', en: 'Proved by you in Map and Limit: a larger target.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Ein größeres Ziel.' },
     { name: 'Tendsto.comp', kind: 'lemma', sig: 'Tendsto g G H → Tendsto f F G → Tendsto (g ∘ f) F H', en: 'Proved by you in Map and Limit: limits compose.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Grenzwerte hintereinander.' },
     { name: 'continuousAt_id', kind: 'lemma', sig: 'ContinuousAt id x', en: 'Proved by you in Continuity: id is continuous.', de: 'Von dir bewiesen in „Stetigkeit“: id ist stetig.' },
@@ -2472,7 +2565,15 @@
     { name: 'Continuous.comp', kind: 'lemma', sig: 'Continuous g → Continuous f → Continuous (g ∘ f)', en: 'Proved by you in Continuity: continuous maps compose.', de: 'Von dir bewiesen in „Stetigkeit“: Verkettungen stetiger Abbildungen sind stetig.' },
     { name: 'tendsto_const_nhds', kind: 'lemma', sig: 'Tendsto (fun n => c) atTop (𝓝 c)', en: 'Proved by you in Limits in ℝ: a constant sequence converges.', de: 'Von dir bewiesen in „Grenzwerte in ℝ“: Eine konstante Folge konvergiert.' },
     { name: 'Tendsto.congr\'', kind: 'lemma', sig: '(∀ᶠ n in F, u n = v n) → Tendsto u F G → Tendsto v F G', en: 'Proved by you in Limits in ℝ: eventually equal maps have the same limits.', de: 'Von dir bewiesen in „Grenzwerte in ℝ“: Schließlich gleiche Abbildungen haben dieselben Grenzwerte.' },
-    { name: 'Tendsto.add', kind: 'lemma', sig: 'Tendsto u F (𝓝 a) → Tendsto v F (𝓝 b) → Tendsto (fun n => u n + v n) F (𝓝 (a + b))', en: 'Proved by you in Limits in ℝ: the limit of a sum.', de: 'Von dir bewiesen in „Grenzwerte in ℝ“: Der Grenzwert einer Summe.' }
+    { name: 'Tendsto.add', kind: 'lemma', sig: 'Tendsto u F (𝓝 a) → Tendsto v F (𝓝 b) → Tendsto (fun n => u n + v n) F (𝓝 (a + b))', en: 'Proved by you in Limits in ℝ: the limit of a sum.', de: 'Von dir bewiesen in „Grenzwerte in ℝ“: Der Grenzwert einer Summe.' },
+    { name: 'Tendsto.neg', kind: 'lemma', sig: 'Tendsto u F (𝓝 a) → Tendsto (fun n => -u n) F (𝓝 (-a))', en: 'Proved by you in Limit Theorems: the limit of -u.', de: 'Von dir bewiesen in „Grenzwertsätze“: Der Grenzwert von -u.' },
+    { name: 'Tendsto.add_const', kind: 'lemma', sig: 'Tendsto.add_const c : Tendsto u F (𝓝 a) → Tendsto (fun n => u n + c) F (𝓝 (a + c))', en: 'Proved by you in Limit Theorems: plus a constant.', de: 'Von dir bewiesen in „Grenzwertsätze“: Plus eine Konstante.' },
+    { name: 'Tendsto.sub', kind: 'lemma', sig: 'Tendsto u F (𝓝 a) → Tendsto v F (𝓝 b) → Tendsto (fun n => u n - v n) F (𝓝 (a - b))', en: 'Proved by you in Limit Theorems: the limit of a difference.', de: 'Von dir bewiesen in „Grenzwertsätze“: Der Grenzwert einer Differenz.' },
+    { name: 'Tendsto.sub_const', kind: 'lemma', sig: 'Tendsto.sub_const c : Tendsto u F (𝓝 a) → Tendsto (fun n => u n - c) F (𝓝 (a - c))', en: 'Proved by you in Limit Theorems: minus a constant.', de: 'Von dir bewiesen in „Grenzwertsätze“: Minus eine Konstante.' },
+    { name: 'Tendsto.const_mul', kind: 'lemma', sig: 'Tendsto.const_mul c : Tendsto u F (𝓝 a) → Tendsto (fun n => c * u n) F (𝓝 (c * a))', en: 'Proved by you in Limit Theorems: times a constant.', de: 'Von dir bewiesen in „Grenzwertsätze“: Mal eine Konstante.' },
+    { name: 'tendsto_one_div_atTop_nhds_zero_nat', kind: 'lemma', sig: 'Tendsto (fun n : ℕ => 1 / (n : ℝ)) atTop (𝓝 0)', en: 'Proved by you in Limit Theorems: 1 / n tends to 0.', de: 'Von dir bewiesen in „Grenzwertsätze“: 1 / n geht gegen 0.' },
+    { name: 'tendsto_one_div_add_atTop_nhds_zero_nat', kind: 'lemma', sig: 'Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0)', en: 'Proved by you in Limit Theorems: 1 / (n + 1) tends to 0.', de: 'Von dir bewiesen in „Grenzwertsätze“: 1 / (n + 1) geht gegen 0.' },
+    { name: 'tendsto_of_tendsto_of_tendsto_of_le_of_le\'', kind: 'lemma', sig: 'Tendsto u F (𝓝 a) → Tendsto w F (𝓝 a) → (∀ᶠ n in F, u n ≤ v n) → (∀ᶠ n in F, v n ≤ w n) → Tendsto v F (𝓝 a)', en: 'Proved by you in Limit Theorems: squeezed between two sequences with the same limit.', de: 'Von dir bewiesen in „Grenzwertsätze“: Eingeschlossen zwischen zwei Folgen mit demselben Grenzwert.' },
   ]
   Object.assign(DE, {
     'without generalizing': 'ohne generalizing', Proof: 'Beweis', 'Run': 'Ausführen', 'Inventory': 'Inventar', Tactics: 'Taktiken', Theorems: 'Sätze',
@@ -4792,7 +4893,7 @@
   // drawing without putting back is a multi-stage experiment (each draw depends on the ones before). Since
   // 2026-12-07 (later) Binomial comes first, with Sequences in it; the side way in the middle column under
   // [0, 1], the user)
-  const PREDS = { 'Sets': [], 'Filters': ['Sets'], 'Building': ['Filters'], 'Order': ['Building'], 'Eventually': ['Order'], 'Map': ['Eventually'], 'Continuity': ['Map'], 'Limits': ['Continuity'] }
+  const PREDS = { 'Sets': [], 'Filters': ['Sets'], 'Building': ['Filters'], 'Order': ['Building'], 'Eventually': ['Order'], 'Map': ['Eventually'], 'Continuity': ['Map'], 'Limits': ['Continuity'], 'Theorems': ['Limits'] }
   // (Hypergeometric straight under Binomial since 2026-12-10, the user)
   const COLUMN = {}
   const fetched = new Set()
@@ -4851,7 +4952,7 @@
       // (the worlds before chance have no number: a sign of their own)
       const sign = /Circuits\/$/.test(w.path) ? '∧' : /Discrete\/$/.test(w.path) ? 'P' : /ENNReal\/$/.test(w.path) ? '∞' : /Unit-Interval\/$/.test(w.path) ? 'I' : '•'
       // (the worlds of chance: a sign of their own too; a two-stage tree for the stages, a ring for the coin)
-      const SIGNS = { 'Sets': '{ }', 'Filters': '𝓕', 'Building': '𝓟', 'Order': '≤', 'Eventually': '∀ᶠ', 'Map': '→', 'Continuity': '𝓝', 'Limits': 'ℝ' }
+      const SIGNS = { 'Sets': '{ }', 'Filters': '𝓕', 'Building': '𝓟', 'Order': '≤', 'Eventually': '∀ᶠ', 'Map': '→', 'Continuity': '𝓝', 'Limits': 'ℝ', 'Theorems': '±' }
       const ws = slug(w)
       if (ws === 'Bernoulli') g.append(svg('circle', { cx: x, cy: y, r: r - 4, class: 'pg-map-coin' }))
       g.append(svg('text', { x, y: y + 5.5, 'text-anchor': 'middle', class: 'pg-map-n' + (/^Discrete$/.test(ws) ? ' pg-map-bf' : '') }, SIGNS[ws] ?? (/^Discrete$/.test(ws) ? 'P' : w.num || sign)))

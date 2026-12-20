@@ -50,6 +50,33 @@ exact hε
 :::
 ::::
 
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) ↔ Tendsto u atTop (𝓝 a)") (new := "Real.dist_eq, simp") (uses := "Metric.tendsto_atTop, Real.dist_eq, tendsto_const_nhds, dist_self, rfl, rw, simp")
+:::en
+*The definition of the course,* with `|u n - a|` in place of `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` rewrites with `h` also under `∀` and `∃`, where `rw` cannot.
+
+Source: Lean course, sheet 2.6-b, exercise 32.
+:::
+
+:::de
+*Die Definition des Kurses,* mit `|u n - a|` statt `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` schreibt mit `h` auch unter `∀` und `∃` um, wo `rw` es nicht kann.
+
+Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 32.
+:::
+
+:::solution
+```
+rw [Metric.tendsto_atTop]
+simp [Real.dist_eq]
+```
+:::
+:::solution
+```
+rw [Metric.tendsto_atTop]
+rfl
+```
+:::
+::::
+
 ::::leanonly (proof := "(u v : ℕ → ℝ) (a : ℝ) (h : ∃ N, ∀ n ≥ N, u n = v n) (hu : Tendsto u atTop (𝓝 a)) : Tendsto v atTop (𝓝 a)") (new := "") (uses := "Metric.tendsto_atTop, le_trans, le_max_left, le_max_right, tendsto_const_nhds, inter_mem_atTopSets, atTopSets_of_superset, mem_atTopSets, exact, intro, obtain, rw, use")
 :::en
 *Equal from some N on: the usual way.*
@@ -73,7 +100,7 @@ exact hM n (le_trans (le_max_right N M) hn)
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {u v : α → β} (h : ∀ᶠ n in F, u n = v n) (hu : Tendsto u F G) : Tendsto v F G") (lemma := "Tendsto.congr'") (new := "") (uses := "tendsto_def, mem_preimage, tendsto_const_nhds, preimage_comp, preimage_id, preimage_inter, exact, filter_upwards, intro, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {u v : α → β} (h : ∀ᶠ n in F, u n = v n) (hu : Tendsto u F G) : Tendsto v F G") (lemma := "Tendsto.congr'") (new := "") (uses := "tendsto_def, mem_preimage, tendsto_const_nhds, preimage_comp, preimage_id, preimage_univ, exact, filter_upwards, intro, rw")
 :::en
 *The same with filters,* for all filters.
 :::
@@ -110,7 +137,38 @@ exact Tendsto.congr' h hu
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, apply, exact")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u (n + 1)) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, tendsto_add_atTop_nat, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, apply, exact")
+:::en
+*Shifted by one:* `u` after `n ↦ n + 1`.
+
+Source: Lean course, sheet 2.6-b, exercise 20.
+:::
+
+:::de
+*Um eins verschoben:* `u` nach `n ↦ n + 1`.
+
+Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 20.
+:::
+
+:::solution
+```
+exact Tendsto.comp hu (tendsto_add_atTop_nat 1)
+```
+:::
+:::solution
+```
+exact hu.comp (tendsto_add_atTop_nat 1)
+```
+:::
+:::solution
+```
+apply Tendsto.comp hu
+exact tendsto_add_atTop_nat 1
+```
+:::
+::::
+
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, tendsto_add_atTop_nat, tendsto_def, apply, exact")
 :::en
 *Subsequences.* `StrictMono.tendsto_atTop : StrictMono φ → Tendsto φ atTop atTop`.
 :::
@@ -132,7 +190,54 @@ exact StrictMono.tendsto_atTop hφ
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add, have") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, Tendsto.congr', tendsto_const_nhds, StrictMono.tendsto_atTop, tendsto_def, exact, have")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, Tendsto.congr', tendsto_const_nhds, inter_mem_atTopSets, atTopSets_of_superset, constructor, exact, have, intro, linarith, obtain, rw, use")
+:::en
+*The sum, the usual way:* with `ε / 2` and `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` closes a goal `<`, `≤` or `=` that follows from the assumptions by adding them up.
+
+Source: Lean course, sheet 2.6-a, exercise 4.
+:::
+
+:::de
+*Die Summe, wie üblich:* mit `ε / 2` und `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` schließt ein Ziel `<`, `≤` oder `=`, das durch Addieren der Annahmen folgt.
+
+Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 4.
+:::
+
+:::solution
+```
+intro ε hε
+obtain ⟨N₁, h₁⟩ := hu (ε / 2) (half_pos hε)
+obtain ⟨N₂, h₂⟩ := hv (ε / 2) (half_pos hε)
+use max N₁ N₂
+intro n hn
+have a1 := h₁ n (le_trans (le_max_left N₁ N₂) hn)
+have a2 := h₂ n (le_trans (le_max_right N₁ N₂) hn)
+rw [abs_lt] at a1 a2 ⊢
+obtain ⟨a1l, a1r⟩ := a1
+obtain ⟨a2l, a2r⟩ := a2
+constructor
+linarith
+linarith
+```
+:::
+:::solution
+```
+intro ε hε
+obtain ⟨N₁, h₁⟩ := hu (ε / 2) (half_pos hε)
+obtain ⟨N₂, h₂⟩ := hv (ε / 2) (half_pos hε)
+use max N₁ N₂
+intro n hn
+have a1 := h₁ n (le_trans (le_max_left N₁ N₂) hn)
+have a2 := h₂ n (le_trans (le_max_right N₁ N₂) hn)
+rw [abs_lt] at a1 a2 ⊢
+obtain ⟨a1l, a1r⟩ := a1
+obtain ⟨a2l, a2r⟩ := a2
+exact ⟨by linarith, by linarith⟩
+```
+:::
+::::
+
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add, have") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, Tendsto.congr', tendsto_const_nhds, abs_lt, half_pos, exact, have")
 :::en
 *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
 `have h := …` keeps a statement.
@@ -158,7 +263,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) (hφ : StrictMono φ) : Tendsto (fun n => u (φ n) * v n) atTop (𝓝 (a * b))") (new := "tendsto_mul") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.prodMk_nhds, tendsto_mul, Tendsto.add, Tendsto.congr', tendsto_add, tendsto_const_nhds, exact, have")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) (hφ : StrictMono φ) : Tendsto (fun n => u (φ n) * v n) atTop (𝓝 (a * b))") (new := "tendsto_mul") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.prodMk_nhds, tendsto_mul, Tendsto.add, Tendsto.congr', tendsto_add, abs_lt, exact, have")
 :::en
 *Boss: a product with a subsequence.*
 :::

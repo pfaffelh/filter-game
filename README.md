@@ -10,7 +10,8 @@ assumes the basic tactics of Lean, as in the Natural Number Game or the
 The machinery (a static [Verso](https://github.com/leanprover/verso) site, `FilterGame/game.js` for the
 stage, `server/bridge.py` with a pool of [Lean REPLs](https://github.com/leanprover-community/repl))
 is copied from the [Probability Game](https://github.com/pfaffelh/probability-game); its README explains
-it. The Lean base is Mathlib (`import Mathlib.Topology.Instances.Real.Lemmas`); the rules of the game
+it. The Lean base is Mathlib (`import Mathlib.Topology.Instances.Real.Lemmas` and
+`import Mathlib.Order.Filter.AtTopBot.Archimedean`); the rules of the game
 are in `Lean/Rules.lean`.
 
 ## Worlds
@@ -21,7 +22,10 @@ See `PLAN.md`.
 
 The exercises follow *Mathematics in Lean* (Jeremy Avigad, Patrick Massot; chapter Topology, section
 Filters; Apache 2.0) and *Formalising Mathematics* (Bhavik Mehta, Kevin Buzzard; section Filters;
-Apache 2.0).
+Apache 2.0), and the exercise sheets 2.6-a (limits with ε and N) and 2.6-b (filters) of Peter
+Pfaffelhuber's Lean course at the University of Freiburg, https://pfaffelh.github.io/leancourse/, which
+the game replaces: every level from a sheet names its exercise ("Source: Lean course, sheet 2.6-b,
+exercise 21"). `PLAN.md` maps the exercises to the levels.
 
 ## Working on it
 

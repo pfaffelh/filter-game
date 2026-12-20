@@ -3,7 +3,8 @@
 # * Lean/Rules.lean and Lean/World*.lean: the contexts (the rules of the proofs and of the boards);
 # * the solutions of the levels (`:::solution` in FilterGame/Worlds/*.lean), as a player types them,
 #   each in the rules of its level;
-# each with `import $BASE` in front (default Mathlib.Topology.Instances.Real.Lemmas), as the bridge loads them.
+# each with `import M` for each module M of $BASE in front (default Mathlib.Topology.Instances.Real.Lemmas and
+# Mathlib.Order.Filter.AtTopBot.Archimedean), as the bridge loads them.
 # Usage: ./check-proofs.sh [journal]   (default ~/Code/lean/journal); KEEPGOING=1: all files, not
 # only up to the first that fails.
 set -e
@@ -11,11 +12,11 @@ here=$(cd "$(dirname "$0")" && pwd)
 project=${1:-$HOME/Code/lean/journal}
 cd "$project"
 tmp=$(mktemp -d)
-export BASE=${BASE:-Mathlib.Topology.Instances.Real.Lemmas}
+export BASE=${BASE:-Mathlib.Topology.Instances.Real.Lemmas Mathlib.Order.Filter.AtTopBot.Archimedean}
 failed=0
 for f in "$here"/Lean/*.lean; do
   echo "checking the rules $(basename "$f")"
-  { echo "import $BASE"; cat "$f"; } > "$tmp/$(basename "$f")"
+  { for m in $BASE; do echo "import $m"; done; cat "$f"; } > "$tmp/$(basename "$f")"
   lake env lean "$tmp/$(basename "$f")"
 done
 # the solutions of the levels (`:::solution`, read by tests/levels.py), each world in the rules of
@@ -67,7 +68,7 @@ for world, levels in allw.items():
                 files.setdefault(key, []).append(f"example {l['proof']} := by\n{body}\n")
 for (world, context), exs in files.items():
     name = f"Solutions{world}-{Path(context).stem}.lean"
-    (tmp / name).write_text('import ' + os.environ['BASE'] + '\n' + (here / context).read_text() + '\n' + "axiom quizNotProved {p : Prop} : p\n" + '\n'.join(exs))
+    (tmp / name).write_text(''.join('import ' + m + '\n' for m in os.environ['BASE'].split()) + (here / context).read_text() + '\n' + "axiom quizNotProved {p : Prop} : p\n" + '\n'.join(exs))
 PY
 for f in "$tmp"/Solutions*.lean; do
   echo "checking the solutions $(basename "$f")"

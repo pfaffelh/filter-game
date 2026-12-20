@@ -31,7 +31,7 @@ names = list(dict.fromkeys(re.findall(r"\{ name: '([^']+)', kind: '(?:rule|lemma
 names = [n for n in names if not re.match(r'^([a-z]|\(.*\))\.\d', n)]  # (p.2: the proof of a variable, no theorem)
 rules = (here / 'Lean/Rules.lean').read_text()
 head, sep, tail = rules.rpartition('end FilterGame')
-lines = ['import Mathlib.Topology.Instances.Real.Lemmas'] + head.splitlines()
+lines = ['import Mathlib.Topology.Instances.Real.Lemmas', 'import Mathlib.Order.Filter.AtTopBot.Archimedean'] + head.splitlines()
 first = len(lines) + 1
 lines += ['set_option pp.universes false', 'set_option pp.mvars false', 'set_option pp.coercions.types true'] + [f'#check {n}' for n in names] + [sep + tail]
 with tempfile.NamedTemporaryFile('w', suffix='.lean', delete=False) as f:

@@ -139,7 +139,37 @@ rw [mem_principal]
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) : F ≤ ⊤") (lemma := "le_top") (new := "mem_top") (uses := "le_def, mem_top, univ_mem, mem_of_superset, inter_mem_iff, univ_mem', principal_mono, le_principal_iff, exact, intro, rw")
+::::leanonly (proof := ": (cofinite : Filter ℕ) ≤ atTop") (new := "mem_cofinite, mem_atTop_sets, finite_Iio, mem_Iio, lt_of_not_ge, absurd, by_cases") (uses := "le_def, mem_atTop_sets, mem_cofinite, Finite.subset, finite_Iio, mem_Iio, absurd, lt_of_not_ge, compl_subset_compl, principal_mono, le_principal_iff, compl_inter, Finite.union, apply, by_cases, exact, intro, obtain, rw")
+:::en
+*Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. On `ℕ`, `finite_Iio a : (Iio a).Finite`: below `a` there are finitely many numbers.
+
+Source: Lean course, sheet 2.6-b, exercise 30.
+:::
+
+:::de
+*Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. Auf `ℕ` gilt `finite_Iio a : (Iio a).Finite`: Unter `a` liegen endlich viele Zahlen.
+
+Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 30.
+:::
+
+:::solution
+```
+rw [le_def]
+intro s hs
+rw [mem_atTop_sets] at hs
+obtain ⟨a, ha⟩ := hs
+rw [mem_cofinite]
+apply Finite.subset (finite_Iio a)
+intro n hn
+rw [mem_Iio]
+by_cases h : a ≤ n
+exact absurd (ha n h) hn
+exact lt_of_not_ge h
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} (F : Filter α) : F ≤ ⊤") (lemma := "le_top") (new := "mem_top") (uses := "le_def, mem_top, univ_mem, mem_of_superset, principal_mono, le_principal_iff, inter_mem_iff, univ_mem', exact, intro, rw")
 :::en
 *The largest filter.* `mem_top : S ∈ ⊤ ↔ S = univ`.
 :::
