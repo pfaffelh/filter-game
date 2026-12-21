@@ -23,6 +23,14 @@ authors := []
 %%%
 
 :::en
+*In development.* This game is not finished: levels may still change, and new ones will be added.
+:::
+
+:::de
+*In Entwicklung.* Dieses Spiel ist noch nicht fertig: Level können sich noch ändern, und neue kommen hinzu.
+:::
+
+:::en
 *Goal.* Filters are the language in which Mathlib speaks about limits: of sequences, of functions, at
 a point, at infinity, almost everywhere. Here you learn what a filter is, build some, and see how
 proofs about limits and continuity become short with them.
