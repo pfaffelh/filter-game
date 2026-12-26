@@ -133,7 +133,7 @@ exact Tendsto.congr' h hu
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u (n + 1)) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, tendsto_add_atTop_nat, ContinuousAt.comp, Continuous.comp, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, apply, exact")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u (n + 1)) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, tendsto_add_atTop_nat, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, apply, exact")
 :::en
 *Shifted by one:* `u` after `n ↦ n + 1`.
 :::
@@ -160,7 +160,7 @@ exact tendsto_add_atTop_nat 1
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, Continuous.comp, ContinuousAt.comp, apply, exact")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, tendsto_add_atTop_nat, tendsto_def, apply, exact")
 :::en
 *Subsequences.* `StrictMono.tendsto_atTop : StrictMono φ → Tendsto φ atTop atTop`.
 :::
