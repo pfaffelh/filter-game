@@ -211,7 +211,39 @@ exact hUV (ha b hb)
 :::
 ::::
 
-::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "le_max_left, le_max_right, le_trans") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, univ_mem_atTopSets, atTopSets_of_superset, inter_comm, compl_inter, constructor, exact, intro, obtain, rw, use")
+::::leanonly (proof := "(m n k : ℕ) (h : max m n ≤ k) : m ≤ k ∧ n ≤ k") (new := "le_max_left, le_max_right, le_trans") (uses := "le_trans, le_max_left, le_max_right, mem_atTopSets, univ_mem_atTopSets, atTopSets_of_superset, compl_inter, apply, constructor, exact")
+:::en
+*The maximum.* `le_max_left a b : a ≤ max a b`, `le_max_right a b : b ≤ max a b`, and `le_trans : a ≤ b → b ≤ c → a ≤ c`.
+:::
+
+:::de
+*Das Maximum.* `le_max_left a b : a ≤ max a b`, `le_max_right a b : b ≤ max a b` und `le_trans : a ≤ b → b ≤ c → a ≤ c`.
+:::
+
+:::solution
+```
+constructor
+exact le_trans (le_max_left m n) h
+exact le_trans (le_max_right m n) h
+```
+:::
+:::solution
+```
+exact ⟨le_trans (le_max_left m n) h, le_trans (le_max_right m n) h⟩
+```
+:::
+:::solution
+```
+constructor
+apply le_trans (le_max_left m n)
+exact h
+apply le_trans (le_max_right m n)
+exact h
+```
+:::
+::::
+
+::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, atTopSets_of_superset, univ_mem_atTopSets, inter_comm, compl_inter, constructor, exact, intro, obtain, rw, use")
 :::en
 *Boss: large numbers, intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
 :::

@@ -22,6 +22,10 @@ Since 2026-12-20:
 sequences to infinity), Limits in ℝ 10 (the definition with `|·|`, the sum with ε and N), and
 the new world 8 Limit Theorems (11). Open: 9 Closure (optional), Cofinite (extra; the level
 `cofinite ≤ atTop` of Order would move there).
+Since 2026-12-26 a boss brings nothing new: a preparation level before the bosses of Building (the
+maximum), Continuity (`continuous_id`), Limits in ℝ (`Tendsto.mul`) and two before that of Limit Theorems
+(`-(M * |v n|)` tends to 0; bounded times anything): 92 levels, Building 11, Continuity 7, Limits in ℝ 11,
+Limit Theorems 13.
 
 Changes from the plan: the game refuses `by` inside a line, so no `(by omega)`, `(by linarith)`: 4.9
 gives `omega` the implication `h1 := hN (2 * N + 1)`; 8.9 (uniqueness) takes `Eventually.and` of the two

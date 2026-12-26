@@ -268,7 +268,68 @@ exact lt_of_le_of_lt h2 h1
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (M : ℝ) (hM : ∀ n, |u n| ≤ M) (hv : Tendsto v atTop (𝓝 0)) : Tendsto (fun n => u n * v n) atTop (𝓝 0)") (new := "Tendsto.abs, abs_zero, mul_zero, neg_zero, abs_mul, abs_le, abs_nonneg, mul_le_mul_of_nonneg_right") (uses := "Tendsto.abs, abs_zero, Tendsto.const_mul, mul_zero, Tendsto.neg, neg_zero, tendsto_of_tendsto_of_tendsto_of_le_of_le', Eventually.of_forall, mul_le_mul_of_nonneg_right, abs_nonneg, abs_mul, abs_le, abs_lt, tendsto_one_div_add_atTop_nhds_zero_nat, Tendsto.sub_const, Tendsto.sub, Tendsto.add_const, apply, exact, have, intro, rw")
+::::leanonly (proof := "(v : ℕ → ℝ) (M : ℝ) (hv : Tendsto v atTop (𝓝 0)) : Tendsto (fun n => -(M * |v n|)) atTop (𝓝 0)") (new := "Tendsto.abs, abs_zero, mul_zero, neg_zero") (uses := "Tendsto.abs, abs_zero, Tendsto.const_mul, mul_zero, Tendsto.neg, neg_zero, tendsto_of_tendsto_of_tendsto_of_le_of_le', tendsto_one_div_add_atTop_nhds_zero_nat, Tendsto.sub_const, Tendsto.sub, exact, have, rw")
+:::en
+*Minus M times |v n|.* The absolute value is continuous: `Tendsto.abs : Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)`. And `abs_zero : |0| = 0`, `mul_zero a : a * 0 = 0`, `neg_zero : -0 = 0`.
+:::
+
+:::de
+*Minus M mal |v n|.* Der Betrag ist stetig: `Tendsto.abs : Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)`. Und `abs_zero : |0| = 0`, `mul_zero a : a * 0 = 0`, `neg_zero : -0 = 0`.
+:::
+
+:::solution
+```
+have h1 := Tendsto.abs hv
+rw [abs_zero] at h1
+have h2 := Tendsto.const_mul M h1
+rw [mul_zero] at h2
+have h3 := Tendsto.neg h2
+rw [neg_zero] at h3
+exact h3
+```
+:::
+:::solution
+```
+have h := (hv.abs.const_mul M).neg
+rw [abs_zero, mul_zero, neg_zero] at h
+exact h
+```
+:::
+::::
+
+::::leanonly (proof := "(x y M : ℝ) (h : |x| ≤ M) : -(M * |y|) ≤ x * y ∧ x * y ≤ M * |y|") (new := "abs_mul, abs_le, abs_nonneg, mul_le_mul_of_nonneg_right") (uses := "mul_le_mul_of_nonneg_right, abs_nonneg, abs_mul, abs_le, abs_lt, abs_zero, tendsto_of_tendsto_of_tendsto_of_le_of_le', tendsto_one_div_add_atTop_nhds_zero_nat, Tendsto.abs, exact, have, rw")
+:::en
+*Bounded times anything.* `abs_mul a b : |a * b| = |a| * |b|`, `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b`, `abs_nonneg a : 0 ≤ |a|`, `mul_le_mul_of_nonneg_right : b ≤ c → 0 ≤ a → b * a ≤ c * a`.
+:::
+
+:::de
+*Beschränkt mal irgendwas.* `abs_mul a b : |a * b| = |a| * |b|`, `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b`, `abs_nonneg a : 0 ≤ |a|`, `mul_le_mul_of_nonneg_right : b ≤ c → 0 ≤ a → b * a ≤ c * a`.
+:::
+
+:::solution
+```
+have k := mul_le_mul_of_nonneg_right h (abs_nonneg y)
+rw [← abs_mul] at k
+rw [← abs_le]
+exact k
+```
+:::
+:::solution
+```
+rw [← abs_le, abs_mul]
+exact mul_le_mul_of_nonneg_right h (abs_nonneg y)
+```
+:::
+:::solution
+```
+have k := mul_le_mul_of_nonneg_right h (abs_nonneg y)
+rw [← abs_mul] at k
+exact abs_le.mp k
+```
+:::
+::::
+
+::::leanonly (proof := "(u v : ℕ → ℝ) (M : ℝ) (hM : ∀ n, |u n| ≤ M) (hv : Tendsto v atTop (𝓝 0)) : Tendsto (fun n => u n * v n) atTop (𝓝 0)") (new := "") (uses := "Tendsto.abs, abs_zero, Tendsto.const_mul, mul_zero, Tendsto.neg, neg_zero, tendsto_of_tendsto_of_tendsto_of_le_of_le', Eventually.of_forall, mul_le_mul_of_nonneg_right, abs_nonneg, abs_mul, abs_le, abs_lt, tendsto_one_div_add_atTop_nhds_zero_nat, Tendsto.sub_const, Tendsto.sub, Tendsto.add_const, apply, exact, have, intro, rw")
 :::en
 *Boss: bounded times zero.* Squeeze `u n * v n` between `-(M * |v n|)` and `M * |v n|`.
 :::

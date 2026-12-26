@@ -252,7 +252,31 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) (hφ : StrictMono φ) : Tendsto (fun n => u (φ n) * v n) atTop (𝓝 (a * b))") (new := "tendsto_mul") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.prodMk_nhds, tendsto_mul, Tendsto.add, Tendsto.congr', tendsto_add, abs_lt, exact, have")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n * v n) atTop (𝓝 (a * b))") (lemma := "Tendsto.mul") (new := "tendsto_mul") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_mul, Tendsto.add, Tendsto.congr', tendsto_add, abs_lt, exact, have")
+:::en
+*The product.* `*` is continuous: `tendsto_mul : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))`.
+:::
+
+:::de
+*Das Produkt.* `*` ist stetig: `tendsto_mul : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))`.
+:::
+
+:::solution
+```
+have h1 := Tendsto.prodMk_nhds hu hv
+have h2 := Tendsto.comp tendsto_mul h1
+exact h2
+```
+:::
+:::solution
+```
+have h := Tendsto.comp tendsto_mul (Tendsto.prodMk_nhds hu hv)
+exact h
+```
+:::
+::::
+
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) (hφ : StrictMono φ) : Tendsto (fun n => u (φ n) * v n) atTop (𝓝 (a * b))") (new := "") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.prodMk_nhds, tendsto_mul, Tendsto.mul, Tendsto.add, tendsto_add, abs_lt, Tendsto.congr', exact, have")
 :::en
 *Boss: a product with a subsequence.*
 :::
@@ -267,6 +291,12 @@ have h1 := Tendsto.comp hu (StrictMono.tendsto_atTop hφ)
 have h2 := Tendsto.prodMk_nhds h1 hv
 have h3 := Tendsto.comp tendsto_mul h2
 exact h3
+```
+:::
+:::solution
+```
+have h1 := Tendsto.comp hu (StrictMono.tendsto_atTop hφ)
+exact Tendsto.mul h1 hv
 ```
 :::
 ::::

@@ -279,7 +279,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "Tendsto, le_trans, tendsto_add_atTop_nat, tendsto_id, le_max_left, le_max_right, exact, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "Tendsto, le_trans, tendsto_add_atTop_nat, tendsto_id, inter_mem_atTopSets, le_max_left, exact, rw")
 :::en
 *A larger target.*
 :::
@@ -296,7 +296,7 @@ exact le_trans h hG
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "Tendsto, map_map, le_trans, map_mono, tendsto_def, le_max_left, le_max_right, Tendsto.mono_right, tendsto_add_atTop_nat, exact, intro, rw")
+::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "Tendsto, map_map, le_trans, map_mono, tendsto_def, inter_mem_atTopSets, le_max_left, Tendsto.mono_right, tendsto_add_atTop_nat, exact, intro, rw")
 :::en
 *Boss: limits compose* (Formalising Mathematics, lecture 11).
 :::

@@ -129,13 +129,39 @@ exact Tendsto.comp hk (Tendsto.comp hg hf)
 :::
 ::::
 
-::::leanonly (proof := "(f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (g ∘ f)") (lemma := "Continuous.comp") (new := "continuous_iff_continuousAt") (uses := "continuous_iff_continuousAt, ContinuousAt.comp, continuousAt_id, continuousAt_iff_eps_delta, ContinuousAt, Tendsto.comp, exact, intro, rw")
+::::leanonly (proof := ": Continuous (id : ℝ → ℝ)") (lemma := "continuous_id") (new := "continuous_iff_continuousAt") (uses := "continuous_iff_continuousAt, continuousAt_id, ContinuousAt, tendsto_id, ContinuousAt.comp, continuousAt_iff_eps_delta, Tendsto.comp, exact, intro, rw")
 :::en
-*Boss: continuous maps compose.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+*The identity, continuous everywhere.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
 :::
 
 :::de
-*Boss: Verkettung stetiger Abbildungen.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+*Die Identität, überall stetig.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+:::
+
+:::solution
+```
+rw [continuous_iff_continuousAt]
+intro x
+exact continuousAt_id
+```
+:::
+:::solution
+```
+rw [continuous_iff_continuousAt]
+intro x
+rw [ContinuousAt]
+exact tendsto_id
+```
+:::
+::::
+
+::::leanonly (proof := "(f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (g ∘ f)") (lemma := "Continuous.comp") (new := "") (uses := "continuous_iff_continuousAt, ContinuousAt.comp, continuous_id, continuousAt_iff_eps_delta, ContinuousAt, continuousAt_id, exact, intro, rw")
+:::en
+*Boss: continuous maps compose.*
+:::
+
+:::de
+*Boss: Verkettung stetiger Abbildungen.*
 :::
 
 :::solution

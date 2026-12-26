@@ -390,11 +390,19 @@ Mathlib calls this one `𝓟 X`.
 :::
 
 :::en
-*Level 10.* *Boss: large numbers, intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
+*Level 10.* *The maximum.* `le_max_left a b : a ≤ max a b`, `le_max_right a b : b ≤ max a b`, and `le_trans : a ≤ b → b ≤ c → a ≤ c`.
 :::
 
 :::de
-*Level 10.* *Boss: große Zahlen, Schnitte.* Ab `a` in `U`, ab `c` in `V`: ab `max a c` in beiden.
+*Level 10.* *Das Maximum.* `le_max_left a b : a ≤ max a b`, `le_max_right a b : b ≤ max a b` und `le_trans : a ≤ b → b ≤ c → a ≤ c`.
+:::
+
+:::en
+*Level 11.* *Boss: large numbers, intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
+:::
+
+:::de
+*Level 11.* *Boss: große Zahlen, Schnitte.* Ab `a` in `U`, ab `c` in `V`: ab `max a c` in beiden.
 :::
 
 :::en
@@ -826,11 +834,19 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 :::
 
 :::en
-*Level 6.* *Boss: continuous maps compose.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+*Level 6.* *The identity, continuous everywhere.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
 :::
 
 :::de
-*Level 6.* *Boss: Verkettung stetiger Abbildungen.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+*Level 6.* *Die Identität, überall stetig.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+:::
+
+:::en
+*Level 7.* *Boss: continuous maps compose.*
+:::
+
+:::de
+*Level 7.* *Boss: Verkettung stetiger Abbildungen.*
 :::
 
 :::en
@@ -929,11 +945,19 @@ Metric.tendsto_atTop :
 :::
 
 :::en
-*Level 10.* *Boss: a product with a subsequence.*
+*Level 10.* *The product.* `*` is continuous: `tendsto_mul : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))`.
 :::
 
 :::de
-*Level 10.* *Boss: ein Produkt mit einer Teilfolge.*
+*Level 10.* *Das Produkt.* `*` ist stetig: `tendsto_mul : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))`.
+:::
+
+:::en
+*Level 11.* *Boss: a product with a subsequence.*
+:::
+
+:::de
+*Level 11.* *Boss: ein Produkt mit einer Teilfolge.*
 :::
 
 :::en
@@ -1044,9 +1068,25 @@ tendsto_order : Tendsto f F (𝓝 a) ↔
 :::
 
 :::en
-*Level 11.* *Boss: bounded times zero.* Squeeze `u n * v n` between `-(M * |v n|)` and `M * |v n|`.
+*Level 11.* *Minus M times |v n|.* The absolute value is continuous: `Tendsto.abs : Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)`. And `abs_zero : |0| = 0`, `mul_zero a : a * 0 = 0`, `neg_zero : -0 = 0`.
 :::
 
 :::de
-*Level 11.* *Boss: beschränkt mal null.* Schließe `u n * v n` zwischen `-(M * |v n|)` und `M * |v n|` ein.
+*Level 11.* *Minus M mal |v n|.* Der Betrag ist stetig: `Tendsto.abs : Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)`. Und `abs_zero : |0| = 0`, `mul_zero a : a * 0 = 0`, `neg_zero : -0 = 0`.
+:::
+
+:::en
+*Level 12.* *Bounded times anything.* `abs_mul a b : |a * b| = |a| * |b|`, `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b`, `abs_nonneg a : 0 ≤ |a|`, `mul_le_mul_of_nonneg_right : b ≤ c → 0 ≤ a → b * a ≤ c * a`.
+:::
+
+:::de
+*Level 12.* *Beschränkt mal irgendwas.* `abs_mul a b : |a * b| = |a| * |b|`, `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b`, `abs_nonneg a : 0 ≤ |a|`, `mul_le_mul_of_nonneg_right : b ≤ c → 0 ≤ a → b * a ≤ c * a`.
+:::
+
+:::en
+*Level 13.* *Boss: bounded times zero.* Squeeze `u n * v n` between `-(M * |v n|)` and `M * |v n|`.
+:::
+
+:::de
+*Level 13.* *Boss: beschränkt mal null.* Schließe `u n * v n` zwischen `-(M * |v n|)` und `M * |v n|` ein.
 :::

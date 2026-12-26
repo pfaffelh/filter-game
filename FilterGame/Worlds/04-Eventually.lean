@@ -66,7 +66,7 @@ exact ⟨ha n (le_trans (le_max_left a c) hn), hc n (le_trans (le_max_right a c)
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ᶠ x in F, P x) : {x | P x} ∈ F") (new := "eventually_iff") (uses := "eventually_iff, le_max_left, le_max_right, le_trans, inter_mem_atTopSets, exact, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ᶠ x in F, P x) : {x | P x} ∈ F") (new := "eventually_iff") (uses := "eventually_iff, inter_mem_atTopSets, le_max_left, le_max_right, le_trans, exact, rw")
 :::en
 *Eventually.* `eventually_iff : (∀ᶠ x in F, P x) ↔ {x | P x} ∈ F`.
 :::
