@@ -298,11 +298,11 @@ exact (mem_sup.mp hS).1
 
 ::::leanonly (proof := "{α : Type} {F G H : Filter α} (hF : F ≤ H) (hG : G ≤ H) : F ⊔ G ≤ H") (lemma := "sup_le") (new := "") (uses := "le_def, mem_sup, le_sup_left, bot_le, mem_bot, mem_top, constructor, exact, intro, rw")
 :::en
-*Boss: the least upper bound.* `F ⊔ G` lies below every filter above `F` and `G`.
+*Boss: the least upper bound.*
 :::
 
 :::de
-*Boss: die kleinste obere Schranke.* `F ⊔ G` liegt unter jedem Filter über `F` und `G`.
+*Boss: die kleinste obere Schranke.*
 :::
 
 :::solution

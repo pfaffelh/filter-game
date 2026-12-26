@@ -183,11 +183,11 @@ exact trivial
 
 ::::leanonly (proof := "{α : Type} (S : Set α) : S ⊆ univ") (lemma := "subset_univ") (new := "") (uses := "mem_univ, trivial, univ, mem_ofPred_eq, subset_inter, inter_subset_right, mem_inter_iff, inter_subset_left, exact, intro, rw")
 :::en
-*In univ.* Every set lies in `univ`.
+*In univ.*
 :::
 
 :::de
-*In univ.* Jede Menge liegt in `univ`.
+*In univ.*
 :::
 
 :::solution

@@ -164,11 +164,11 @@ x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage)
 :::
 
 :::en
-*Level 7.* *In univ.* Every set lies in `univ`.
+*Level 7.* *In univ.*
 :::
 
 :::de
-*Level 7.* *In univ.* Jede Menge liegt in `univ`.
+*Level 7.* *In univ.*
 :::
 
 :::en
@@ -498,11 +498,11 @@ mem_sup       : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G
 :::
 
 :::en
-*Level 9.* *Boss: the least upper bound.* `F ⊔ G` lies below every filter above `F` and `G`.
+*Level 9.* *Boss: the least upper bound.*
 :::
 
 :::de
-*Level 9.* *Boss: die kleinste obere Schranke.* `F ⊔ G` liegt unter jedem Filter über `F` und `G`.
+*Level 9.* *Boss: die kleinste obere Schranke.*
 :::
 
 :::en
