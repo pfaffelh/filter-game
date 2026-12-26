@@ -22,10 +22,7 @@ See `PLAN.md`.
 
 The exercises follow *Mathematics in Lean* (Jeremy Avigad, Patrick Massot; chapter Topology, section
 Filters; Apache 2.0) and *Formalising Mathematics* (Bhavik Mehta, Kevin Buzzard; section Filters;
-Apache 2.0), and the exercise sheets 2.6-a (limits with ε and N) and 2.6-b (filters) of Peter
-Pfaffelhuber's Lean course at the University of Freiburg, https://pfaffelh.github.io/leancourse/, which
-the game replaces: every level from a sheet names its exercise ("Source: Lean course, sheet 2.6-b,
-exercise 21"). `PLAN.md` maps the exercises to the levels.
+Apache 2.0).
 
 ## Working on it
 

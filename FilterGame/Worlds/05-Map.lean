@@ -37,14 +37,10 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 ::::leanonly (proof := "{α β : Type} (F : Filter α) (m : α → β) : univ ∈ mapˢ F m") (lemma := "univ_mem_mapSets") (new := "mapSets, mem_mapSets, preimage_univ") (uses := "mem_mapSets, preimage_univ, univ_mem, mem_of_superset, mapSets, inter_mem_iff, univ_mem', inter_mem, exact, rw")
 :::en
 *The image filter by hand.* Its sets, `mapˢ F m`: those whose preimage under `m` is in `F`. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
-
-Source: Lean course, sheet 2.6-b, exercise 25.
 :::
 
 :::de
 *Der Bildfilter von Hand.* Seine Mengen, `mapˢ F m`: die, deren Urbild unter `m` in `F` liegt. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 25.
 :::
 
 :::solution
@@ -65,14 +61,10 @@ exact univ_mem
 ::::leanonly (proof := "{α β : Type} {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapˢ F m) (hUV : U ⊆ V) : V ∈ mapˢ F m") (lemma := "mapSets_of_superset") (new := "") (uses := "mem_mapSets, mem_of_superset, preimage_mono, univ_mem, inter_mem, mapSets, preimage_univ, inter_mem_iff, univ_mem', apply, exact, rw")
 :::en
 *Larger sets.*
-
-Source: Lean course, sheet 2.6-b, exercise 25.
 :::
 
 :::de
 *Größere Mengen.*
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 25.
 :::
 
 :::solution
@@ -93,14 +85,10 @@ exact preimage_mono hUV
 ::::leanonly (proof := "{α β : Type} {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapˢ F m) (hV : V ∈ mapˢ F m) : U ∩ V ∈ mapˢ F m") (lemma := "inter_mem_mapSets") (new := "") (uses := "mem_mapSets, preimage_inter, inter_mem, mem_of_superset, mapSets, preimage_univ, inter_mem_iff, univ_mem', apply, exact, rw")
 :::en
 *Intersections.*
-
-Source: Lean course, sheet 2.6-b, exercise 25.
 :::
 
 :::de
 *Schnitte.*
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 25.
 :::
 
 :::solution
@@ -124,14 +112,10 @@ exact hV
 ::::leanonly (proof := "{α β : Type} (F : Filter α) (m : α → β) : Filter β") (new := "") (uses := "univ_mem_mapSets, mapSets_of_superset, inter_mem_mapSets, mapSets, mem_mapSets, preimage_univ, inter_mem_iff, univ_mem', exact")
 :::en
 *The image filter.* As in *Building Filters*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib calls it `map m F`.
-
-Source: Lean course, sheet 2.6-b, exercise 25.
 :::
 
 :::de
 *Der Bildfilter.* Wie in *Filter bauen*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt ihn `map m F`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 25.
 :::
 
 :::solution
@@ -258,14 +242,10 @@ exact hS
 ::::leanonly (proof := "(k : ℕ) : Tendsto (fun n : ℕ => n + k) atTop atTop") (lemma := "tendsto_add_atTop_nat") (new := "tendsto_atTop_atTop") (uses := "tendsto_atTop_atTop, tendsto_id, tendsto_def, Tendsto, preimage_comp, intro, omega, rw, use")
 :::en
 *To infinity.* `tendsto_atTop_atTop : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a`.
-
-Source: Lean course, sheet 2.6-b, exercise 15 (with `k` in place of `1`).
 :::
 
 :::de
 *Gegen unendlich.* `tendsto_atTop_atTop : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 15 (mit `k` statt `1`).
 :::
 
 :::solution
@@ -282,14 +262,10 @@ omega
 ::::leanonly (proof := ": Tendsto (fun n : ℕ => 2 * n) atTop atTop") (new := "") (uses := "tendsto_atTop_atTop, tendsto_add_atTop_nat, tendsto_id, Tendsto, tendsto_def, intro, omega, rw, use")
 :::en
 *Twice as fast.*
-
-Source: Lean course, sheet 2.6-b, exercise 16.
 :::
 
 :::de
 *Doppelt so schnell.*
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 16.
 :::
 
 :::solution

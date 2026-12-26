@@ -52,15 +52,11 @@ exact hε
 
 ::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) ↔ Tendsto u atTop (𝓝 a)") (new := "Real.dist_eq, simp") (uses := "Metric.tendsto_atTop, Real.dist_eq, tendsto_const_nhds, dist_self, rfl, rw, simp")
 :::en
-*The definition of the course,* with `|u n - a|` in place of `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` rewrites with `h` also under `∀` and `∃`, where `rw` cannot.
-
-Source: Lean course, sheet 2.6-b, exercise 32.
+*The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` rewrites with `h` also under `∀` and `∃`, where `rw` cannot.
 :::
 
 :::de
-*Die Definition des Kurses,* mit `|u n - a|` statt `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` schreibt mit `h` auch unter `∀` und `∃` um, wo `rw` es nicht kann.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 32.
+*Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` schreibt mit `h` auch unter `∀` und `∃` um, wo `rw` es nicht kann.
 :::
 
 :::solution
@@ -140,14 +136,10 @@ exact Tendsto.congr' h hu
 ::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u (n + 1)) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, tendsto_add_atTop_nat, ContinuousAt.comp, Continuous.comp, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, apply, exact")
 :::en
 *Shifted by one:* `u` after `n ↦ n + 1`.
-
-Source: Lean course, sheet 2.6-b, exercise 20.
 :::
 
 :::de
 *Um eins verschoben:* `u` nach `n ↦ n + 1`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 20.
 :::
 
 :::solution
@@ -193,14 +185,10 @@ exact StrictMono.tendsto_atTop hφ
 ::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, Tendsto.congr', tendsto_const_nhds, inter_mem_atTopSets, atTopSets_of_superset, constructor, have, intro, linarith, obtain, rw, use")
 :::en
 *The sum, the usual way:* with `ε / 2` and `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` closes a goal `<`, `≤` or `=` that follows from the assumptions by adding them up.
-
-Source: Lean course, sheet 2.6-a, exercise 4.
 :::
 
 :::de
 *Die Summe, wie üblich:* mit `ε / 2` und `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` schließt ein Ziel `<`, `≤` oder `=`, das durch Addieren der Annahmen folgt.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 4.
 :::
 
 :::solution

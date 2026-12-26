@@ -14,14 +14,14 @@ file := "Theorems"
 
 ::::hint (anchor := "intro")
 :::en
-The limit theorems of the course, with filters. One new rule: a limit in `ℝ` is two statements about
+The limit theorems of analysis, with filters. One new rule: a limit in `ℝ` is two statements about
 `∀ᶠ`. So bounds, squeezing and uniqueness become questions about `∀ᶠ`, and `filter_upwards` does what
 `max` does in an `ε`-`N` proof. The rules for `-` and `c *` follow from the continuity of the operation,
 as `Tendsto.add`. In Lean:
 :::
 
 :::de
-Die Grenzwertsätze des Kurses, mit Filtern. Eine neue Regel: Ein Grenzwert in `ℝ` sind zwei Aussagen
+Die Grenzwertsätze der Analysis, mit Filtern. Eine neue Regel: Ein Grenzwert in `ℝ` sind zwei Aussagen
 über `∀ᶠ`. So werden Schranken, Einschließung und Eindeutigkeit zu Fragen über `∀ᶠ`, und
 `filter_upwards` tut, was in einem `ε`-`N`-Beweis `max` tut. Die Regeln für `-` und `c *` folgen aus der
 Stetigkeit der Operation, wie `Tendsto.add`. In Lean:
@@ -36,14 +36,10 @@ tendsto_order : Tendsto f F (𝓝 a) ↔
 ::::leanonly (proof := "(u : ℕ → ℝ) (hu : Tendsto u atTop (𝓝 0)) (ε : ℝ) (hε : ε > 0) : ∀ᶠ n in atTop, |u n| < ε") (new := "tendsto_order, neg_lt_zero") (uses := "tendsto_order, neg_lt_zero, abs_lt, constructor, exact, filter_upwards, obtain, rw")
 :::en
 *Eventually small.* `neg_lt_zero : -a < 0 ↔ 0 < a`.
-
-Source: Lean course, sheet 2.6-b, exercise 19.
 :::
 
 :::de
 *Schließlich klein.* `neg_lt_zero : -a < 0 ↔ 0 < a`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 19.
 :::
 
 :::solution
@@ -71,14 +67,10 @@ exact hn2
 ::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => -u n) atTop (𝓝 (-a))") (lemma := "Tendsto.neg") (new := "tendsto_neg") (uses := "Tendsto.comp, tendsto_neg, tendsto_order, neg_lt_zero, abs_lt, exact")
 :::en
 *Minus.* `-` is continuous: `tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))`.
-
-Source: Lean course, sheet 2.6-a, exercise 2.
 :::
 
 :::de
 *Minus.* `-` ist stetig: `tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))`.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 2.
 :::
 
 :::solution
@@ -96,14 +88,10 @@ exact (tendsto_neg a).comp hu
 ::::leanonly (proof := "(u : ℕ → ℝ) (a c : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u n + c) atTop (𝓝 (a + c))") (lemma := "Tendsto.add_const") (new := "") (uses := "Tendsto.add, tendsto_const_nhds, Tendsto.neg, tendsto_neg, tendsto_order, neg_lt_zero, exact")
 :::en
 *Plus a constant.*
-
-Source: Lean course, sheet 2.6-a, exercise 1.
 :::
 
 :::de
 *Plus eine Konstante.*
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 1.
 :::
 
 :::solution
@@ -121,14 +109,10 @@ exact hu.add tendsto_const_nhds
 ::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n - v n) atTop (𝓝 (a - b))") (lemma := "Tendsto.sub") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, Tendsto.add, Tendsto.neg, Tendsto.add_const, tendsto_neg, tendsto_order, neg_lt_zero, exact, simp")
 :::en
 *The difference.* `sub_eq_add_neg a b : a - b = a + -b`; `simp [sub_eq_add_neg]` rewrites with it also under `fun n =>`.
-
-Source: Lean course, sheet 2.6-a, exercise 6.
 :::
 
 :::de
 *Die Differenz.* `sub_eq_add_neg a b : a - b = a + -b`; `simp [sub_eq_add_neg]` schreibt damit auch unter `fun n =>` um.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 6.
 :::
 
 :::solution
@@ -148,14 +132,10 @@ exact hu.add hv.neg
 ::::leanonly (proof := "(u : ℕ → ℝ) (a c : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u n - c) atTop (𝓝 (a - c))") (lemma := "Tendsto.sub_const") (new := "") (uses := "Tendsto.sub, tendsto_const_nhds, Tendsto.add_const, Tendsto.neg, Tendsto.add, sub_eq_add_neg, exact")
 :::en
 *Minus a constant.*
-
-Source: Lean course, sheet 2.6-a, exercise 5.
 :::
 
 :::de
 *Minus eine Konstante.*
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 5.
 :::
 
 :::solution
@@ -173,14 +153,10 @@ exact hu.sub tendsto_const_nhds
 ::::leanonly (proof := "(u : ℕ → ℝ) (a c : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => c * u n) atTop (𝓝 (c * a))") (lemma := "Tendsto.const_mul") (new := "") (uses := "Tendsto, Tendsto.prodMk_nhds, tendsto_const_nhds, Tendsto.comp, tendsto_mul, Tendsto.sub_const, Tendsto.sub, sub_eq_add_neg, Tendsto.add_const, exact, have")
 :::en
 *Times a constant,* as the product in *Limits in ℝ*: `(c, u n)` converges to `(c, a)`, and `*` is continuous.
-
-Source: Lean course, sheet 2.6-a, exercise 8.
 :::
 
 :::de
 *Mal eine Konstante,* wie das Produkt in *Grenzwerte in ℝ*: `(c, u n)` konvergiert gegen `(c, a)`, und `*` ist stetig.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 8.
 :::
 
 :::solution
@@ -200,14 +176,10 @@ exact tendsto_mul.comp (tendsto_const_nhds.prodMk_nhds hu)
 ::::leanonly (proof := ": Tendsto (fun n : ℕ => 1 / (n : ℝ)) atTop (𝓝 0)") (lemma := "tendsto_one_div_atTop_nhds_zero_nat") (new := "tendsto_inv_atTop_zero, tendsto_natCast_atTop_atTop, one_div") (uses := "one_div, Tendsto.comp, tendsto_inv_atTop_zero, tendsto_natCast_atTop_atTop, Tendsto.const_mul, Tendsto.sub_const, sub_eq_add_neg, Tendsto.sub, exact, simp")
 :::en
 *One over n.* `1 / n = n⁻¹` (`one_div`) is `n ↦ (n : ℝ)`, which tends to infinity, followed by `x ↦ x⁻¹`, which tends to `0` at infinity.
-
-Source: Lean course, sheet 2.6-a, exercise 3.
 :::
 
 :::de
 *Eins durch n.* `1 / n = n⁻¹` (`one_div`) ist `n ↦ (n : ℝ)`, das gegen unendlich geht, gefolgt von `x ↦ x⁻¹`, das im Unendlichen gegen `0` geht.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 3.
 :::
 
 :::solution
@@ -227,14 +199,10 @@ exact tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
 ::::leanonly (proof := ": Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0)") (lemma := "tendsto_one_div_add_atTop_nhds_zero_nat") (new := "Function.comp_def, Nat.cast_add, Nat.cast_one") (uses := "Tendsto.comp, tendsto_one_div_atTop_nhds_zero_nat, tendsto_add_atTop_nat, Function.comp_def, Nat.cast_add, Nat.cast_one, Tendsto.const_mul, tendsto_inv_atTop_zero, tendsto_natCast_atTop_atTop, one_div, exact, have, simp")
 :::en
 *One over n + 1:* the sequence of the last level, shifted by one. After `Tendsto.comp`, `simp [Function.comp_def, Nat.cast_add, Nat.cast_one] at h` writes `h` as the goal.
-
-Source: Lean course, sheet 2.6-a, exercise 9.
 :::
 
 :::de
 *Eins durch n + 1:* die Folge des letzten Levels, um eins verschoben. Nach `Tendsto.comp` schreibt `simp [Function.comp_def, Nat.cast_add, Nat.cast_one] at h` die Annahme `h` wie das Ziel.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 9.
 :::
 
 :::solution
@@ -256,14 +224,10 @@ exact h
 ::::leanonly (proof := "(u : ℕ → ℝ) (a b : ℝ) (ha : Tendsto u atTop (𝓝 a)) (hb : Tendsto u atTop (𝓝 b)) : a = b") (new := "lt_trichotomy, Eventually.exists, left_lt_add_div_two, add_div_two_lt_right") (uses := "tendsto_order, lt_trichotomy, Eventually.and, left_lt_add_div_two, add_div_two_lt_right, Eventually.exists, tendsto_one_div_add_atTop_nhds_zero_nat, tendsto_one_div_atTop_nhds_zero_nat, Function.comp_def, Nat.cast_add, exact, have, linarith, obtain, rw")
 :::en
 *Only one limit.* `lt_trichotomy a b : a < b ∨ a = b ∨ b < a`. If `a < b`, then `u n` is eventually below and above `(a + b) / 2`, and `Eventually.exists` gives such an `n`. `left_lt_add_div_two : a < (a + b) / 2 ↔ a < b`, `add_div_two_lt_right : (a + b) / 2 < b ↔ a < b`.
-
-Source: Lean course, sheet 2.6-a, exercise 10.
 :::
 
 :::de
 *Nur ein Grenzwert.* `lt_trichotomy a b : a < b ∨ a = b ∨ b < a`. Ist `a < b`, dann liegt `u n` schließlich unter und über `(a + b) / 2`, und `Eventually.exists` gibt ein solches `n`. `left_lt_add_div_two : a < (a + b) / 2 ↔ a < b`, `add_div_two_lt_right : (a + b) / 2 < b ↔ a < b`.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 10.
 :::
 
 :::solution
@@ -284,14 +248,10 @@ linarith
 ::::leanonly (proof := "(u v w : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hw : Tendsto w atTop (𝓝 a)) (huv : ∀ᶠ n in atTop, u n ≤ v n) (hvw : ∀ᶠ n in atTop, v n ≤ w n) : Tendsto v atTop (𝓝 a)") (lemma := "tendsto_of_tendsto_of_tendsto_of_le_of_le'") (new := "lt_of_lt_of_le, lt_of_le_of_lt") (uses := "tendsto_order, lt_of_lt_of_le, lt_of_le_of_lt, tendsto_one_div_add_atTop_nhds_zero_nat, tendsto_one_div_atTop_nhds_zero_nat, lt_trichotomy, Eventually.exists, constructor, exact, filter_upwards, intro, rw")
 :::en
 *Squeezed.* `lt_of_lt_of_le : a < b → b ≤ c → a < c`, `lt_of_le_of_lt : a ≤ b → b < c → a < c`.
-
-Source: Lean course, sheet 2.6-b, exercise 21.
 :::
 
 :::de
 *Eingeschlossen.* `lt_of_lt_of_le : a < b → b ≤ c → a < c`, `lt_of_le_of_lt : a ≤ b → b < c → a < c`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 21.
 :::
 
 :::solution
@@ -311,14 +271,10 @@ exact lt_of_le_of_lt h2 h1
 ::::leanonly (proof := "(u v : ℕ → ℝ) (M : ℝ) (hM : ∀ n, |u n| ≤ M) (hv : Tendsto v atTop (𝓝 0)) : Tendsto (fun n => u n * v n) atTop (𝓝 0)") (new := "Tendsto.abs, abs_zero, mul_zero, neg_zero, abs_mul, abs_le, abs_nonneg, mul_le_mul_of_nonneg_right") (uses := "Tendsto.abs, abs_zero, Tendsto.const_mul, mul_zero, Tendsto.neg, neg_zero, tendsto_of_tendsto_of_tendsto_of_le_of_le', Eventually.of_forall, mul_le_mul_of_nonneg_right, abs_nonneg, abs_mul, abs_le, abs_lt, tendsto_one_div_add_atTop_nhds_zero_nat, Tendsto.sub_const, Tendsto.sub, Tendsto.add_const, apply, exact, have, intro, rw")
 :::en
 *Boss: bounded times zero.* Squeeze `u n * v n` between `-(M * |v n|)` and `M * |v n|`.
-
-Source: Lean course, sheet 2.6-a, exercise 7.
 :::
 
 :::de
 *Boss: beschränkt mal null.* Schließe `u n * v n` zwischen `-(M * |v n|)` und `M * |v n|` ein.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 7.
 :::
 
 :::solution

@@ -216,14 +216,10 @@ exact h
 ::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega, have") (uses := "mem_atTop_sets, mem_ofPred_eq, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
 :::en
 *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. Then try `2 * N + 1`: `have h1 := hN (2 * N + 1)` keeps what `hN` says about it. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
-
-Source: Lean course, sheet 2.6-b, exercise 8.
 :::
 
 :::de
 *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. Dann probiere `2 * N + 1`: `have h1 := hN (2 * N + 1)` merkt sich, was `hN` darüber sagt. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 8.
 :::
 
 :::solution
@@ -241,14 +237,10 @@ omega
 ::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, evens_notMem_atTop, Eventually.and, Eventually.mono, mem_cofinite, mem_atTop_sets, exact, intro, rw")
 :::en
 *Frequently odd.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
-
-Source: Lean course, sheet 2.6-b, between exercise 8 and 31.
 :::
 
 :::de
 *Häufig ungerade.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, zwischen Aufgabe 8 und 31.
 :::
 
 :::solution
@@ -269,14 +261,10 @@ exact evens_notMem_atTop h
 ::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, Eventually.mono, mem_cofinite, constructor, intro, omega, rw, use")
 :::en
 *Frequently even.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
-
-Source: Lean course, sheet 2.6-b, exercise 31.
 :::
 
 :::de
 *Häufig gerade.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 31.
 :::
 
 :::solution

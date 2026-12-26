@@ -461,14 +461,10 @@ mem_sup       : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G
 
 :::en
 *Level 5.* *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. On `ℕ`, `finite_Iio a : (Iio a).Finite`: below `a` there are finitely many numbers.
-
-Source: Lean course, sheet 2.6-b, exercise 30.
 :::
 
 :::de
 *Level 5.* *Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. Auf `ℕ` gilt `finite_Iio a : (Iio a).Finite`: Unter `a` liegen endlich viele Zahlen.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 30.
 :::
 
 :::en
@@ -600,38 +596,26 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 
 :::en
 *Level 9.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. Then try `2 * N + 1`: `have h1 := hN (2 * N + 1)` keeps what `hN` says about it. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
-
-Source: Lean course, sheet 2.6-b, exercise 8.
 :::
 
 :::de
 *Level 9.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. Dann probiere `2 * N + 1`: `have h1 := hN (2 * N + 1)` merkt sich, was `hN` darüber sagt. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 8.
 :::
 
 :::en
 *Level 10.* *Frequently odd.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
-
-Source: Lean course, sheet 2.6-b, between exercise 8 and 31.
 :::
 
 :::de
 *Level 10.* *Häufig ungerade.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, zwischen Aufgabe 8 und 31.
 :::
 
 :::en
 *Level 11.* *Frequently even.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
-
-Source: Lean course, sheet 2.6-b, exercise 31.
 :::
 
 :::de
 *Level 11.* *Häufig gerade.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 31.
 :::
 
 :::en
@@ -672,50 +656,34 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 
 :::en
 *Level 1.* *The image filter by hand.* Its sets, `mapˢ F m`: those whose preimage under `m` is in `F`. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
-
-Source: Lean course, sheet 2.6-b, exercise 25.
 :::
 
 :::de
 *Level 1.* *Der Bildfilter von Hand.* Seine Mengen, `mapˢ F m`: die, deren Urbild unter `m` in `F` liegt. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 25.
 :::
 
 :::en
 *Level 2.* *Larger sets.*
-
-Source: Lean course, sheet 2.6-b, exercise 25.
 :::
 
 :::de
 *Level 2.* *Größere Mengen.*
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 25.
 :::
 
 :::en
 *Level 3.* *Intersections.*
-
-Source: Lean course, sheet 2.6-b, exercise 25.
 :::
 
 :::de
 *Level 3.* *Schnitte.*
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 25.
 :::
 
 :::en
 *Level 4.* *The image filter.* As in *Building Filters*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib calls it `map m F`.
-
-Source: Lean course, sheet 2.6-b, exercise 25.
 :::
 
 :::de
 *Level 4.* *Der Bildfilter.* Wie in *Filter bauen*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt ihn `map m F`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 25.
 :::
 
 :::en
@@ -762,26 +730,18 @@ Seiten nach Definition dasselbe sagen.
 
 :::en
 *Level 10.* *To infinity.* `tendsto_atTop_atTop : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a`.
-
-Source: Lean course, sheet 2.6-b, exercise 15 (with `k` in place of `1`).
 :::
 
 :::de
 *Level 10.* *Gegen unendlich.* `tendsto_atTop_atTop : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 15 (mit `k` statt `1`).
 :::
 
 :::en
 *Level 11.* *Twice as fast.*
-
-Source: Lean course, sheet 2.6-b, exercise 16.
 :::
 
 :::de
 *Level 11.* *Doppelt so schnell.*
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 16.
 :::
 
 :::en
@@ -909,15 +869,11 @@ Metric.tendsto_atTop :
 :::
 
 :::en
-*Level 2.* *The definition of the course,* with `|u n - a|` in place of `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` rewrites with `h` also under `∀` and `∃`, where `rw` cannot.
-
-Source: Lean course, sheet 2.6-b, exercise 32.
+*Level 2.* *The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` rewrites with `h` also under `∀` and `∃`, where `rw` cannot.
 :::
 
 :::de
-*Level 2.* *Die Definition des Kurses,* mit `|u n - a|` statt `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` schreibt mit `h` auch unter `∀` und `∃` um, wo `rw` es nicht kann.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 32.
+*Level 2.* *Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` schreibt mit `h` auch unter `∀` und `∃` um, wo `rw` es nicht kann.
 :::
 
 :::en
@@ -946,14 +902,10 @@ Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 32.
 
 :::en
 *Level 6.* *Shifted by one:* `u` after `n ↦ n + 1`.
-
-Source: Lean course, sheet 2.6-b, exercise 20.
 :::
 
 :::de
 *Level 6.* *Um eins verschoben:* `u` nach `n ↦ n + 1`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 20.
 :::
 
 :::en
@@ -966,14 +918,10 @@ Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 20.
 
 :::en
 *Level 8.* *The sum, the usual way:* with `ε / 2` and `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` closes a goal `<`, `≤` or `=` that follows from the assumptions by adding them up.
-
-Source: Lean course, sheet 2.6-a, exercise 4.
 :::
 
 :::de
 *Level 8.* *Die Summe, wie üblich:* mit `ε / 2` und `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` schließt ein Ziel `<`, `≤` oder `=`, das durch Addieren der Annahmen folgt.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 4.
 :::
 
 :::en
@@ -1001,14 +949,14 @@ Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 4.
 :::
 
 :::en
-The limit theorems of the course, with filters. One new rule: a limit in `ℝ` is two statements about
+The limit theorems of analysis, with filters. One new rule: a limit in `ℝ` is two statements about
 `∀ᶠ`. So bounds, squeezing and uniqueness become questions about `∀ᶠ`, and `filter_upwards` does what
 `max` does in an `ε`-`N` proof. The rules for `-` and `c *` follow from the continuity of the operation,
 as `Tendsto.add`. In Lean:
 :::
 
 :::de
-Die Grenzwertsätze des Kurses, mit Filtern. Eine neue Regel: Ein Grenzwert in `ℝ` sind zwei Aussagen
+Die Grenzwertsätze der Analysis, mit Filtern. Eine neue Regel: Ein Grenzwert in `ℝ` sind zwei Aussagen
 über `∀ᶠ`. So werden Schranken, Einschließung und Eindeutigkeit zu Fragen über `∀ᶠ`, und
 `filter_upwards` tut, was in einem `ε`-`N`-Beweis `max` tut. Die Regeln für `-` und `c *` folgen aus der
 Stetigkeit der Operation, wie `Tendsto.add`. In Lean:
@@ -1021,132 +969,88 @@ tendsto_order : Tendsto f F (𝓝 a) ↔
 
 :::en
 *Level 1.* *Eventually small.* `neg_lt_zero : -a < 0 ↔ 0 < a`.
-
-Source: Lean course, sheet 2.6-b, exercise 19.
 :::
 
 :::de
 *Level 1.* *Schließlich klein.* `neg_lt_zero : -a < 0 ↔ 0 < a`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 19.
 :::
 
 :::en
 *Level 2.* *Minus.* `-` is continuous: `tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))`.
-
-Source: Lean course, sheet 2.6-a, exercise 2.
 :::
 
 :::de
 *Level 2.* *Minus.* `-` ist stetig: `tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))`.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 2.
 :::
 
 :::en
 *Level 3.* *Plus a constant.*
-
-Source: Lean course, sheet 2.6-a, exercise 1.
 :::
 
 :::de
 *Level 3.* *Plus eine Konstante.*
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 1.
 :::
 
 :::en
 *Level 4.* *The difference.* `sub_eq_add_neg a b : a - b = a + -b`; `simp [sub_eq_add_neg]` rewrites with it also under `fun n =>`.
-
-Source: Lean course, sheet 2.6-a, exercise 6.
 :::
 
 :::de
 *Level 4.* *Die Differenz.* `sub_eq_add_neg a b : a - b = a + -b`; `simp [sub_eq_add_neg]` schreibt damit auch unter `fun n =>` um.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 6.
 :::
 
 :::en
 *Level 5.* *Minus a constant.*
-
-Source: Lean course, sheet 2.6-a, exercise 5.
 :::
 
 :::de
 *Level 5.* *Minus eine Konstante.*
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 5.
 :::
 
 :::en
 *Level 6.* *Times a constant,* as the product in *Limits in ℝ*: `(c, u n)` converges to `(c, a)`, and `*` is continuous.
-
-Source: Lean course, sheet 2.6-a, exercise 8.
 :::
 
 :::de
 *Level 6.* *Mal eine Konstante,* wie das Produkt in *Grenzwerte in ℝ*: `(c, u n)` konvergiert gegen `(c, a)`, und `*` ist stetig.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 8.
 :::
 
 :::en
 *Level 7.* *One over n.* `1 / n = n⁻¹` (`one_div`) is `n ↦ (n : ℝ)`, which tends to infinity, followed by `x ↦ x⁻¹`, which tends to `0` at infinity.
-
-Source: Lean course, sheet 2.6-a, exercise 3.
 :::
 
 :::de
 *Level 7.* *Eins durch n.* `1 / n = n⁻¹` (`one_div`) ist `n ↦ (n : ℝ)`, das gegen unendlich geht, gefolgt von `x ↦ x⁻¹`, das im Unendlichen gegen `0` geht.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 3.
 :::
 
 :::en
 *Level 8.* *One over n + 1:* the sequence of the last level, shifted by one. After `Tendsto.comp`, `simp [Function.comp_def, Nat.cast_add, Nat.cast_one] at h` writes `h` as the goal.
-
-Source: Lean course, sheet 2.6-a, exercise 9.
 :::
 
 :::de
 *Level 8.* *Eins durch n + 1:* die Folge des letzten Levels, um eins verschoben. Nach `Tendsto.comp` schreibt `simp [Function.comp_def, Nat.cast_add, Nat.cast_one] at h` die Annahme `h` wie das Ziel.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 9.
 :::
 
 :::en
 *Level 9.* *Only one limit.* `lt_trichotomy a b : a < b ∨ a = b ∨ b < a`. If `a < b`, then `u n` is eventually below and above `(a + b) / 2`, and `Eventually.exists` gives such an `n`. `left_lt_add_div_two : a < (a + b) / 2 ↔ a < b`, `add_div_two_lt_right : (a + b) / 2 < b ↔ a < b`.
-
-Source: Lean course, sheet 2.6-a, exercise 10.
 :::
 
 :::de
 *Level 9.* *Nur ein Grenzwert.* `lt_trichotomy a b : a < b ∨ a = b ∨ b < a`. Ist `a < b`, dann liegt `u n` schließlich unter und über `(a + b) / 2`, und `Eventually.exists` gibt ein solches `n`. `left_lt_add_div_two : a < (a + b) / 2 ↔ a < b`, `add_div_two_lt_right : (a + b) / 2 < b ↔ a < b`.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 10.
 :::
 
 :::en
 *Level 10.* *Squeezed.* `lt_of_lt_of_le : a < b → b ≤ c → a < c`, `lt_of_le_of_lt : a ≤ b → b < c → a < c`.
-
-Source: Lean course, sheet 2.6-b, exercise 21.
 :::
 
 :::de
 *Level 10.* *Eingeschlossen.* `lt_of_lt_of_le : a < b → b ≤ c → a < c`, `lt_of_le_of_lt : a ≤ b → b < c → a < c`.
-
-Quelle: Lean-Kurs, Blatt 2.6-b, Aufgabe 21.
 :::
 
 :::en
 *Level 11.* *Boss: bounded times zero.* Squeeze `u n * v n` between `-(M * |v n|)` and `M * |v n|`.
-
-Source: Lean course, sheet 2.6-a, exercise 7.
 :::
 
 :::de
 *Level 11.* *Boss: beschränkt mal null.* Schließe `u n * v n` zwischen `-(M * |v n|)` und `M * |v n|` ein.
-
-Quelle: Lean-Kurs, Blatt 2.6-a, Aufgabe 7.
 :::

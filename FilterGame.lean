@@ -54,16 +54,12 @@ welche und siehst, wie Beweise über Grenzwerte und Stetigkeit mit ihnen kurz we
 
 :::en
 *Sources.* The exercises follow *Mathematics in Lean* (chapter Topology, section Filters) and
-*Formalising Mathematics* by Bhavik Mehta and Kevin Buzzard (section Filters), and the exercise sheets
-2.6-a (limits with `ε` and `N`) and 2.6-b (filters) of Peter Pfaffelhuber's Lean course at the
-University of Freiburg, which this game replaces. Each level from a sheet names its exercise.
+*Formalising Mathematics* by Bhavik Mehta and Kevin Buzzard (section Filters).
 :::
 
 :::de
 *Quellen.* Die Aufgaben folgen *Mathematics in Lean* (Kapitel Topology, Abschnitt Filters) und
-*Formalising Mathematics* von Bhavik Mehta und Kevin Buzzard (Abschnitt Filters) sowie den
-Übungsblättern 2.6-a (Grenzwerte mit `ε` und `N`) und 2.6-b (Filter) von Peter Pfaffelhubers Lean-Kurs
-an der Universität Freiburg, die dieses Spiel ersetzt. Jedes Level aus einem Blatt nennt seine Aufgabe.
+*Formalising Mathematics* von Bhavik Mehta und Kevin Buzzard (Abschnitt Filters).
 :::
 
 :::en
