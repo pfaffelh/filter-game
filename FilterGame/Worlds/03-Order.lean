@@ -50,9 +50,15 @@ intro S hS
 exact hS
 ```
 :::
+:::solution
+```
+intro S hS
+exact hS
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {F G H : Filter α} (h1 : F ≤ G) (h2 : G ≤ H) : F ≤ H") (new := "") (uses := "le_def, le_refl, apply, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {F G H : Filter α} (h1 : F ≤ G) (h2 : G ≤ H) : F ≤ H") (new := "") (uses := "le_def, le_trans, le_refl, inter_mem_atTopSets, le_max_left, le_max_right, apply, exact, intro, rw")
 :::en
 *Transitive.*
 :::
@@ -75,6 +81,11 @@ intro S hS
 apply h1 S
 apply h2 S
 exact hS
+```
+:::
+:::solution
+```
+exact le_trans h1 h2
 ```
 :::
 ::::
@@ -113,6 +124,15 @@ rw [le_def]
 intro T hT
 rw [mem_principal] at hT
 exact mem_of_superset h hT
+```
+:::
+:::solution
+```
+constructor
+intro h
+exact h (mem_principal.mpr (Subset.refl S))
+intro h T hT
+exact mem_of_superset h (mem_principal.mp hT)
 ```
 :::
 ::::
@@ -163,9 +183,24 @@ exact absurd (ha n h) hn
 exact lt_of_not_ge h
 ```
 :::
+:::solution
+```
+rw [le_def]
+intro s hs
+rw [mem_atTop_sets] at hs
+obtain ⟨a, ha⟩ := hs
+rw [mem_cofinite]
+apply Finite.subset (finite_Iio a)
+intro n hn
+rw [mem_Iio]
+apply lt_of_not_ge
+intro h
+exact absurd (ha n h) hn
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) : F ≤ ⊤") (lemma := "le_top") (new := "mem_top") (uses := "le_def, mem_top, univ_mem, mem_of_superset, principal_mono, le_principal_iff, inter_mem_iff, univ_mem', exact, intro, rw")
+::::leanonly (proof := "{α : Type} (F : Filter α) : F ≤ ⊤") (lemma := "le_top") (new := "mem_top") (uses := "le_def, mem_top, univ_mem, univ_mem', mem_univ, mem_of_superset, principal_mono, le_principal_iff, inter_mem_iff, inter_mem, apply, exact, intro, rw")
 :::en
 *The largest filter.* `mem_top : S ∈ ⊤ ↔ S = univ`.
 :::
@@ -183,9 +218,19 @@ rw [hS]
 exact univ_mem
 ```
 :::
+:::solution
+```
+rw [le_def]
+intro S hS
+rw [mem_top] at hS
+apply univ_mem'
+rw [hS]
+exact mem_univ
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) : ⊥ ≤ F") (lemma := "bot_le") (new := "mem_bot") (uses := "le_def, mem_bot, le_top, principal_mono, mem_top, le_principal_iff, exact, intro, rw")
+::::leanonly (proof := "{α : Type} (F : Filter α) : ⊥ ≤ F") (lemma := "bot_le") (new := "mem_bot") (uses := "le_def, mem_bot, trivial, le_top, principal_mono, mem_top, le_principal_iff, exact, intro, rw")
 :::en
 *The smallest filter.* `mem_bot : S ∈ ⊥`.
 :::
@@ -199,6 +244,19 @@ exact univ_mem
 rw [le_def]
 intro S hS
 exact mem_bot
+```
+:::
+:::solution
+```
+intro S hS
+exact mem_bot
+```
+:::
+:::solution
+```
+rw [le_def]
+intro S hS
+exact trivial
 ```
 :::
 ::::
@@ -229,6 +287,13 @@ obtain ⟨h1, h2⟩ := hS
 exact h1
 ```
 :::
+:::solution
+```
+rw [le_def]
+intro S hS
+exact (mem_sup.mp hS).1
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α : Type} {F G H : Filter α} (hF : F ≤ H) (hG : G ≤ H) : F ⊔ G ≤ H") (lemma := "sup_le") (new := "") (uses := "le_def, mem_sup, le_sup_left, bot_le, mem_bot, mem_top, constructor, exact, intro, rw")
@@ -256,6 +321,13 @@ rw [mem_sup]
 constructor
 exact hF S hS
 exact hG S hS
+```
+:::
+:::solution
+```
+rw [le_def] at *
+intro S hS
+exact mem_sup.mpr ⟨hF S hS, hG S hS⟩
 ```
 :::
 ::::

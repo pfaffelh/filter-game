@@ -34,7 +34,7 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 ```
 ::::
 
-::::leanonly (proof := "{α β : Type} (F : Filter α) (m : α → β) : univ ∈ mapˢ F m") (lemma := "univ_mem_mapSets") (new := "mapSets, mem_mapSets, preimage_univ") (uses := "mem_mapSets, preimage_univ, univ_mem, mem_of_superset, mapSets, inter_mem_iff, univ_mem', inter_mem, exact, rw")
+::::leanonly (proof := "{α β : Type} (F : Filter α) (m : α → β) : univ ∈ mapˢ F m") (lemma := "univ_mem_mapSets") (new := "mapSets, mem_mapSets, preimage_univ") (uses := "mem_mapSets, preimage_univ, univ_mem, univ_mem', mem_univ, mem_of_superset, mapSets, inter_mem_iff, inter_mem, preimage_inter, apply, exact, intro, rw")
 :::en
 *The image filter by hand.* Its sets, `mapˢ F m`: those whose preimage under `m` is in `F`. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
 :::
@@ -56,9 +56,17 @@ rw [preimage_univ]
 exact univ_mem
 ```
 :::
+:::solution
+```
+rw [mem_mapSets]
+apply univ_mem'
+intro x
+exact mem_univ (m x)
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapˢ F m) (hUV : U ⊆ V) : V ∈ mapˢ F m") (lemma := "mapSets_of_superset") (new := "") (uses := "mem_mapSets, mem_of_superset, preimage_mono, univ_mem, inter_mem, mapSets, preimage_univ, inter_mem_iff, univ_mem', apply, exact, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapˢ F m) (hUV : U ⊆ V) : V ∈ mapˢ F m") (lemma := "mapSets_of_superset") (new := "") (uses := "mem_mapSets, mem_of_superset, preimage_mono, univ_mem, inter_mem, mapSets, preimage_univ, inter_mem_iff, univ_mem', apply, exact, intro, rw")
 :::en
 *Larger sets.*
 :::
@@ -80,9 +88,17 @@ apply mem_of_superset hU
 exact preimage_mono hUV
 ```
 :::
+:::solution
+```
+rw [mem_mapSets] at *
+apply mem_of_superset hU
+intro x hx
+exact hUV hx
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapˢ F m) (hV : V ∈ mapˢ F m) : U ∩ V ∈ mapˢ F m") (lemma := "inter_mem_mapSets") (new := "") (uses := "mem_mapSets, preimage_inter, inter_mem, mem_of_superset, mapSets, preimage_univ, inter_mem_iff, univ_mem', apply, exact, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {m : α → β} {U V : Set β} (hU : U ∈ mapˢ F m) (hV : V ∈ mapˢ F m) : U ∩ V ∈ mapˢ F m") (lemma := "inter_mem_mapSets") (new := "") (uses := "mem_mapSets, preimage_inter, inter_mem, inter_mem_iff, mem_of_superset, mapSets, preimage_univ, univ_mem', univ_mem, apply, exact, rw")
 :::en
 *Intersections.*
 :::
@@ -105,6 +121,12 @@ rw [preimage_inter]
 apply inter_mem
 exact hU
 exact hV
+```
+:::
+:::solution
+```
+rw [mem_mapSets, preimage_inter, inter_mem_iff]
+exact ⟨hU, hV⟩
 ```
 :::
 ::::
@@ -130,7 +152,7 @@ exact ⟨mapSets F m, univ_mem_mapSets F m, mapSets_of_superset, inter_mem_mapSe
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) : map id F = F") (lemma := "map_id") (new := "mem_map, preimage_id") (uses := "mem_map, preimage_id, preimage_univ, inter_mem_mapSets, mapSets_of_superset, preimage_inter, ext, rw")
+::::leanonly (proof := "{α : Type} (F : Filter α) : map id F = F") (lemma := "map_id") (new := "mem_map, preimage_id") (uses := "mem_map, preimage_id, preimage_univ, inter_mem_mapSets, mapSets_of_superset, preimage_inter, exact, ext, rw")
 :::en
 *The image under id.* Mathlib's `map f F` is the filter of the last level: `mem_map : S ∈ map f F ↔ f ⁻¹' S ∈ F`. Filters with the same sets are equal: `ext S`. `preimage_id : id ⁻¹' S = S`.
 :::
@@ -145,9 +167,15 @@ ext S
 rw [mem_map, preimage_id]
 ```
 :::
+:::solution
+```
+ext S
+exact mem_map
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F G : Filter α} {f : α → β} (h : F ≤ G) : map f F ≤ map f G") (lemma := "map_mono") (new := "") (uses := "le_def, mem_map, map_id, inter_mem_mapSets, preimage_id, mapSets_of_superset, exact, intro, rw")
+::::leanonly (proof := "{α β : Type} {F G : Filter α} {f : α → β} (h : F ≤ G) : map f F ≤ map f G") (lemma := "map_mono") (new := "") (uses := "le_def, mem_map, map_id, inter_mem_mapSets, preimage_id, mapSets_of_superset, apply, exact, intro, rw")
 :::en
 *Monotone.*
 :::
@@ -161,6 +189,22 @@ rw [mem_map, preimage_id]
 rw [le_def] at *
 intro S hS
 rw [mem_map] at *
+exact h (f ⁻¹' S) hS
+```
+:::
+:::solution
+```
+rw [le_def] at *
+intro S hS
+rw [mem_map] at *
+apply h
+exact hS
+```
+:::
+:::solution
+```
+rw [le_def] at *
+intro S hS
 exact h (f ⁻¹' S) hS
 ```
 :::
@@ -190,6 +234,11 @@ rw [mem_map, mem_map, mem_map]
 rfl
 ```
 :::
+:::solution
+```
+rfl
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {f : α → β} : Tendsto f F G ↔ ∀ S ∈ G, f ⁻¹' S ∈ F") (lemma := "tendsto_def") (new := "Tendsto") (uses := "Tendsto, le_def, map_map, map_mono, preimage_comp, mem_map, rfl, rw")
@@ -214,9 +263,14 @@ rw [le_def]
 rfl
 ```
 :::
+:::solution
+```
+rfl
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) : Tendsto id F F") (lemma := "tendsto_id") (new := "") (uses := "Tendsto, map_id, tendsto_def, map_map, preimage_comp, map_mono, mem_map, exact, intro, rw")
+::::leanonly (proof := "{α : Type} (F : Filter α) : Tendsto id F F") (lemma := "tendsto_id") (new := "") (uses := "Tendsto, map_id, tendsto_def, le_def, map_map, preimage_comp, map_mono, mem_map, exact, intro, rw")
 :::en
 *The identity.*
 :::
@@ -233,6 +287,14 @@ rw [Tendsto, map_id]
 :::solution
 ```
 rw [tendsto_def]
+intro S hS
+exact hS
+```
+:::
+:::solution
+```
+rw [Tendsto]
+rw [le_def]
 intro S hS
 exact hS
 ```
@@ -279,7 +341,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "Tendsto, le_trans, tendsto_add_atTop_nat, tendsto_id, inter_mem_atTopSets, le_max_left, exact, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "Tendsto, le_trans, tendsto_def, le_def, tendsto_add_atTop_nat, tendsto_id, inter_mem_atTopSets, le_max_left, apply, exact, intro, rw")
 :::en
 *A larger target.*
 :::
@@ -294,9 +356,24 @@ rw [Tendsto] at *
 exact le_trans h hG
 ```
 :::
+:::solution
+```
+rw [tendsto_def] at h ⊢
+rw [le_def] at hG
+intro S hS
+exact h S (hG S hS)
+```
+:::
+:::solution
+```
+rw [Tendsto] at *
+apply le_trans h
+exact hG
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "Tendsto, map_map, le_trans, map_mono, tendsto_def, inter_mem_atTopSets, le_max_left, Tendsto.mono_right, tendsto_add_atTop_nat, exact, intro, rw")
+::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "Tendsto, map_map, le_trans, map_mono, tendsto_def, inter_mem_atTopSets, le_max_left, Tendsto.mono_right, tendsto_add_atTop_nat, apply, exact, intro, rw")
 :::en
 *Boss: limits compose* (Formalising Mathematics, lecture 11).
 :::
@@ -317,6 +394,14 @@ exact le_trans (map_mono hf) hg
 rw [tendsto_def] at *
 intro S hS
 exact hf (g ⁻¹' S) (hg S hS)
+```
+:::
+:::solution
+```
+rw [Tendsto] at *
+rw [← map_map]
+apply le_trans (map_mono hf)
+exact hg
 ```
 :::
 ::::

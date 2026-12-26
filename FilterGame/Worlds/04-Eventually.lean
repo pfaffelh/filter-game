@@ -64,6 +64,11 @@ intro n hn
 exact ⟨ha n (le_trans (le_max_left a c) hn), hc n (le_trans (le_max_right a c) hn)⟩
 ```
 :::
+:::solution
+```
+exact inter_mem_atTopSets hP hQ
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ᶠ x in F, P x) : {x | P x} ∈ F") (new := "eventually_iff") (uses := "eventually_iff, inter_mem_atTopSets, le_max_left, le_max_right, le_trans, exact, rw")
@@ -86,9 +91,14 @@ exact h
 exact h
 ```
 :::
+:::solution
+```
+exact eventually_iff.mp h
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ x, P x) : ∀ᶠ x in F, P x") (lemma := "Eventually.of_forall") (new := "") (uses := "eventually_iff, univ_mem', mem_ofPred_eq, inter_mem_iff, univ_mem, mem_of_superset, inter_mem, apply, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ x, P x) : ∀ᶠ x in F, P x") (lemma := "Eventually.of_forall") (new := "") (uses := "eventually_iff, univ_mem', mem_ofPred_eq, mem_of_superset, univ_mem, inter_mem, inter_mem_iff, inter_mem_atTopSets, le_max_left, le_max_right, apply, exact, intro, rw")
 :::en
 *Always, so eventually.*
 :::
@@ -113,6 +123,14 @@ apply univ_mem'
 exact h
 ```
 :::
+:::solution
+```
+rw [eventually_iff]
+apply mem_of_superset univ_mem
+intro x hx
+exact h x
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α : Type} {F : Filter α} {P Q : α → Prop} (hP : ∀ᶠ x in F, P x) (h : ∀ x, P x → Q x) : ∀ᶠ x in F, Q x") (lemma := "Eventually.mono") (new := "") (uses := "eventually_iff, mem_of_superset, univ_mem, inter_mem, inter_mem_iff, univ_mem', mem_ofPred_eq, Eventually.of_forall, apply, exact, intro, rw")
@@ -130,6 +148,12 @@ rw [eventually_iff] at *
 apply mem_of_superset hP
 intro x hx
 exact h x hx
+```
+:::
+:::solution
+```
+rw [eventually_iff] at *
+exact mem_of_superset hP h
 ```
 :::
 ::::
@@ -159,7 +183,7 @@ exact hQ
 :::
 ::::
 
-::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "") (uses := "Eventually.mono, Eventually.and, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, intro")
+::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "") (uses := "Eventually.mono, Eventually.and, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, intro, obtain")
 :::en
 *Three statements* (Mathematics in Lean).
 :::
@@ -175,9 +199,24 @@ intro n h
 exact h.2.2 ⟨h.1, h.2.1⟩
 ```
 :::
+:::solution
+```
+apply Eventually.mono (Eventually.and (Eventually.and hP hQ) hR)
+intro n h
+exact h.2 h.1
+```
+:::
+:::solution
+```
+apply Eventually.mono (Eventually.and (Eventually.and hP hQ) hR)
+intro n h
+obtain ⟨hpq, hr⟩ := h
+exact hr hpq
+```
+:::
 ::::
 
-::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "filter_upwards") (uses := "Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, exact, filter_upwards")
+::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "filter_upwards") (uses := "Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, apply, exact, filter_upwards")
 :::en
 *A new tactic.*
 :::
@@ -190,6 +229,13 @@ exact h.2.2 ⟨h.1, h.2.1⟩
 ```
 filter_upwards [hP, hQ, hR] with n hp hq hr
 exact hr ⟨hp, hq⟩
+```
+:::
+:::solution
+```
+filter_upwards [hP, hQ, hR] with n hp hq hr
+apply hr
+exact ⟨hp, hq⟩
 ```
 :::
 ::::
@@ -209,9 +255,14 @@ rw [eventually_atTop]
 exact h
 ```
 :::
+:::solution
+```
+exact eventually_atTop.mpr h
+```
+:::
 ::::
 
-::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega, have") (uses := "mem_atTop_sets, mem_ofPred_eq, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
+::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega, have") (uses := "mem_atTop_sets, mem_ofPred_eq, eventually_iff, eventually_atTop, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
 :::en
 *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
 :::
@@ -230,9 +281,18 @@ rw [mem_ofPred_eq] at h1
 omega
 ```
 :::
+:::solution
+```
+intro h
+rw [← eventually_iff, eventually_atTop] at h
+obtain ⟨N, hN⟩ := h
+have h1 := hN (2 * N + 1)
+omega
+```
+:::
 ::::
 
-::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, evens_notMem_atTop, Eventually.and, Eventually.mono, mem_cofinite, mem_atTop_sets, exact, intro, rw")
+::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, evens_notMem_atTop, Eventually.and, eventually_atTop, Eventually.mono, eventually_iff, exact, intro, rw")
 :::en
 *Frequently odd.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
 :::
@@ -254,9 +314,14 @@ intro h
 exact evens_notMem_atTop h
 ```
 :::
+:::solution
+```
+exact not_eventually.mp evens_notMem_atTop
+```
+:::
 ::::
 
-::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, Eventually.mono, mem_cofinite, constructor, intro, omega, rw, use")
+::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, eventually_atTop, Eventually.mono, constructor, intro, omega, rw, use")
 :::en
 *Frequently even.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
 :::
@@ -285,7 +350,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "eventually_atTop, evens_notMem_atTop, Eventually.and, frequently_atTop, not_eventually, exact, filter_upwards, rw")
+::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "eventually_atTop, Eventually.and, evens_notMem_atTop, frequently_atTop, not_eventually, Eventually.mono, constructor, exact, filter_upwards, rw")
 :::en
 *Boss: once more, without max.* The statement of the first level.
 :::
@@ -299,6 +364,21 @@ omega
 rw [← eventually_atTop] at *
 filter_upwards [hP, hQ] with n hp hq
 exact ⟨hp, hq⟩
+```
+:::
+:::solution
+```
+rw [← eventually_atTop] at *
+exact Eventually.and hP hQ
+```
+:::
+:::solution
+```
+rw [← eventually_atTop] at *
+filter_upwards [hP, hQ] with n hp hq
+constructor
+exact hp
+exact hq
 ```
 :::
 ::::

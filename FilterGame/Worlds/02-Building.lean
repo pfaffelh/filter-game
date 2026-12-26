@@ -43,7 +43,7 @@ mem_atTopSets     : s ∈ atTopˢ ↔ ∃ a, ∀ b, a ≤ b → b ∈ s
 ```
 ::::
 
-::::leanonly (proof := "{α : Type} (X : Set α) : univ ∈ 𝓟ˢ X") (lemma := "univ_mem_principalSets") (new := "mem_principalSets") (uses := "mem_principalSets, subset_univ, Subset.antisymm, subset_inter, inter_subset_right, inter_subset_left, exact, rw")
+::::leanonly (proof := "{α : Type} (X : Set α) : univ ∈ 𝓟ˢ X") (lemma := "univ_mem_principalSets") (new := "mem_principalSets") (uses := "mem_principalSets, subset_univ, mem_univ, Subset.antisymm, subset_inter, inter_subset_right, inter_subset_left, exact, intro, rw")
 :::en
 *Principal filter: everything.*
 :::
@@ -58,9 +58,21 @@ rw [mem_principalSets]
 exact subset_univ X
 ```
 :::
+:::solution
+```
+rw [mem_principalSets]
+intro x hx
+exact mem_univ x
+```
+:::
+:::solution
+```
+exact subset_univ X
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hUV : U ⊆ V) : V ∈ 𝓟ˢ X") (lemma := "principalSets_of_superset") (new := "") (uses := "mem_principalSets, Subset.trans, Subset.refl, Subset.antisymm, subset_univ, subset_inter, inter_subset_right, exact, rw")
+::::leanonly (proof := "{α : Type} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hUV : U ⊆ V) : V ∈ 𝓟ˢ X") (lemma := "principalSets_of_superset") (new := "") (uses := "mem_principalSets, Subset.trans, Subset.refl, Subset.antisymm, subset_univ, subset_inter, inter_subset_right, apply, exact, intro, rw")
 :::en
 *Principal filter: larger sets.*
 :::
@@ -75,9 +87,23 @@ rw [mem_principalSets] at hU ⊢
 exact Subset.trans hU hUV
 ```
 :::
+:::solution
+```
+rw [mem_principalSets] at hU ⊢
+intro x hx
+exact hUV (hU hx)
+```
+:::
+:::solution
+```
+rw [mem_principalSets] at hU ⊢
+apply Subset.trans hU
+exact hUV
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hV : V ∈ 𝓟ˢ X) : U ∩ V ∈ 𝓟ˢ X") (lemma := "inter_mem_principalSets") (new := "") (uses := "mem_principalSets, subset_inter, Subset.antisymm, subset_univ, inter_subset_right, Subset.trans, exact, rw")
+::::leanonly (proof := "{α : Type} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hV : V ∈ 𝓟ˢ X) : U ∩ V ∈ 𝓟ˢ X") (lemma := "inter_mem_principalSets") (new := "") (uses := "mem_principalSets, subset_inter, mem_inter_iff, Subset.antisymm, subset_univ, inter_subset_right, Subset.trans, apply, exact, intro, rw")
 :::en
 *Principal filter: intersections.*
 :::
@@ -90,6 +116,22 @@ exact Subset.trans hU hUV
 ```
 rw [mem_principalSets] at hU hV ⊢
 exact subset_inter hU hV
+```
+:::
+:::solution
+```
+rw [mem_principalSets] at hU hV ⊢
+intro x hx
+rw [mem_inter_iff]
+exact ⟨hU hx, hV hx⟩
+```
+:::
+:::solution
+```
+rw [mem_principalSets] at hU hV ⊢
+apply subset_inter
+exact hU
+exact hV
 ```
 :::
 ::::
@@ -152,9 +194,22 @@ rw [compl_subset_compl]
 exact hUV
 ```
 :::
+:::solution
+```
+rw [mem_cofiniteSets] at hU ⊢
+apply Finite.subset hU
+exact compl_subset_compl.mpr hUV
+```
+:::
+:::solution
+```
+rw [mem_cofiniteSets] at hU ⊢
+exact Finite.subset hU (compl_subset_compl.mpr hUV)
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hV : V ∈ cofiniteˢ α) : U ∩ V ∈ cofiniteˢ α") (lemma := "inter_mem_cofiniteSets") (new := "compl_inter, Finite.union") (uses := "mem_cofiniteSets, compl_inter, Finite.union, Finite.subset, compl_subset_compl, compl_univ, finite_empty, exact, rw")
+::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hV : V ∈ cofiniteˢ α) : U ∩ V ∈ cofiniteˢ α") (lemma := "inter_mem_cofiniteSets") (new := "compl_inter, Finite.union") (uses := "mem_cofiniteSets, compl_inter, Finite.union, Finite.subset, compl_subset_compl, compl_univ, finite_empty, apply, exact, rw")
 :::en
 *Cofinite: intersections.* `compl_inter : (S ∩ T)ᶜ = Sᶜ ∪ Tᶜ` and `Finite.union : S.Finite → T.Finite → (S ∪ T).Finite`.
 :::
@@ -170,9 +225,18 @@ rw [compl_inter]
 exact Finite.union hU hV
 ```
 :::
+:::solution
+```
+rw [mem_cofiniteSets] at hU hV ⊢
+rw [compl_inter]
+apply Finite.union
+exact hU
+exact hV
+```
+:::
 ::::
 
-::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, inter_mem_cofiniteSets, cofiniteSets_of_superset, compl_inter, Finite.union, exact, intro, rw, use")
+::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, inter_mem_cofiniteSets, cofiniteSets_of_superset, compl_inter, Finite.union, exact, intro, rw, use")
 :::en
 *Large numbers: everything.* To prove `∃ a, …`, name the `a`: `use 0` leaves the rest for `a = 0`.
 :::
@@ -189,9 +253,24 @@ intro b hb
 exact mem_univ b
 ```
 :::
+:::solution
+```
+rw [mem_atTopSets]
+use 0
+intro b hb
+exact trivial
+```
+:::
+:::solution
+```
+use 0
+intro b hb
+exact mem_univ b
+```
+:::
 ::::
 
-::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hUV : U ⊆ V) : V ∈ atTopˢ") (lemma := "atTopSets_of_superset") (new := "") (uses := "mem_atTopSets, univ_mem_atTopSets, inter_mem_cofiniteSets, compl_inter, Finite.union, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hUV : U ⊆ V) : V ∈ atTopˢ") (lemma := "atTopSets_of_superset") (new := "") (uses := "mem_atTopSets, univ_mem_atTopSets, inter_mem_cofiniteSets, compl_inter, Finite.union, apply, exact, intro, obtain, rw, use")
 :::en
 *Large numbers: larger sets.*
 :::
@@ -207,6 +286,16 @@ obtain ⟨a, ha⟩ := hU
 use a
 intro b hb
 exact hUV (ha b hb)
+```
+:::
+:::solution
+```
+rw [mem_atTopSets] at hU ⊢
+obtain ⟨a, ha⟩ := hU
+use a
+intro b hb
+apply hUV
+exact ha b hb
 ```
 :::
 ::::
@@ -243,7 +332,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, atTopSets_of_superset, univ_mem_atTopSets, inter_comm, compl_inter, constructor, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, atTopSets_of_superset, univ_mem_atTopSets, inter_comm, compl_inter, apply, constructor, exact, intro, obtain, rw, use")
 :::en
 *Boss: large numbers, intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
 :::
@@ -263,6 +352,32 @@ rw [mem_inter_iff]
 constructor
 exact ha b (le_trans (le_max_left a c) hb)
 exact hc b (le_trans (le_max_right a c) hb)
+```
+:::
+:::solution
+```
+rw [mem_atTopSets] at hU hV ⊢
+obtain ⟨a, ha⟩ := hU
+obtain ⟨c, hc⟩ := hV
+use max a c
+intro b hb
+rw [mem_inter_iff]
+exact ⟨ha b (le_trans (le_max_left a c) hb), hc b (le_trans (le_max_right a c) hb)⟩
+```
+:::
+:::solution
+```
+rw [mem_atTopSets] at hU hV ⊢
+obtain ⟨a, ha⟩ := hU
+obtain ⟨c, hc⟩ := hV
+use max a c
+intro b hb
+rw [mem_inter_iff]
+constructor
+apply ha
+exact le_trans (le_max_left a c) hb
+apply hc
+exact le_trans (le_max_right a c) hb
 ```
 :::
 ::::
