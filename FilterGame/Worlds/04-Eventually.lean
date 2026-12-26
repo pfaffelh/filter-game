@@ -179,13 +179,11 @@ exact h.2.2 ⟨h.1, h.2.1⟩
 
 ::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "filter_upwards") (uses := "Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, exact, filter_upwards")
 :::en
-*A new tactic.* `filter_upwards [hP, hQ, hR] with n hp hq hr` leaves the goal `R n` with
-`hp : P n`, `hq : Q n`, `hr : P n ∧ Q n → R n`.
+*A new tactic.*
 :::
 
 :::de
-*Eine neue Taktik.* `filter_upwards [hP, hQ, hR] with n hp hq hr` lässt das Ziel `R n` mit
-`hp : P n`, `hq : Q n`, `hr : P n ∧ Q n → R n`.
+*Eine neue Taktik.*
 :::
 
 :::solution
@@ -215,11 +213,11 @@ exact h
 
 ::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega, have") (uses := "mem_atTop_sets, mem_ofPred_eq, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
 :::en
-*Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. Then try `2 * N + 1`: `have h1 := hN (2 * N + 1)` keeps what `hN` says about it. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
+*Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
 :::
 
 :::de
-*Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. Dann probiere `2 * N + 1`: `have h1 := hN (2 * N + 1)` merkt sich, was `hN` darüber sagt. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
+*Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
 :::
 
 :::solution

@@ -34,13 +34,11 @@ x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage)
 
 ::::leanonly (proof := "{α : Type} (S : Set α) : S ⊆ S") (lemma := "Subset.refl") (new := "intro, exact") (uses := "exact, intro")
 :::en
-*Subset.* `S ⊆ T` means: every `x` with `x ∈ S` is in `T`. So `intro x hx` gives you an `x`
-and `hx : x ∈ S`, and the goal becomes `x ∈ T`.
+*Subset.* `S ⊆ T` means: every `x` with `x ∈ S` is in `T`.
 :::
 
 :::de
-*Teilmenge.* `S ⊆ T` heißt: Jedes `x` mit `x ∈ S` liegt in `T`. Also gibt dir `intro x hx` ein
-`x` und `hx : x ∈ S`, und das Ziel wird `x ∈ T`.
+*Teilmenge.* `S ⊆ T` heißt: Jedes `x` mit `x ∈ S` liegt in `T`.
 :::
 
 :::solution
@@ -185,11 +183,11 @@ exact trivial
 
 ::::leanonly (proof := "{α : Type} (S : Set α) : S ⊆ univ") (lemma := "subset_univ") (new := "") (uses := "mem_univ, subset_inter, univ, mem_ofPred_eq, trivial, exact, intro")
 :::en
-*In univ.* Every set lies in `univ`: use what you proved, `mem_univ x : x ∈ univ`.
+*In univ.* Every set lies in `univ`.
 :::
 
 :::de
-*In univ.* Jede Menge liegt in `univ`: Nimm, was du bewiesen hast, `mem_univ x : x ∈ univ`.
+*In univ.* Jede Menge liegt in `univ`.
 :::
 
 :::solution

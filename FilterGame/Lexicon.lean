@@ -110,13 +110,11 @@ x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage)
 ```
 
 :::en
-*Level 1.* *Subset.* `S ⊆ T` means: every `x` with `x ∈ S` is in `T`. So `intro x hx` gives you an `x`
-and `hx : x ∈ S`, and the goal becomes `x ∈ T`.
+*Level 1.* *Subset.* `S ⊆ T` means: every `x` with `x ∈ S` is in `T`.
 :::
 
 :::de
-*Level 1.* *Teilmenge.* `S ⊆ T` heißt: Jedes `x` mit `x ∈ S` liegt in `T`. Also gibt dir `intro x hx` ein
-`x` und `hx : x ∈ S`, und das Ziel wird `x ∈ T`.
+*Level 1.* *Teilmenge.* `S ⊆ T` heißt: Jedes `x` mit `x ∈ S` liegt in `T`.
 :::
 
 :::en
@@ -166,11 +164,11 @@ and `hx : x ∈ S`, and the goal becomes `x ∈ T`.
 :::
 
 :::en
-*Level 7.* *In univ.* Every set lies in `univ`: use what you proved, `mem_univ x : x ∈ univ`.
+*Level 7.* *In univ.* Every set lies in `univ`.
 :::
 
 :::de
-*Level 7.* *In univ.* Jede Menge liegt in `univ`: Nimm, was du bewiesen hast, `mem_univ x : x ∈ univ`.
+*Level 7.* *In univ.* Jede Menge liegt in `univ`.
 :::
 
 :::en
@@ -577,13 +575,11 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 7.* *A new tactic.* `filter_upwards [hP, hQ, hR] with n hp hq hr` leaves the goal `R n` with
-`hp : P n`, `hq : Q n`, `hr : P n ∧ Q n → R n`.
+*Level 7.* *A new tactic.*
 :::
 
 :::de
-*Level 7.* *Eine neue Taktik.* `filter_upwards [hP, hQ, hR] with n hp hq hr` lässt das Ziel `R n` mit
-`hp : P n`, `hq : Q n`, `hr : P n ∧ Q n → R n`.
+*Level 7.* *Eine neue Taktik.*
 :::
 
 :::en
@@ -595,11 +591,11 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 9.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. Then try `2 * N + 1`: `have h1 := hN (2 * N + 1)` keeps what `hN` says about it. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
+*Level 9.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
 :::
 
 :::de
-*Level 9.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. Dann probiere `2 * N + 1`: `have h1 := hN (2 * N + 1)` merkt sich, was `hN` darüber sagt. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
+*Level 9.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
 :::
 
 :::en
@@ -1024,11 +1020,11 @@ tendsto_order : Tendsto f F (𝓝 a) ↔
 :::
 
 :::en
-*Level 8.* *One over n + 1:* the sequence of the last level, shifted by one. After `Tendsto.comp`, `simp [Function.comp_def, Nat.cast_add, Nat.cast_one] at h` writes `h` as the goal.
+*Level 8.* *One over n + 1:* the sequence of the last level, shifted by one.
 :::
 
 :::de
-*Level 8.* *Eins durch n + 1:* die Folge des letzten Levels, um eins verschoben. Nach `Tendsto.comp` schreibt `simp [Function.comp_def, Nat.cast_add, Nat.cast_one] at h` die Annahme `h` wie das Ziel.
+*Level 8.* *Eins durch n + 1:* die Folge des letzten Levels, um eins verschoben.
 :::
 
 :::en

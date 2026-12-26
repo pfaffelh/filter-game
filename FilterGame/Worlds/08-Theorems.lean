@@ -198,11 +198,11 @@ exact tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
 
 ::::leanonly (proof := ": Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0)") (lemma := "tendsto_one_div_add_atTop_nhds_zero_nat") (new := "Function.comp_def, Nat.cast_add, Nat.cast_one") (uses := "Tendsto.comp, tendsto_one_div_atTop_nhds_zero_nat, tendsto_add_atTop_nat, Function.comp_def, Nat.cast_add, Nat.cast_one, Tendsto.const_mul, tendsto_inv_atTop_zero, tendsto_natCast_atTop_atTop, one_div, exact, have, simp")
 :::en
-*One over n + 1:* the sequence of the last level, shifted by one. After `Tendsto.comp`, `simp [Function.comp_def, Nat.cast_add, Nat.cast_one] at h` writes `h` as the goal.
+*One over n + 1:* the sequence of the last level, shifted by one.
 :::
 
 :::de
-*Eins durch n + 1:* die Folge des letzten Levels, um eins verschoben. Nach `Tendsto.comp` schreibt `simp [Function.comp_def, Nat.cast_add, Nat.cast_one] at h` die Annahme `h` wie das Ziel.
+*Eins durch n + 1:* die Folge des letzten Levels, um eins verschoben.
 :::
 
 :::solution
