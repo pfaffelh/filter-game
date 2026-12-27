@@ -466,43 +466,51 @@ mem_sup       : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G
 :::
 
 :::en
-*Level 5.* *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. On `ℕ`, `finite_Iio a : (Iio a).Finite`: below `a` there are finitely many numbers.
+*Level 5.* *Below the start.* From `a` on everything is in `s`, and `n` is not: so `n` lies below `a`. `by_cases h : a ≤ n` gives two cases; `absurd : P → ¬P → Q`, `lt_of_not_ge : ¬a ≥ b → a < b`.
 :::
 
 :::de
-*Level 5.* *Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. Auf `ℕ` gilt `finite_Iio a : (Iio a).Finite`: Unter `a` liegen endlich viele Zahlen.
+*Level 5.* *Unter dem Anfang.* Ab `a` liegt alles in `s`, `n` aber nicht: Also liegt `n` unter `a`. `by_cases h : a ≤ n` gibt zwei Fälle; `absurd : P → ¬P → Q`, `lt_of_not_ge : ¬a ≥ b → a < b`.
 :::
 
 :::en
-*Level 6.* *The largest filter.* `mem_top : S ∈ ⊤ ↔ S = univ`.
+*Level 6.* *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. On `ℕ`, `finite_Iio a : (Iio a).Finite`: below `a` there are finitely many numbers.
 :::
 
 :::de
-*Level 6.* *Der größte Filter.* `mem_top : S ∈ ⊤ ↔ S = univ`.
+*Level 6.* *Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. Auf `ℕ` gilt `finite_Iio a : (Iio a).Finite`: Unter `a` liegen endlich viele Zahlen.
 :::
 
 :::en
-*Level 7.* *The smallest filter.* `mem_bot : S ∈ ⊥`.
+*Level 7.* *The largest filter.* `mem_top : S ∈ ⊤ ↔ S = univ`.
 :::
 
 :::de
-*Level 7.* *Der kleinste Filter.* `mem_bot : S ∈ ⊥`.
+*Level 7.* *Der größte Filter.* `mem_top : S ∈ ⊤ ↔ S = univ`.
 :::
 
 :::en
-*Level 8.* *Below the supremum.* `mem_sup : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G`.
+*Level 8.* *The smallest filter.* `mem_bot : S ∈ ⊥`.
 :::
 
 :::de
-*Level 8.* *Unter dem Supremum.* `mem_sup : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G`.
+*Level 8.* *Der kleinste Filter.* `mem_bot : S ∈ ⊥`.
 :::
 
 :::en
-*Level 9.* *Boss: the least upper bound.*
+*Level 9.* *Below the supremum.* `mem_sup : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G`.
 :::
 
 :::de
-*Level 9.* *Boss: die kleinste obere Schranke.*
+*Level 9.* *Unter dem Supremum.* `mem_sup : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G`.
+:::
+
+:::en
+*Level 10.* *Boss: the least upper bound.*
+:::
+
+:::de
+*Level 10.* *Boss: die kleinste obere Schranke.*
 :::
 
 :::en

@@ -2379,6 +2379,8 @@
     "tendsto_one_div_add_atTop_nhds_zero_nat": "theorem tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto (fun n => 1 / ((↑n : ℝ) + 1)) atTop (𝓝 0)"
     }
   // LEAN_SIGS end
+  // (no prototype: LEAN_SIGS['constructor'] was Object's constructor, shown as the signature of the tactic constructor)
+  Object.setPrototypeOf(LEAN_SIGS, null)
   // (a theorem as it is written in a proof, the same way for every one, from a review of 2026-12-11:
   // "mass_le_one P b takes P explicitly, mass_ne_top has P and b implicit; one sees it only in the error"):
   // its name and its explicit arguments in front, `binomial_succ p n : binomial p (n + 1) = …`, the hypotheses
@@ -2429,11 +2431,11 @@
   const TACTICS_KEPT = new Set(['rfl', 'exact', 'apply', 'rw', 'cases', 'ring'])
   const INVENTORY = [
     { name: 'rw', kind: 'tactic', insert: 'rw []', sig: 'rw [h]   rw [← h]   rw [h₁, h₂]',
-      en: 'Rewrites the goal with the equation h: its left side becomes its right side (with ←, the other way round). Closes the goal when it then reads a = a. It does not rewrite under bound names (fun x => …, a draw block): there, simp_rw (the rules in the order given) or simp only (in any order).',
-      de: 'Schreibt das Ziel mit der Gleichung h um: Ihre linke Seite wird zu ihrer rechten (mit ← umgekehrt). Schließt das Ziel, wenn es danach a = a lautet. Es schreibt nicht unter gebundenen Namen um (fun x => …, ein draw-Block): dort simp_rw (die Regeln in der angegebenen Reihenfolge) oder simp only (in beliebiger Reihenfolge).' },
+      en: 'Rewrites the goal with the equation h: its left side becomes its right side (with ←, the other way round). Closes the goal when it then reads a = a. It does not rewrite under bound names (fun x => …, ∀ x, ∃ x): there, simp_rw (the rules in the order given) or simp only (in any order).',
+      de: 'Schreibt das Ziel mit der Gleichung h um: Ihre linke Seite wird zu ihrer rechten (mit ← umgekehrt). Schließt das Ziel, wenn es danach a = a lautet. Es schreibt nicht unter gebundenen Namen um (fun x => …, ∀ x, ∃ x): dort simp_rw (die Regeln in der angegebenen Reihenfolge) oder simp only (in beliebiger Reihenfolge).' },
     { name: 'apply', kind: 'tactic', insert: 'apply ', sig: 'apply h',
-      en: 'If h : P → Q and ⊢ Q, then apply h leaves you with ⊢ P. The end of h, Q, has to match your goal exactly; the assumptions of h, here P, then appear as new goals. For example ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞: with ⊢ a ≠ ∞, apply ne_top_of_le_ne_top leaves you with ⊢ b ≠ ∞ and ⊢ a ≤ b.',
-      de: 'Ist h : P → Q und ⊢ Q, dann lässt dir apply h das Ziel ⊢ P. Das Ende von h, Q, muss genau zu deinem Ziel passen; die Annahmen von h, hier P, erscheinen dann als neue Ziele. Zum Beispiel ne_top_of_le_ne_top : b ≠ ∞ → a ≤ b → a ≠ ∞: Bei ⊢ a ≠ ∞ lässt dir apply ne_top_of_le_ne_top die Ziele ⊢ b ≠ ∞ und ⊢ a ≤ b.' },
+      en: 'If h : P → Q and ⊢ Q, then apply h leaves you with ⊢ P. The end of h, Q, has to match your goal exactly; the assumptions of h, here P, then appear as new goals. For example, with h : s ∈ F → t ∈ F and ⊢ t ∈ F, apply h leaves you with ⊢ s ∈ F.',
+      de: 'Ist h : P → Q und ⊢ Q, dann lässt dir apply h das Ziel ⊢ P. Das Ende von h, Q, muss genau zu deinem Ziel passen; die Annahmen von h, hier P, erscheinen dann als neue Ziele. Zum Beispiel lässt dir apply h mit h : s ∈ F → t ∈ F bei ⊢ t ∈ F das Ziel ⊢ s ∈ F.' },
     { name: 'rfl', kind: 'tactic', insert: 'rfl', sig: 'rfl',
       en: 'Closes a goal a = b whose two sides become the same after reducing: Lean unfolds definitions before comparing both sides.',
       de: 'Schließt ein Ziel a = b, dessen beide Seiten nach dem Reduzieren gleich werden: Lean löst Definitionen auf, bevor es beide Seiten vergleicht.' },
@@ -2443,17 +2445,17 @@
       en: 'Splits h into its cases: for h : False there is none, and the goal is closed.',
       de: 'Zerlegt h in seine Fälle: Für h : False gibt es keinen, und das Ziel ist geschlossen.' },
     { name: 'revert', kind: 'tactic', insert: 'revert ', sig: 'revert x y',
-      en: 'Takes variables back into the statement: from x : Bool and ⊢ P x it makes ⊢ ∀ x, P x.',
-      de: 'Nimmt Variablen zurück in die Aussage: Aus x : Bool und ⊢ P x macht es ⊢ ∀ x, P x.' },
+      en: 'Takes variables back into the statement: from x : α and ⊢ P x it makes ⊢ ∀ x, P x.',
+      de: 'Nimmt Variablen zurück in die Aussage: Aus x : α und ⊢ P x macht es ⊢ ∀ x, P x.' },
     { name: 'simp', kind: 'tactic', insert: 'simp', sig: 'simp   simp [h₁, h₂, …]   simp at h',
       en: 'The simplifier: rewrites with the rules marked simp, again and again, until none applies, also under fun, ∀ and ∃, where rw cannot. simp [h] adds your rule h; simp at h simplifies the assumption h instead of the goal.',
       de: 'Der Simplifier: schreibt mit den Regeln mit der Marke simp um, immer wieder, bis keine mehr passt, auch unter fun, ∀ und ∃, wo rw es nicht kann. simp [h] nimmt deine Regel h dazu; simp at h vereinfacht die Annahme h statt des Ziels.' },
     { name: '<;>', kind: 'tactic', insert: ' <;> ', sig: 't₁ <;> t₂',
-      en: 'Runs t₂ on every goal that t₁ leaves: cases x <;> cases y <;> rfl.',
-      de: 'Führt t₂ auf jedem Ziel aus, das t₁ übrig lässt: cases x <;> cases y <;> rfl.' },
+      en: 'Runs t₂ on every goal that t₁ leaves: constructor <;> exact h.',
+      de: 'Führt t₂ auf jedem Ziel aus, das t₁ übrig lässt: constructor <;> exact h.' },
     { name: 'ext', kind: 'tactic', insert: 'ext x', sig: 'ext x',
-      en: 'For a goal P = Q between distributions: it suffices that they have the same mass P x = Q x at every point x. Likewise for g = h between functions: g x = h x for every x.',
-      de: 'Für ein Ziel P = Q zwischen Verteilungen: Es genügt, dass sie an jedem Punkt x dieselbe Masse P x = Q x haben. Ebenso für g = h zwischen Funktionen: g x = h x für jedes x.' },
+      en: 'For a goal s = t between sets: it suffices that x ∈ s ↔ x ∈ t for every x. Likewise for g = h between functions: g x = h x for every x.',
+      de: 'Für ein Ziel s = t zwischen Mengen: Es genügt, dass x ∈ s ↔ x ∈ t für jedes x gilt. Ebenso für g = h zwischen Funktionen: g x = h x für jedes x.' },
     { name: 'exact', kind: 'tactic', insert: 'exact ', sig: 'exact h',
       en: 'Closes the goal with h, when h says exactly what the goal says.',
       de: 'Schließt das Ziel mit h, wenn h genau das sagt, was das Ziel sagt.' },
@@ -2749,6 +2751,9 @@
       if (top(t, '↔') > 0) break
       // (and at A ∧ B, A ∨ B: s = t → s ⊆ t ∧ t ⊆ s gave intro h a ha, the user 2026-12-26, Sets 9)
       if (top(t, '∧') > 0 || top(t, '∨') > 0) break
+      // (F ≤ G for filters is ∀ s ∈ G, s ∈ F, and Tendsto f F G is map f F ≤ G: intro takes a set s and hs, not a
+      // fact h, a playtest 2026-12-27)
+      if (top(t, '→') < 0 && (/^(Filter\.)?Tendsto\b/.test(t) || top(t, '≤') > 0)) { const a = pick('s', 'U', 's1'); names.push(a, pick('h' + a)); break }
       const arrow = top(t, '→')
       if (arrow > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); t = t.slice(arrow + 1).trim(); continue }
       if (/^¬/.test(t) || top(t, '≠') > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); break }
@@ -3825,11 +3830,15 @@
           }
         }
       }
+      // (max of two numbers, for a goal ∃ with two numbers at hand: use max a c, the boss of Building Filters,
+      // a playtest 2026-12-27)
+      if (/∃/.test(goal) && this.vars().filter(v => /^(ℕ|ℤ|ℝ)$/.test(String(v.type).trim())).length >= 2) key('max', 'max', () => this.putTerm('max'), ' pg-key-name')
       key('←', tr('backwards (in rw)'), () => this.putTerm('←'), ' pg-key-name pg-key-back')
       key('(…)', tr('An argument in parentheses'), () => this.openArg(), ' pg-key-name')
       // (a tuple, exact ⟨x, hx, rfl⟩ for a goal ∃ x, x ∈ s ∧ f x = y, where the goal has ∃, ∧ or an image f '' s:
       // without them, Galois Connections 7 needed the keyboard, the user 2026-12-26)
-      if (/∃|∧|''/.test(goal)) {
+      // (and for a goal that is a structure, ⊢ Filter α: its parts in a tuple, Building Filters 4, a playtest 2026-12-27)
+      if (/∃|∧|''/.test(goal) || /(^|⊢\s*)Filter\s/m.test(goal)) {
         key('⟨…⟩', tr('A tuple ⟨…, …⟩'), () => { const [v, tail] = this.atCaret(), r = v.replace(/\s+$/, ''); this.choice = null; this.around(r ? `${r} ⟨` : '⟨', `⟩${tail}`) }, ' pg-key-name')
         key(',', tr('The next part of the tuple'), () => this.putTerm(','), ' pg-key-name')
         key('rfl', 'rfl', () => this.putTerm('rfl'), ' pg-key-name')

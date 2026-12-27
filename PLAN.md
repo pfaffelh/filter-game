@@ -24,7 +24,7 @@ the new world 8 Limit Theorems (11). Open: 9 Closure (optional), Cofinite (extra
 `cofinite ≤ atTop` of Order would move there).
 Since 2026-12-26 a boss brings nothing new: a preparation level before the bosses of Building (the
 maximum), Continuity (`continuous_id`), Limits in ℝ (`Tendsto.mul`) and two before that of Limit Theorems
-(`-(M * |v n|)` tends to 0; bounded times anything): 92 levels, Building 11, Continuity 7, Limits in ℝ 11,
+(`-(M * |v n|)` tends to 0; bounded times anything): 93 levels (Order 10, 2026-12-27), Building 11, Continuity 7, Limits in ℝ 11,
 Limit Theorems 13.
 
 Changes from the plan: the game refuses `by` inside a line, so no `(by omega)`, `(by linarith)`: 4.9

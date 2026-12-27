@@ -58,7 +58,7 @@ exact hS
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {F G H : Filter α} (h1 : F ≤ G) (h2 : G ≤ H) : F ≤ H") (new := "") (uses := "le_def, le_trans, le_refl, inter_mem_atTopSets, le_max_left, le_max_right, apply, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {F G H : Filter α} (h1 : F ≤ G) (h2 : G ≤ H) : F ≤ H") (new := "") (uses := "le_def, le_refl, apply, exact, intro, rw")
 :::en
 *Transitive.*
 :::
@@ -81,11 +81,6 @@ intro S hS
 apply h1 S
 apply h2 S
 exact hS
-```
-:::
-:::solution
-```
-exact le_trans h1 h2
 ```
 :::
 ::::
@@ -159,7 +154,40 @@ rw [mem_principal]
 :::
 ::::
 
-::::leanonly (proof := ": (cofinite : Filter ℕ) ≤ atTop") (new := "mem_cofinite, mem_atTop_sets, finite_Iio, mem_Iio, lt_of_not_ge, absurd, by_cases") (uses := "le_def, mem_atTop_sets, mem_cofinite, Finite.subset, finite_Iio, mem_Iio, absurd, lt_of_not_ge, compl_subset_compl, principal_mono, le_principal_iff, compl_inter, Finite.union, apply, by_cases, exact, intro, obtain, rw")
+::::leanonly (proof := "{a n : ℕ} {s : Set ℕ} (ha : ∀ b ≥ a, b ∈ s) (hn : n ∉ s) : n < a") (new := "by_cases, absurd, lt_of_not_ge") (uses := "absurd, lt_of_not_ge, principal_mono, le_principal_iff, mem_principal, le_def, apply, by_cases, exact, intro")
+:::en
+*Below the start.* From `a` on everything is in `s`, and `n` is not: so `n` lies below `a`. `by_cases h : a ≤ n` gives two cases; `absurd : P → ¬P → Q`, `lt_of_not_ge : ¬a ≥ b → a < b`.
+:::
+
+:::de
+*Unter dem Anfang.* Ab `a` liegt alles in `s`, `n` aber nicht: Also liegt `n` unter `a`. `by_cases h : a ≤ n` gibt zwei Fälle; `absurd : P → ¬P → Q`, `lt_of_not_ge : ¬a ≥ b → a < b`.
+:::
+
+:::solution
+```
+by_cases h : a ≤ n
+exact absurd (ha n h) hn
+exact lt_of_not_ge h
+```
+:::
+:::solution
+```
+apply lt_of_not_ge
+intro h
+exact hn (ha n h)
+```
+:::
+:::solution
+```
+apply lt_of_not_ge
+intro h
+apply hn
+exact ha n h
+```
+:::
+::::
+
+::::leanonly (proof := ": (cofinite : Filter ℕ) ≤ atTop") (new := "mem_cofinite, mem_atTop_sets, finite_Iio, mem_Iio") (uses := "le_def, mem_atTop_sets, mem_cofinite, Finite.subset, finite_Iio, mem_Iio, absurd, lt_of_not_ge, compl_subset_compl, principal_mono, le_principal_iff, compl_inter, Finite.union, apply, by_cases, exact, intro, obtain, rw")
 :::en
 *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. On `ℕ`, `finite_Iio a : (Iio a).Finite`: below `a` there are finitely many numbers.
 :::
