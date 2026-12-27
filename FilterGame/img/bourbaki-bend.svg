@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <!-- Bourbaki's sign for a dangerous bend (☡), drawn for this game: a road sign with a bend in it -->
+  <rect width="300" height="300" fill="#ffffff"/>
+  <rect x="62" y="62" width="176" height="176" rx="14" transform="rotate(45 150 150)" fill="#f4f6fa" stroke="#3f5378" stroke-width="12"/>
+  <path d="M112,96 L188,96 L112,204 L188,204" fill="none" stroke="#3f5378" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

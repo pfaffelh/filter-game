@@ -2146,30 +2146,13 @@
   const C = 'https://commons.wikimedia.org/wiki/File:'
   const PD = { en: 'public domain', de: 'gemeinfrei' }
   const PORTRAITS = {
-    'Circuits': { img: 'boole.jpg', name: 'George Boole', life: '1815–1864',
-      en: { at: 'Born in Lincoln, from 1849 professor in Cork, died near Cork.' },
-      de: { at: 'Geboren in Lincoln, ab 1849 Professor in Cork, gestorben bei Cork.' },
-      by: 'engraving, c. 1865', lic: PD, src: C + 'George_Boole.jpg' },
-    'Discrete': { img: 'kolmogorov.jpg', name: 'Andrey Kolmogorov', life: '1903–1987',
-      en: { at: 'Born in Tambov, professor in Moscow, died in Moscow.', world: 'His axioms of 1933: a distribution is a measure with total mass 1. A Measure with [IsProbabilityMeasure P] is exactly that.' },
-      de: { at: 'Geboren in Tambow, Professor in Moskau, gestorben in Moskau.', world: 'Seine Axiome von 1933: Eine Verteilung ist ein Maß mit Gesamtmasse 1. Ein Measure mit [IsProbabilityMeasure P] ist genau das.' },
-      by: 'Konrad Jacobs, Oberwolfach', lic: { en: 'CC BY-SA 2.0 de', de: 'CC BY-SA 2.0 de' }, src: C + 'Andrej_Nikolajewitsch_Kolmogorov.jpg' },
-    'Bernoulli': { img: 'bernoulli.jpg', name: 'Jakob Bernoulli', life: '1655–1705',
-      en: { at: 'Born and died in Basel, professor of mathematics in Basel; travels to France, the Netherlands and England.', world: 'Ber p is a Bernoulli trial: true with probability p. In his Ars Conjectandi (1713) he proved that the share of true comes close to p.' },
-      de: { at: 'Geboren und gestorben in Basel, Professor der Mathematik in Basel; Reisen nach Frankreich, in die Niederlande und nach England.', world: 'Ber p ist ein Bernoulli-Versuch: true mit Wahrscheinlichkeit p. In seiner Ars Conjectandi (1713) bewies er, dass der Anteil der true nahe an p kommt.' },
-      by: 'Niklaus Bernoulli, 1687', lic: PD, src: C + 'Jakob_Bernoulli.jpg' },
-    'Multi-Stage-Experiments': { img: 'de-moivre.jpg', name: 'Abraham de Moivre', life: '1667–1754',
-      en: { at: 'Born in Vitry-le-François in Champagne; as a Huguenot he fled to London in 1688, where he died.', world: 'In The Doctrine of Chances (1718) he multiplied along the stages: the chance of the second event given the first. That is the do-block of this world.' },
-      de: { at: 'Geboren in Vitry-le-François in der Champagne; als Hugenotte floh er 1688 nach London, wo er starb.', world: 'In The Doctrine of Chances (1718) multiplizierte er entlang der Stufen: die Chance des zweiten Ereignisses, wenn das erste eingetreten ist. Das ist der do-Block dieser Welt.' },
-      by: 'Joseph Highmore, 1736', lic: PD, src: C + 'Abraham_de_Moivre_by_Joseph_Highmore.jpg' },
-    'Several-Trials': { img: 'markov.jpg', name: 'Andrey Markov', life: '1856–1922',
-      en: { at: 'Born in Ryazan, professor in St. Petersburg, died in Petrograd.', world: 'Markov chains bear his name (1906): trials one after the other, where each one depends only on the one before.' },
-      de: { at: 'Geboren in Rjasan, Professor in Sankt Petersburg, gestorben in Petrograd.', world: 'Nach ihm sind die Markov-Ketten benannt (1906): Versuche nacheinander, von denen jeder nur vom vorigen abhängt.' },
-      by: 'photo, 1886', lic: PD, src: C + 'Andrei_Markov.jpg' },
-    'Binomial': { img: 'pascal.jpg', sig: 'pascal-signature.png', sigSrc: C + 'Blaise_Pascal_signature.svg', name: 'Blaise Pascal', life: '1623–1662',
-      en: { at: 'Born in Clermont in Auvergne, lived in Rouen and Paris, died in Paris.', world: 'His Traité du triangle arithmétique (1654) is the triangle of this world, and with Fermat he founded the calculus of chances in the same year.' },
-      de: { at: 'Geboren in Clermont in der Auvergne, lebte in Rouen und Paris, gestorben in Paris.', world: 'Sein Traité du triangle arithmétique (1654) ist das Dreieck dieser Welt, und mit Fermat begründete er im selben Jahr die Wahrscheinlichkeitsrechnung.' },
-      by: 'after François Quesnel', lic: PD, src: C + 'Blaise_Pascal_Versailles.JPG' },
+    // (no person: the sign of the group, drawn for this game; the user 2026-12-27: Bourbaki belongs in this game)
+    'Building': { img: 'bourbaki-bend.svg', name: 'Nicolas Bourbaki', life: '1934–',
+      en: { at: 'Not a person: the pen name of a group of mostly French mathematicians, founded in Paris in December 1934 by Henri Cartan, Claude Chevalley, Jean Delsarte, Jean Dieudonné, André Weil and others. Members leave at the age of 50; the group still exists.',
+        world: 'Henri Cartan found filters in 1937, and in Bourbaki\'s Topologie générale (1940) they became the language of limits, as in Mathlib today. In Bourbaki\'s books the sign ☡, a dangerous bend, marks a tricky passage.' },
+      de: { at: 'Kein Mensch: der Deckname einer Gruppe meist französischer Mathematiker, gegründet im Dezember 1934 in Paris von Henri Cartan, Claude Chevalley, Jean Delsarte, Jean Dieudonné, André Weil und anderen. Mit 50 Jahren scheidet man aus; die Gruppe gibt es bis heute.',
+        world: 'Henri Cartan fand die Filter 1937, und in Bourbakis Topologie générale (1940) wurden sie zur Sprache der Grenzwerte, wie heute in Mathlib. In Bourbakis Büchern markiert das Zeichen ☡, eine gefährliche Kurve, eine schwierige Stelle.' },
+      by: { en: 'the sign ☡, drawn for this game', de: 'das Zeichen ☡, für dieses Spiel gezeichnet' } },
   }
   const worldSlug = () => location.pathname.split('/').filter(Boolean).pop() ?? ''
   const imgBase = () => location.pathname.replace(/index\.html$/, '').replace(/[^/]+\/$/, '') + 'img/'
@@ -2180,7 +2163,9 @@
     cap.append(el('div', 'pg-portrait-name', `${p.name} (${p.life})`), el('div', 'pg-portrait-at', t.at))
     if (t.world) cap.append(el('div', 'pg-portrait-text', t.world))
     if (p.sig) { const s = el('img', 'pg-portrait-sig'); s.src = imgBase() + p.sig; s.alt = `${tr('Signature')}: ${p.name}`; s.loading = 'lazy'; cap.append(s) }
-    cred.append(link(p.src, `${tr('Picture')}: ${tr(p.by)}, ${p.lic[LANG] ?? p.lic.en}, Wikimedia Commons`))
+    // (a picture of our own: no licence, no link)
+    if (!p.src) cred.append(`${tr('Picture')}: ${p.by[LANG] ?? p.by.en}`)
+    else cred.append(link(p.src, `${tr('Picture')}: ${tr(p.by)}, ${p.lic[LANG] ?? p.lic.en}, Wikimedia Commons`))
     if (p.sig) cred.append(' · ', link(p.sigSrc, `${tr('Signature')}: ${PD[LANG] ?? PD.en}, Wikimedia Commons`))
     cap.append(cred); f.append(img, cap)
     return f
