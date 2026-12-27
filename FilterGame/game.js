@@ -3818,7 +3818,7 @@
       // (in the real numbers: the numbers of the goal and ×, for a factor as in linear_combination 2 * h)
       const goal = String(this.goals?.[0] ?? this.statement ?? '')
       // (and in ℕ and ℤ, with 0 and 1 always: h 0 for a surjection onto ℕ, the user 2026-12-26, Functions 15)
-      const nums = /ℝ|ℕ|ℤ/.test(goal + String(this.statement ?? '')) ? [...new Set(['0', '1', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : []
+      const nums = /ℝ|ℕ|ℤ/.test(goal + String(this.statement ?? '')) ? [...new Set(['0', '1', '2', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : []
       // (a name of a fact, a hypothesis as h : P true = Q true, is used as a theorem of the inventory:
       // at the start of a line it asks with which tactic; a name of a thing, P or true, goes in as it is)
       const facts = new Set(this.vars().filter(v => isFact(v.type)).map(v => v.name))
@@ -3845,7 +3845,9 @@
       // (the signs of the goal, to write a term by taps: inf_comm (a ⊔ b) c, hsq (a + b), by_cases h : H ≤ K; before, only
       // names went in, and an argument a ⊔ b needed the keyboard, the user and a playtest, 2026-12-27)
       const full = String(this.goals?.[0] ?? this.statement ?? '')
-      for (const op of ['+', '-', '*', '/', '⊔', '⊓', '∪', '∩', 'ᶜ', '⁻¹', '≤', '<', '=', '≠', '⊥', '⊤']) if (full.includes(op)) key(op, op, () => this.putTerm(op), ' pg-key-name')
+      // (with numbers + - * always, / over ℝ: a witness 3 * 2 or -5, a + 1, ε / 2, a playtest 2026-12-27)
+      const arith = op => nums.length && ('+-*'.includes(op) || (op === '/' && /ℝ/.test(full + String(this.statement ?? ''))))
+      for (const op of ['+', '-', '*', '/', '⊔', '⊓', '∪', '∩', 'ᶜ', '⁻¹', '≤', '<', '=', '≠', '⊥', '⊤']) if (full.includes(op) || arith(op)) key(op, op, () => this.putTerm(op), ' pg-key-name')
       key('_', tr('A placeholder: Lean finds it'), () => this.putTerm('_'), ' pg-key-name')
       // (out of the parentheses of (…): what is tapped next goes after them)
       if (/^\)/.test(this.atCaret()[1])) key(')', tr('Close the parentheses'), () => { const [v, tail] = this.atCaret(); this.choice = null; this.around(v.replace(/\s+$/, '') + ')', tail.slice(1)) }, ' pg-key-name')
