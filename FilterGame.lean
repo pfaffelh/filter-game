@@ -52,15 +52,21 @@ welche und siehst, wie Beweise über Grenzwerte und Stetigkeit mit ihnen kurz we
 `obtain`), wie im Natural Number Game oder im Probability Game.
 :::
 
-:::en
-*Sources.* The exercises follow *Mathematics in Lean* (chapter Topology, section Filters) and
-*Formalising Mathematics* by Bhavik Mehta and Kevin Buzzard (section Filters).
+::::en
+:::expand (title := "Sources")
+The exercises follow *Mathematics in Lean* by Jeremy Avigad and Patrick Massot (chapter Topology, section Filters;
+`github.com/leanprover-community/mathematics_in_lean`, Apache 2.0) and *Formalising Mathematics* by Bhavik Mehta and
+Kevin Buzzard (section Filters; `github.com/b-mehta/formalising-mathematics-notes`, Apache 2.0).
 :::
+::::
 
-:::de
-*Quellen.* Die Aufgaben folgen *Mathematics in Lean* (Kapitel Topology, Abschnitt Filters) und
-*Formalising Mathematics* von Bhavik Mehta und Kevin Buzzard (Abschnitt Filters).
+::::de
+:::expand (title := "Quellen")
+Die Aufgaben folgen *Mathematics in Lean* von Jeremy Avigad und Patrick Massot (Kapitel Topology, Abschnitt Filters;
+`github.com/leanprover-community/mathematics_in_lean`, Apache 2.0) und *Formalising Mathematics* von Bhavik Mehta und
+Kevin Buzzard (Abschnitt Filters; `github.com/b-mehta/formalising-mathematics-notes`, Apache 2.0).
 :::
+::::
 
 :::en
 *Statistics.* The game tells our server what you do in a level: when

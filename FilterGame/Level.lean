@@ -354,4 +354,29 @@ def de : DirectiveExpanderOf Unit
     let blocks ← contents.mapM elabBlock
     ``(Verso.Doc.Block.other (Block.lang "de") #[$blocks,*])
 
+-- A block that opens on a tap, on the front page: `:::expand (title := "Sources")`.
+block_extension Block.expand (title : String) where
+  data := Json.str title
+  traverse _ _ _ := pure none
+  extraJs := {JS.mk gameJs}
+  extraCss := {CSS.mk gameCss}
+  toHtml := some fun _ goB _ data content => do
+    let title := data.getStr?.toOption.getD ""
+    pure <| Html.element "details" #[("class", "pg-expand")]
+      (Html.seq (#[Html.element "summary" #[] (Html.text title)] ++ (← content.mapM goB)))
+  toTeX := none
+
+structure ExpandConfig where
+  title : String
+
+instance : FromArgs ExpandConfig DocElabM where
+  fromArgs := ExpandConfig.mk <$> .named `title .string false
+
+/-- A block that opens on a tap. -/
+@[directive]
+def expand : DirectiveExpanderOf ExpandConfig
+  | cfg, contents => do
+    let blocks ← contents.mapM elabBlock
+    ``(Verso.Doc.Block.other (Block.expand $(quote cfg.title)) #[$blocks,*])
+
 end FilterGame
