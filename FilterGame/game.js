@@ -2146,6 +2146,38 @@
   const C = 'https://commons.wikimedia.org/wiki/File:'
   const PD = { en: 'public domain', de: 'gemeinfrei' }
   const PORTRAITS = {
+    'Sets': { img: 'zermelo.jpg', name: "Ernst Zermelo", life: '1871–1953',
+      en: { at: "Born in Berlin, professor in Zurich, from 1926 in Freiburg, died in Freiburg.", world: "In 1908 he gave the first axioms of set theory." },
+      de: { at: "Geboren in Berlin, Professor in Zürich, ab 1926 in Freiburg, gestorben in Freiburg.", world: "1908 gab er die ersten Axiome der Mengenlehre an." },
+      by: { en: "photo, 1900s", de: "Foto, 1900er Jahre" }, lic: PD, src: C + "Ernst_Zermelo_1900s.jpg" },
+    'Filters': { img: 'cartan.jpg', name: "Henri Cartan", life: '1904–2008',
+      en: { at: "Born in Nancy, professor in Strasbourg and Paris, a founder of Bourbaki, died in Paris at 104.", world: "He introduced filters in 1937, in two short notes: the sets that are large enough." },
+      de: { at: "Geboren in Nancy, Professor in Straßburg und Paris, einer der Gründer von Bourbaki, gestorben mit 104 Jahren in Paris.", world: "Er führte 1937 die Filter ein, in zwei kurzen Noten: die Mengen, die groß genug sind." },
+      by: { en: "Konrad Jacobs, 1968, cropped", de: "Konrad Jacobs, 1968, zugeschnitten" }, lic: { en: 'CC BY-SA 2.0 de', de: 'CC BY-SA 2.0 de' }, src: C + "Henri_Cartan.jpg" },
+    'Order': { img: 'schroeder.jpg', name: "Ernst Schröder", life: '1841–1902',
+      en: { at: "Born in Mannheim, professor in Karlsruhe, died in Karlsruhe.", world: "His Algebra der Logik (1890–1905) computed with ≤, ⊓ and ⊔ before lattices had a name." },
+      de: { at: "Geboren in Mannheim, Professor in Karlsruhe, gestorben in Karlsruhe.", world: "Seine Algebra der Logik (1890–1905) rechnete mit ≤, ⊓ und ⊔, bevor Verbände einen Namen hatten." },
+      by: { en: "photo, cropped", de: "Foto, zugeschnitten" }, lic: PD, src: C + "Ernst_schroeder.jpg" },
+    'Eventually': { img: 'moore.jpg', name: "E. H. Moore", life: '1862–1932',
+      en: { at: "Born in Marietta, Ohio, professor at the University of Chicago, died in Chicago.", world: "With H. L. Smith (1922) he defined limits along a directed set, the nets; filters say the same with sets: eventually." },
+      de: { at: "Geboren in Marietta, Ohio, Professor an der University of Chicago, gestorben in Chicago.", world: "Mit H. L. Smith (1922) definierte er Grenzwerte entlang einer gerichteten Menge, die Netze; Filter sagen dasselbe mit Mengen: schließlich." },
+      by: { en: "photo", de: "Foto" }, lic: PD, src: C + "Moore_Eliakim_2.jpeg" },
+    'Map': { img: 'frechet.jpg', name: "Maurice Fréchet", life: '1878–1973',
+      en: { at: "Born in Maligny, professor in Poitiers, Strasbourg and Paris, died in Paris.", world: "His thesis (1906) spoke of limits in abstract spaces, and of metric spaces for the first time." },
+      de: { at: "Geboren in Maligny, Professor in Poitiers, Straßburg und Paris, gestorben in Paris.", world: "Seine Dissertation (1906) sprach von Grenzwerten in abstrakten Räumen, und zum ersten Mal von metrischen Räumen." },
+      by: { en: "photo", de: "Foto" }, lic: PD, src: C + "Frechet.jpeg" },
+    'Continuity': { img: 'weierstrass.jpg', name: "Karl Weierstraß", life: '1815–1897',
+      en: { at: "Born in Ostenfelde in Westphalia, a schoolteacher for fifteen years, from 1856 in Berlin, died in Berlin.", world: "His lectures in Berlin made continuity exact: for every ε there is a δ." },
+      de: { at: "Geboren in Ostenfelde in Westfalen, fünfzehn Jahre lang Gymnasiallehrer, ab 1856 in Berlin, gestorben in Berlin.", world: "Seine Vorlesungen in Berlin machten die Stetigkeit exakt: Zu jedem ε gibt es ein δ." },
+      by: { en: "portrait, cropped", de: "Porträt, zugeschnitten" }, lic: PD, src: C + "Karl_Weierstrass.jpg" },
+    'Limits': { img: 'cauchy.jpg', name: "Augustin-Louis Cauchy", life: '1789–1857',
+      en: { at: "Born in Paris, professor at the École polytechnique, in exile in Turin and Prague from 1830 to 1838, died in Sceaux.", world: "His Cours d'analyse (1821) built analysis on limits." },
+      de: { at: "Geboren in Paris, Professor an der École polytechnique, 1830 bis 1838 im Exil in Turin und Prag, gestorben in Sceaux.", world: "Sein Cours d'analyse (1821) baute die Analysis auf Grenzwerten auf." },
+      by: { en: "Jean Roller, c. 1840", de: "Jean Roller, um 1840" }, lic: PD, src: C + "French_School_-_Portrait_of_Augustin-Louis_Cauchy_(1789-1857).jpg" },
+    'Theorems': { img: 'bolzano.jpg', name: "Bernard Bolzano", life: '1781–1848',
+      en: { at: "Born in Prague, priest and professor in Prague, dismissed in 1819, died in Prague.", world: "In 1817 he proved the intermediate value theorem from a definition of continuity, long before others." },
+      de: { at: "Geboren in Prag, Priester und Professor in Prag, 1819 entlassen, gestorben in Prag.", world: "1817 bewies er den Zwischenwertsatz aus einer Definition der Stetigkeit, lange vor anderen." },
+      by: { en: "portrait", de: "Porträt" }, lic: PD, src: C + "Bernard_Bolzano.jpg" },
     // (no person: the sign of the group, drawn for this game; the user 2026-12-27: Bourbaki belongs in this game)
     'Building': { img: 'bourbaki-bend.svg', name: 'Nicolas Bourbaki', life: '1934–',
       en: { at: 'Not a person: the pen name of a group of mostly French mathematicians, founded in Paris in December 1934 by Henri Cartan, Claude Chevalley, Jean Delsarte, Jean Dieudonné, André Weil and others. Members leave at the age of 50; the group still exists.',
@@ -2164,8 +2196,9 @@
     if (t.world) cap.append(el('div', 'pg-portrait-text', t.world))
     if (p.sig) { const s = el('img', 'pg-portrait-sig'); s.src = imgBase() + p.sig; s.alt = `${tr('Signature')}: ${p.name}`; s.loading = 'lazy'; cap.append(s) }
     // (a picture of our own: no licence, no link)
-    if (!p.src) cred.append(`${tr('Picture')}: ${p.by[LANG] ?? p.by.en}`)
-    else cred.append(link(p.src, `${tr('Picture')}: ${tr(p.by)}, ${p.lic[LANG] ?? p.lic.en}, Wikimedia Commons`))
+    const by = typeof p.by === 'string' ? tr(p.by) : (p.by[LANG] ?? p.by.en)
+    if (!p.src) cred.append(`${tr('Picture')}: ${by}`)
+    else cred.append(link(p.src, `${tr('Picture')}: ${by}, ${p.lic[LANG] ?? p.lic.en}, Wikimedia Commons`))
     if (p.sig) cred.append(' · ', link(p.sigSrc, `${tr('Signature')}: ${PD[LANG] ?? PD.en}, Wikimedia Commons`))
     cap.append(cred); f.append(img, cap)
     return f
