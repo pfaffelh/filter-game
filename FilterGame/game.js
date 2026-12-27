@@ -2753,7 +2753,8 @@
       if (top(t, '∧') > 0 || top(t, '∨') > 0) break
       // (F ≤ G for filters is ∀ s ∈ G, s ∈ F, and Tendsto f F G is map f F ≤ G: intro takes a set s and hs, not a
       // fact h, a playtest 2026-12-27)
-      if (top(t, '→') < 0 && (/^(Filter\.)?Tendsto\b/.test(t) || top(t, '≤') > 0)) { const a = pick('s', 'U', 's1'); names.push(a, pick('h' + a)); break }
+      // (only when ≤ is the whole goal and no number is in it: after (∃ i, …) → 0 ≤ x it gave intro h a ha, the user 2026-12-27)
+      if (!names.length && !/\d/.test(t) && top(t, '→') < 0 && (/^(Filter\.)?Tendsto\b/.test(t) || top(t, '≤') > 0)) { const a = pick('s', 'U', 's1'); names.push(a, pick('h' + a)); break }
       const arrow = top(t, '→')
       if (arrow > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); t = t.slice(arrow + 1).trim(); continue }
       if (/^¬/.test(t) || top(t, '≠') > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); break }
