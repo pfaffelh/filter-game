@@ -913,11 +913,11 @@ Metric.tendsto_atTop :
 :::
 
 :::en
-*Level 5.* *The second level once more.*
+*Level 5.* *Equal from some N on, once more.*
 :::
 
 :::de
-*Level 5.* *Das zweite Level noch einmal.*
+*Level 5.* *Gleich ab einem N, noch einmal.*
 :::
 
 :::en

@@ -160,11 +160,11 @@ exact hn.1
 
 ::::leanonly (proof := "(u v : ℕ → ℝ) (a : ℝ) (h : ∃ N, ∀ n ≥ N, u n = v n) (hu : Tendsto u atTop (𝓝 a)) : Tendsto v atTop (𝓝 a)") (new := "") (uses := "eventually_atTop, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, preimage_id, apply, exact, rw")
 :::en
-*The second level once more.*
+*Equal from some N on, once more.*
 :::
 
 :::de
-*Das zweite Level noch einmal.*
+*Gleich ab einem N, noch einmal.*
 :::
 
 :::solution

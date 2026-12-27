@@ -35,7 +35,7 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 ```
 ::::
 
-::::leanonly (proof := "(f g : ℝ → ℝ) (x : ℝ) (hf : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε) (hg : ∀ ε > 0, ∃ δ > 0, ∀ z, dist z (f x) < δ → dist (g z) (g (f x)) < ε) : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist ((g ∘ f) y) ((g ∘ f) x) < ε") (new := "") (uses := "apply, exact, intro, obtain, use")
+::::leanonly (proof := "(f g : ℝ → ℝ) (x : ℝ) (hf : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε) (hg : ∀ ε > 0, ∃ δ > 0, ∀ z, dist z (f x) < δ → dist (g z) (g (f x)) < ε) : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist ((g ∘ f) y) ((g ∘ f) x) < ε") (new := "") (uses := "apply, exact, have, intro, obtain, use")
 :::en
 *The usual way: ε and δ.* For `ε` a `δ` for `g` at `f x`; for this `δ` an `η` for `f` at `x`.
 :::
@@ -49,6 +49,18 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 intro ε hε
 obtain ⟨δ, hδ, hg2⟩ := hg ε hε
 obtain ⟨η, hη, hf2⟩ := hf δ hδ
+use η, hη
+intro y hy
+exact hg2 (f y) (hf2 y hy)
+```
+:::
+:::solution
+```
+intro ε hε
+have h1 := hg ε hε
+obtain ⟨δ, hδ, hg2⟩ := h1
+have h2 := hf δ hδ
+obtain ⟨η, hη, hf2⟩ := h2
 use η, hη
 intro y hy
 exact hg2 (f y) (hf2 y hy)
@@ -97,7 +109,7 @@ exact tendsto_id
 :::
 ::::
 
-::::leanonly (proof := "(f g : ℝ → ℝ) (x : ℝ) (hf : ContinuousAt f x) (hg : ContinuousAt g (f x)) : ContinuousAt (g ∘ f) x") (lemma := "ContinuousAt.comp") (new := "") (uses := "ContinuousAt, Tendsto.comp, tendsto_def, continuousAt_id, tendsto_id, apply, exact, intro, rw")
+::::leanonly (proof := "{f g : ℝ → ℝ} {x : ℝ} (hg : ContinuousAt g (f x)) (hf : ContinuousAt f x) : ContinuousAt (g ∘ f) x") (lemma := "ContinuousAt.comp") (new := "") (uses := "ContinuousAt, Tendsto.comp, tendsto_def, continuousAt_id, tendsto_id, apply, exact, intro, rw")
 :::en
 *The composition, with filters.*
 :::

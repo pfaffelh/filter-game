@@ -35,7 +35,7 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 ```
 ::::
 
-::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "le_trans, le_max_left, le_max_right, inter_mem_atTopSets, atTopSets_of_superset, mem_atTopSets, univ_mem_atTopSets, constructor, exact, intro, obtain, use")
+::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "le_trans, le_max_left, le_max_right, apply, constructor, exact, intro, obtain, use, -inter_mem_atTopSets, -atTopSets_of_superset, -mem_atTopSets, -univ_mem_atTopSets")
 :::en
 *The usual way.* From `a` on `P`, from `c` on `Q`: from `max a c` on both.
 :::
@@ -66,12 +66,20 @@ exact ⟨ha n (le_trans (le_max_left a c) hn), hc n (le_trans (le_max_right a c)
 :::
 :::solution
 ```
-exact inter_mem_atTopSets hP hQ
+obtain ⟨a, ha⟩ := hP
+obtain ⟨c, hc⟩ := hQ
+use max a c
+intro n hn
+constructor
+apply ha
+exact le_trans (le_max_left a c) hn
+apply hc
+exact le_trans (le_max_right a c) hn
 ```
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ᶠ x in F, P x) : {x | P x} ∈ F") (new := "eventually_iff") (uses := "eventually_iff, inter_mem_atTopSets, le_max_left, le_max_right, le_trans, exact, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ᶠ x in F, P x) : {x | P x} ∈ F") (new := "eventually_iff") (uses := "eventually_iff, le_max_left, le_max_right, le_trans, exact, rw")
 :::en
 *Eventually.* `eventually_iff : (∀ᶠ x in F, P x) ↔ {x | P x} ∈ F`.
 :::
@@ -98,7 +106,7 @@ exact eventually_iff.mp h
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ x, P x) : ∀ᶠ x in F, P x") (lemma := "Eventually.of_forall") (new := "") (uses := "eventually_iff, univ_mem', mem_ofPred_eq, mem_of_superset, univ_mem, inter_mem, inter_mem_iff, inter_mem_atTopSets, le_max_left, le_max_right, apply, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ x, P x) : ∀ᶠ x in F, P x") (lemma := "Eventually.of_forall") (new := "") (uses := "eventually_iff, univ_mem', mem_ofPred_eq, mem_of_superset, univ_mem, inter_mem, inter_mem_iff, le_max_left, le_max_right, le_trans, apply, exact, intro, rw")
 :::en
 *Always, so eventually.*
 :::
