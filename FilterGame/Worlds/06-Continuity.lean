@@ -143,11 +143,11 @@ exact hf (g ⁻¹' S) (hg S hS)
 
 ::::leanonly (proof := "(f g : ℝ → ℝ) (x : ℝ) (hf : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε) (hg : ∀ ε > 0, ∃ δ > 0, ∀ z, dist z (f x) < δ → dist (g z) (g (f x)) < ε) : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist ((g ∘ f) y) ((g ∘ f) x) < ε") (new := "continuousAt_iff_eps_delta") (uses := "continuousAt_iff_eps_delta, ContinuousAt.comp, ContinuousAt, Tendsto.comp, continuousAt_id, tendsto_id, tendsto_def, apply, exact, rw")
 :::en
-*The first level once more.* `continuousAt_iff_eps_delta` says that `ε`-`δ` is continuity.
+*The first level once more.*
 :::
 
 :::de
-*Das erste Level noch einmal.* `continuousAt_iff_eps_delta` sagt, dass `ε`-`δ` Stetigkeit ist.
+*Das erste Level noch einmal.*
 :::
 
 :::solution
@@ -196,11 +196,11 @@ exact Tendsto.comp hk (Tendsto.comp hg hf)
 
 ::::leanonly (proof := ": Continuous (id : ℝ → ℝ)") (lemma := "continuous_id") (new := "continuous_iff_continuousAt") (uses := "continuous_iff_continuousAt, continuousAt_id, ContinuousAt, tendsto_id, ContinuousAt.comp, continuousAt_iff_eps_delta, Tendsto.comp, tendsto_def, exact, intro, rw")
 :::en
-*The identity, continuous everywhere.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+*The identity, continuous everywhere.*
 :::
 
 :::de
-*Die Identität, überall stetig.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+*Die Identität, überall stetig.*
 :::
 
 :::solution

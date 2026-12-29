@@ -126,11 +126,11 @@ x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage)
 :::
 
 :::en
-*Level 3.* *Intersection.* `mem_inter_iff : x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T`.
+*Level 3.* *Intersection.*
 :::
 
 :::de
-*Level 3.* *Schnitt.* `mem_inter_iff : x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T`.
+*Level 3.* *Schnitt.*
 :::
 
 :::en
@@ -150,17 +150,13 @@ x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage)
 :::
 
 :::en
-*Level 6.* *Everything.* `univ : Set α` is the set of all elements of `α`. Lean defines it as
-`univ = {x | True}`: the `x` for which `True` holds. `rw [univ]` unfolds it, and
-`mem_ofPred_eq : (a ∈ {x | p x}) = p a` says what it means to be in such a set.
-`trivial : True` proves `True`.
+*Level 6.* *Everything.* `univ` is the set of all elements of `α`. Lean defines it as
+`univ = {x | True}`: the `x` for which `True` holds.
 :::
 
 :::de
-*Level 6.* *Alles.* `univ : Set α` ist die Menge aller Elemente von `α`. Lean definiert sie als
-`univ = {x | True}`: die `x`, für die `True` gilt. `rw [univ]` entfaltet sie, und
-`mem_ofPred_eq : (a ∈ {x | p x}) = p a` sagt, was es heißt, in so einer Menge zu liegen.
-`trivial : True` beweist `True`.
+*Level 6.* *Alles.* `univ` ist die Menge aller Elemente von `α`. Lean definiert sie als
+`univ = {x | True}`: die `x`, für die `True` gilt.
 :::
 
 :::en
@@ -173,20 +169,20 @@ x ∈ f ⁻¹' V    -- means: f x ∈ V            (mem_preimage)
 
 :::en
 *Level 8.* *Two sets are equal* when they have the same elements: `ext x` leaves `x ∈ S ∩ T ↔ x ∈ T ∩ S`.
-Or with `Subset.antisymm : S ⊆ T → T ⊆ S → S = T`, and what you proved already.
+Or with `Subset.antisymm` and what you proved already.
 :::
 
 :::de
 *Level 8.* *Zwei Mengen sind gleich*, wenn sie dieselben Elemente haben: `ext x` lässt `x ∈ S ∩ T ↔ x ∈ T ∩ S`.
-Oder mit `Subset.antisymm : S ⊆ T → T ⊆ S → S = T` und dem, was du schon bewiesen hast.
+Oder mit `Subset.antisymm` und dem, was du schon bewiesen hast.
 :::
 
 :::en
-*Level 9.* *Preimage.* `f ⁻¹' V` is the set of all `x` with `f x ∈ V`: `mem_preimage : x ∈ f ⁻¹' V ↔ f x ∈ V`.
+*Level 9.* *Preimage.* `f ⁻¹' V` is the set of all `x` with `f x ∈ V`.
 :::
 
 :::de
-*Level 9.* *Urbild.* `f ⁻¹' V` ist die Menge aller `x` mit `f x ∈ V`: `mem_preimage : x ∈ f ⁻¹' V ↔ f x ∈ V`.
+*Level 9.* *Urbild.* `f ⁻¹' V` ist die Menge aller `x` mit `f x ∈ V`.
 :::
 
 :::en
@@ -350,35 +346,35 @@ Mathlib calls this one `𝓟 X`.
 :::
 
 :::en
-*Level 5.* *Cofinite: everything.* `Sᶜ` is the complement of `S`; `compl_univ : univᶜ = ∅` and `finite_empty : ∅.Finite`.
+*Level 5.* *Cofinite: everything.* `Sᶜ` is the complement of `S`.
 :::
 
 :::de
-*Level 5.* *Kofinit: alles.* `Sᶜ` ist das Komplement von `S`; `compl_univ : univᶜ = ∅` und `finite_empty : ∅.Finite`.
+*Level 5.* *Kofinit: alles.* `Sᶜ` ist das Komplement von `S`.
 :::
 
 :::en
-*Level 6.* *Cofinite: larger sets.* `Finite.subset : S.Finite → T ⊆ S → T.Finite`, and `compl_subset_compl : Sᶜ ⊆ Tᶜ ↔ T ⊆ S`.
+*Level 6.* *Cofinite: larger sets.*
 :::
 
 :::de
-*Level 6.* *Kofinit: größere Mengen.* `Finite.subset : S.Finite → T ⊆ S → T.Finite`, und `compl_subset_compl : Sᶜ ⊆ Tᶜ ↔ T ⊆ S`.
+*Level 6.* *Kofinit: größere Mengen.*
 :::
 
 :::en
-*Level 7.* *Cofinite: intersections.* `compl_inter : (S ∩ T)ᶜ = Sᶜ ∪ Tᶜ` and `Finite.union : S.Finite → T.Finite → (S ∪ T).Finite`.
+*Level 7.* *Cofinite: intersections.*
 :::
 
 :::de
-*Level 7.* *Kofinit: Schnitte.* `compl_inter : (S ∩ T)ᶜ = Sᶜ ∪ Tᶜ` und `Finite.union : S.Finite → T.Finite → (S ∪ T).Finite`.
+*Level 7.* *Kofinit: Schnitte.*
 :::
 
 :::en
-*Level 8.* *Large numbers: everything.* To prove `∃ a, …`, name the `a`: `use 0` leaves the rest for `a = 0`.
+*Level 8.* *Large numbers: everything.*
 :::
 
 :::de
-*Level 8.* *Große Zahlen: alles.* Um `∃ a, …` zu beweisen, nenne das `a`: `use 0` lässt den Rest für `a = 0`.
+*Level 8.* *Große Zahlen: alles.*
 :::
 
 :::en
@@ -390,11 +386,11 @@ Mathlib calls this one `𝓟 X`.
 :::
 
 :::en
-*Level 10.* *The maximum.* `le_max_left a b : a ≤ max a b`, `le_max_right a b : b ≤ max a b`, and `le_trans : a ≤ b → b ≤ c → a ≤ c`.
+*Level 10.* *The maximum.*
 :::
 
 :::de
-*Level 10.* *Das Maximum.* `le_max_left a b : a ≤ max a b`, `le_max_right a b : b ≤ max a b` und `le_trans : a ≤ b → b ≤ c → a ≤ c`.
+*Level 10.* *Das Maximum.*
 :::
 
 :::en
@@ -434,11 +430,11 @@ mem_sup       : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G
 ```
 
 :::en
-*Level 1.* *Reflexive.* `le_def : F ≤ G ↔ ∀ S ∈ G, S ∈ F`.
+*Level 1.* *Reflexive.*
 :::
 
 :::de
-*Level 1.* *Reflexiv.* `le_def : F ≤ G ↔ ∀ S ∈ G, S ∈ F`.
+*Level 1.* *Reflexiv.*
 :::
 
 :::en
@@ -450,11 +446,11 @@ mem_sup       : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G
 :::
 
 :::en
-*Level 3.* *Inside a set.* `mem_principal : T ∈ 𝓟 S ↔ S ⊆ T`.
+*Level 3.* *Inside a set.*
 :::
 
 :::de
-*Level 3.* *In einer Menge.* `mem_principal : T ∈ 𝓟 S ↔ S ⊆ T`.
+*Level 3.* *In einer Menge.*
 :::
 
 :::en
@@ -466,43 +462,43 @@ mem_sup       : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G
 :::
 
 :::en
-*Level 5.* *Below the start.* From `a` on everything is in `s`, and `n` is not: so `n` lies below `a`. `by_cases h : a ≤ n` gives two cases; `absurd : P → ¬P → Q`, `lt_of_not_ge : ¬a ≥ b → a < b`.
+*Level 5.* *Below the start.* From `a` on everything is in `s`, and `n` is not: so `n` lies below `a`.
 :::
 
 :::de
-*Level 5.* *Unter dem Anfang.* Ab `a` liegt alles in `s`, `n` aber nicht: Also liegt `n` unter `a`. `by_cases h : a ≤ n` gibt zwei Fälle; `absurd : P → ¬P → Q`, `lt_of_not_ge : ¬a ≥ b → a < b`.
+*Level 5.* *Unter dem Anfang.* Ab `a` liegt alles in `s`, `n` aber nicht: Also liegt `n` unter `a`.
 :::
 
 :::en
-*Level 6.* *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. On `ℕ`, `finite_Iio a : (Iio a).Finite`: below `a` there are finitely many numbers.
+*Level 6.* *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's.
 :::
 
 :::de
-*Level 6.* *Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib: `mem_cofinite : s ∈ cofinite ↔ sᶜ.Finite`, `mem_atTop_sets : s ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s`. Auf `ℕ` gilt `finite_Iio a : (Iio a).Finite`: Unter `a` liegen endlich viele Zahlen.
+*Level 6.* *Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib.
 :::
 
 :::en
-*Level 7.* *The largest filter.* `mem_top : S ∈ ⊤ ↔ S = univ`.
+*Level 7.* *The largest filter.*
 :::
 
 :::de
-*Level 7.* *Der größte Filter.* `mem_top : S ∈ ⊤ ↔ S = univ`.
+*Level 7.* *Der größte Filter.*
 :::
 
 :::en
-*Level 8.* *The smallest filter.* `mem_bot : S ∈ ⊥`.
+*Level 8.* *The smallest filter.*
 :::
 
 :::de
-*Level 8.* *Der kleinste Filter.* `mem_bot : S ∈ ⊥`.
+*Level 8.* *Der kleinste Filter.*
 :::
 
 :::en
-*Level 9.* *Below the supremum.* `mem_sup : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G`.
+*Level 9.* *Below the supremum.*
 :::
 
 :::de
-*Level 9.* *Unter dem Supremum.* `mem_sup : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G`.
+*Level 9.* *Unter dem Supremum.*
 :::
 
 :::en
@@ -551,11 +547,11 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 2.* *Eventually.* `eventually_iff : (∀ᶠ x in F, P x) ↔ {x | P x} ∈ F`.
+*Level 2.* *Eventually.*
 :::
 
 :::de
-*Level 2.* *Schließlich.* `eventually_iff : (∀ᶠ x in F, P x) ↔ {x | P x} ∈ F`.
+*Level 2.* *Schließlich.*
 :::
 
 :::en
@@ -599,35 +595,35 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 8.* *From some N on.* `eventually_atTop : (∀ᶠ n in atTop, P n) ↔ ∃ N, ∀ n ≥ N, P n`.
+*Level 8.* *From some N on.*
 :::
 
 :::de
-*Level 8.* *Ab einem N.* `eventually_atTop : (∀ᶠ n in atTop, P n) ↔ ∃ N, ∀ n ≥ N, P n`.
+*Level 8.* *Ab einem N.*
 :::
 
 :::en
-*Level 9.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
+*Level 9.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`.
 :::
 
 :::de
-*Level 9.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
+*Level 9.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`.
 :::
 
 :::en
-*Level 10.* *Frequently odd.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
+*Level 10.* *Frequently odd.* `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
 :::
 
 :::de
-*Level 10.* *Häufig ungerade.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
+*Level 10.* *Häufig ungerade.* `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
 :::
 
 :::en
-*Level 11.* *Frequently even.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
+*Level 11.* *Frequently even.*
 :::
 
 :::de
-*Level 11.* *Häufig gerade.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
+*Level 11.* *Häufig gerade.*
 :::
 
 :::en
@@ -667,11 +663,11 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 ```
 
 :::en
-*Level 1.* *The image filter by hand.* Its sets, `mapˢ F m`: those whose preimage under `m` is in `F`. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
+*Level 1.* *The image filter by hand.* Its sets, `mapˢ F m`: those whose preimage under `m` is in `F`.
 :::
 
 :::de
-*Level 1.* *Der Bildfilter von Hand.* Seine Mengen, `mapˢ F m`: die, deren Urbild unter `m` in `F` liegt. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
+*Level 1.* *Der Bildfilter von Hand.* Seine Mengen, `mapˢ F m`: die, deren Urbild unter `m` in `F` liegt.
 :::
 
 :::en
@@ -699,11 +695,11 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 :::
 
 :::en
-*Level 5.* *The image under id.* Mathlib's `map f F` is the filter of the last level: `mem_map : S ∈ map f F ↔ f ⁻¹' S ∈ F`. Filters with the same sets are equal: `ext S`. `preimage_id : id ⁻¹' S = S`.
+*Level 5.* *The image under id.* Mathlib's `map f F` is the filter of the last level. Filters with the same sets are equal: `ext S`.
 :::
 
 :::de
-*Level 5.* *Das Bild unter id.* Mathlibs `map f F` ist der Filter des letzten Levels: `mem_map : S ∈ map f F ↔ f ⁻¹' S ∈ F`. Filter mit denselben Mengen sind gleich: `ext S`. `preimage_id : id ⁻¹' S = S`.
+*Level 5.* *Das Bild unter id.* Mathlibs `map f F` ist der Filter des letzten Levels. Filter mit denselben Mengen sind gleich: `ext S`.
 :::
 
 :::en
@@ -715,13 +711,11 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 :::
 
 :::en
-*Level 7.* *Twice.* `preimage_comp : (g ∘ f) ⁻¹' S = f ⁻¹' (g ⁻¹' S)`. `rfl` closes a goal whose two sides
-say the same by definition.
+*Level 7.* *Twice.*
 :::
 
 :::de
-*Level 7.* *Zweimal.* `preimage_comp : (g ∘ f) ⁻¹' S = f ⁻¹' (g ⁻¹' S)`. `rfl` schließt ein Ziel, dessen beide
-Seiten nach Definition dasselbe sagen.
+*Level 7.* *Zweimal.*
 :::
 
 :::en
@@ -741,11 +735,11 @@ Seiten nach Definition dasselbe sagen.
 :::
 
 :::en
-*Level 10.* *To infinity.* `tendsto_atTop_atTop : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a`.
+*Level 10.* *To infinity.*
 :::
 
 :::de
-*Level 10.* *Gegen unendlich.* `tendsto_atTop_atTop : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a`.
+*Level 10.* *Gegen unendlich.*
 :::
 
 :::en
@@ -826,11 +820,11 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 :::
 
 :::en
-*Level 4.* *The first level once more.* `continuousAt_iff_eps_delta` says that `ε`-`δ` is continuity.
+*Level 4.* *The first level once more.*
 :::
 
 :::de
-*Level 4.* *Das erste Level noch einmal.* `continuousAt_iff_eps_delta` sagt, dass `ε`-`δ` Stetigkeit ist.
+*Level 4.* *Das erste Level noch einmal.*
 :::
 
 :::en
@@ -842,11 +836,11 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 :::
 
 :::en
-*Level 6.* *The identity, continuous everywhere.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+*Level 6.* *The identity, continuous everywhere.*
 :::
 
 :::de
-*Level 6.* *Die Identität, überall stetig.* `continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x`.
+*Level 6.* *Die Identität, überall stetig.*
 :::
 
 :::en
@@ -881,19 +875,19 @@ Metric.tendsto_atTop :
 ```
 
 :::en
-*Level 1.* *A constant sequence.* `dist_self x : dist x x = 0`.
+*Level 1.* *A constant sequence.*
 :::
 
 :::de
-*Level 1.* *Eine konstante Folge.* `dist_self x : dist x x = 0`.
+*Level 1.* *Eine konstante Folge.*
 :::
 
 :::en
-*Level 2.* *The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` rewrites with `h` also under `∀` and `∃`, where `rw` cannot.
+*Level 2.* *The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`.
 :::
 
 :::de
-*Level 2.* *Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` schreibt mit `h` auch unter `∀` und `∃` um, wo `rw` es nicht kann.
+*Level 2.* *Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`.
 :::
 
 :::en
@@ -929,19 +923,19 @@ Metric.tendsto_atTop :
 :::
 
 :::en
-*Level 7.* *Subsequences.* `StrictMono.tendsto_atTop : StrictMono φ → Tendsto φ atTop atTop`.
+*Level 7.* *Subsequences.*
 :::
 
 :::de
-*Level 7.* *Teilfolgen.* `StrictMono.tendsto_atTop : StrictMono φ → Tendsto φ atTop atTop`.
+*Level 7.* *Teilfolgen.*
 :::
 
 :::en
-*Level 8.* *The sum, the usual way:* with `ε / 2` and `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` closes a goal `<`, `≤` or `=` that follows from the assumptions by adding them up.
+*Level 8.* *The sum, the usual way:* with `ε / 2` and `max`.
 :::
 
 :::de
-*Level 8.* *Die Summe, wie üblich:* mit `ε / 2` und `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` schließt ein Ziel `<`, `≤` oder `=`, das durch Addieren der Annahmen folgt.
+*Level 8.* *Die Summe, wie üblich:* mit `ε / 2` und `max`.
 :::
 
 :::en
@@ -953,11 +947,11 @@ Metric.tendsto_atTop :
 :::
 
 :::en
-*Level 10.* *The product.* `*` is continuous: `tendsto_mul : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))`.
+*Level 10.* *The product.*
 :::
 
 :::de
-*Level 10.* *Das Produkt.* `*` ist stetig: `tendsto_mul : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))`.
+*Level 10.* *Das Produkt.*
 :::
 
 :::en
@@ -996,19 +990,19 @@ tendsto_order : Tendsto f F (𝓝 a) ↔
 ```
 
 :::en
-*Level 1.* *Eventually small.* `neg_lt_zero : -a < 0 ↔ 0 < a`.
+*Level 1.* *Eventually small.*
 :::
 
 :::de
-*Level 1.* *Schließlich klein.* `neg_lt_zero : -a < 0 ↔ 0 < a`.
+*Level 1.* *Schließlich klein.*
 :::
 
 :::en
-*Level 2.* *Minus.* `-` is continuous: `tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))`.
+*Level 2.* *Minus.*
 :::
 
 :::de
-*Level 2.* *Minus.* `-` ist stetig: `tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))`.
+*Level 2.* *Minus.*
 :::
 
 :::en
@@ -1020,11 +1014,11 @@ tendsto_order : Tendsto f F (𝓝 a) ↔
 :::
 
 :::en
-*Level 4.* *The difference.* `sub_eq_add_neg a b : a - b = a + -b`; `simp [sub_eq_add_neg]` rewrites with it also under `fun n =>`.
+*Level 4.* *The difference.* `simp [sub_eq_add_neg]` rewrites with `sub_eq_add_neg` also under `fun n =>`.
 :::
 
 :::de
-*Level 4.* *Die Differenz.* `sub_eq_add_neg a b : a - b = a + -b`; `simp [sub_eq_add_neg]` schreibt damit auch unter `fun n =>` um.
+*Level 4.* *Die Differenz.* `simp [sub_eq_add_neg]` schreibt mit `sub_eq_add_neg` auch unter `fun n =>` um.
 :::
 
 :::en
@@ -1060,35 +1054,35 @@ tendsto_order : Tendsto f F (𝓝 a) ↔
 :::
 
 :::en
-*Level 9.* *Only one limit.* `lt_trichotomy a b : a < b ∨ a = b ∨ b < a`. If `a < b`, then `u n` is eventually below and above `(a + b) / 2`, and `Eventually.exists` gives such an `n`. `left_lt_add_div_two : a < (a + b) / 2 ↔ a < b`, `add_div_two_lt_right : (a + b) / 2 < b ↔ a < b`.
+*Level 9.* *Only one limit.* If `a < b`, then `u n` is eventually below and above `(a + b) / 2`, and `Eventually.exists` gives such an `n`.
 :::
 
 :::de
-*Level 9.* *Nur ein Grenzwert.* `lt_trichotomy a b : a < b ∨ a = b ∨ b < a`. Ist `a < b`, dann liegt `u n` schließlich unter und über `(a + b) / 2`, und `Eventually.exists` gibt ein solches `n`. `left_lt_add_div_two : a < (a + b) / 2 ↔ a < b`, `add_div_two_lt_right : (a + b) / 2 < b ↔ a < b`.
+*Level 9.* *Nur ein Grenzwert.* Ist `a < b`, dann liegt `u n` schließlich unter und über `(a + b) / 2`, und `Eventually.exists` gibt ein solches `n`.
 :::
 
 :::en
-*Level 10.* *Squeezed.* `lt_of_lt_of_le : a < b → b ≤ c → a < c`, `lt_of_le_of_lt : a ≤ b → b < c → a < c`.
+*Level 10.* *Squeezed.*
 :::
 
 :::de
-*Level 10.* *Eingeschlossen.* `lt_of_lt_of_le : a < b → b ≤ c → a < c`, `lt_of_le_of_lt : a ≤ b → b < c → a < c`.
+*Level 10.* *Eingeschlossen.*
 :::
 
 :::en
-*Level 11.* *Minus M times |v n|.* The absolute value is continuous: `Tendsto.abs : Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)`. And `abs_zero : |0| = 0`, `mul_zero a : a * 0 = 0`, `neg_zero : -0 = 0`.
+*Level 11.* *Minus M times |v n|.*
 :::
 
 :::de
-*Level 11.* *Minus M mal |v n|.* Der Betrag ist stetig: `Tendsto.abs : Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)`. Und `abs_zero : |0| = 0`, `mul_zero a : a * 0 = 0`, `neg_zero : -0 = 0`.
+*Level 11.* *Minus M mal |v n|.*
 :::
 
 :::en
-*Level 12.* *Bounded times anything.* `abs_mul a b : |a * b| = |a| * |b|`, `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b`, `abs_nonneg a : 0 ≤ |a|`, `mul_le_mul_of_nonneg_right : b ≤ c → 0 ≤ a → b * a ≤ c * a`.
+*Level 12.* *Bounded times anything.*
 :::
 
 :::de
-*Level 12.* *Beschränkt mal irgendwas.* `abs_mul a b : |a * b| = |a| * |b|`, `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b`, `abs_nonneg a : 0 ≤ |a|`, `mul_le_mul_of_nonneg_right : b ≤ c → 0 ≤ a → b * a ≤ c * a`.
+*Level 12.* *Beschränkt mal irgendwas.*
 :::
 
 :::en

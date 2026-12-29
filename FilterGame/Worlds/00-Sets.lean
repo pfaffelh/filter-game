@@ -76,11 +76,11 @@ exact hTU (hST hx)
 
 ::::leanonly (proof := "{α : Type} {S T : Set α} : S ∩ T ⊆ S") (lemma := "inter_subset_left") (new := "mem_inter_iff, rw, obtain") (uses := "mem_inter_iff, Subset.trans, Subset.refl, exact, intro, obtain, rw")
 :::en
-*Intersection.* `mem_inter_iff : x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T`.
+*Intersection.*
 :::
 
 :::de
-*Schnitt.* `mem_inter_iff : x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T`.
+*Schnitt.*
 :::
 
 :::solution
@@ -155,17 +155,13 @@ exact ⟨hS hx, hT hx⟩
 
 ::::leanonly (proof := "{α : Type} (x : α) : x ∈ (univ : Set α)") (lemma := "mem_univ") (new := "univ, mem_ofPred_eq, trivial") (uses := "univ, mem_ofPred_eq, trivial, subset_inter, inter_subset_right, mem_inter_iff, inter_subset_left, exact, rw")
 :::en
-*Everything.* `univ : Set α` is the set of all elements of `α`. Lean defines it as
-`univ = {x | True}`: the `x` for which `True` holds. `rw [univ]` unfolds it, and
-`mem_ofPred_eq : (a ∈ {x | p x}) = p a` says what it means to be in such a set.
-`trivial : True` proves `True`.
+*Everything.* `univ` is the set of all elements of `α`. Lean defines it as
+`univ = {x | True}`: the `x` for which `True` holds.
 :::
 
 :::de
-*Alles.* `univ : Set α` ist die Menge aller Elemente von `α`. Lean definiert sie als
-`univ = {x | True}`: die `x`, für die `True` gilt. `rw [univ]` entfaltet sie, und
-`mem_ofPred_eq : (a ∈ {x | p x}) = p a` sagt, was es heißt, in so einer Menge zu liegen.
-`trivial : True` beweist `True`.
+*Alles.* `univ` ist die Menge aller Elemente von `α`. Lean definiert sie als
+`univ = {x | True}`: die `x`, für die `True` gilt.
 :::
 
 :::solution
@@ -214,12 +210,12 @@ exact trivial
 ::::leanonly (proof := "{α : Type} (S T : Set α) : S ∩ T = T ∩ S") (lemma := "inter_comm") (new := "ext, Subset.antisymm") (uses := "mem_inter_iff, Subset.antisymm, subset_inter, inter_subset_right, inter_subset_left, subset_univ, mem_univ, Subset.trans, Subset.refl, apply, constructor, exact, ext, intro, rw")
 :::en
 *Two sets are equal* when they have the same elements: `ext x` leaves `x ∈ S ∩ T ↔ x ∈ T ∩ S`.
-Or with `Subset.antisymm : S ⊆ T → T ⊆ S → S = T`, and what you proved already.
+Or with `Subset.antisymm` and what you proved already.
 :::
 
 :::de
 *Zwei Mengen sind gleich*, wenn sie dieselben Elemente haben: `ext x` lässt `x ∈ S ∩ T ↔ x ∈ T ∩ S`.
-Oder mit `Subset.antisymm : S ⊆ T → T ⊆ S → S = T` und dem, was du schon bewiesen hast.
+Oder mit `Subset.antisymm` und dem, was du schon bewiesen hast.
 :::
 
 :::solution
@@ -257,11 +253,11 @@ exact ⟨hx.2, hx.1⟩
 
 ::::leanonly (proof := "{α β : Type} {f : α → β} {V W : Set β} (h : V ⊆ W) : f ⁻¹' V ⊆ f ⁻¹' W") (lemma := "preimage_mono") (new := "mem_preimage") (uses := "mem_preimage, inter_comm, subset_univ, Subset.antisymm, mem_univ, apply, exact, intro, rw")
 :::en
-*Preimage.* `f ⁻¹' V` is the set of all `x` with `f x ∈ V`: `mem_preimage : x ∈ f ⁻¹' V ↔ f x ∈ V`.
+*Preimage.* `f ⁻¹' V` is the set of all `x` with `f x ∈ V`.
 :::
 
 :::de
-*Urbild.* `f ⁻¹' V` ist die Menge aller `x` mit `f x ∈ V`: `mem_preimage : x ∈ f ⁻¹' V ↔ f x ∈ V`.
+*Urbild.* `f ⁻¹' V` ist die Menge aller `x` mit `f x ∈ V`.
 :::
 
 :::solution

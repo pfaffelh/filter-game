@@ -35,11 +35,11 @@ tendsto_order : Tendsto f F (𝓝 a) ↔
 
 ::::leanonly (proof := "(u : ℕ → ℝ) (hu : Tendsto u atTop (𝓝 0)) (ε : ℝ) (hε : ε > 0) : ∀ᶠ n in atTop, |u n| < ε") (new := "tendsto_order, neg_lt_zero") (uses := "tendsto_order, neg_lt_zero, abs_lt, Eventually.mono, Eventually.and, apply, constructor, exact, filter_upwards, intro, obtain, rw")
 :::en
-*Eventually small.* `neg_lt_zero : -a < 0 ↔ 0 < a`.
+*Eventually small.*
 :::
 
 :::de
-*Schließlich klein.* `neg_lt_zero : -a < 0 ↔ 0 < a`.
+*Schließlich klein.*
 :::
 
 :::solution
@@ -76,11 +76,11 @@ exact hn
 
 ::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => -u n) atTop (𝓝 (-a))") (lemma := "Tendsto.neg") (new := "tendsto_neg") (uses := "Tendsto.comp, tendsto_neg, tendsto_order, neg_lt_zero, abs_lt, Eventually.and, apply, exact")
 :::en
-*Minus.* `-` is continuous: `tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))`.
+*Minus.*
 :::
 
 :::de
-*Minus.* `-` ist stetig: `tendsto_neg a : Tendsto (fun x => -x) (𝓝 a) (𝓝 (-a))`.
+*Minus.*
 :::
 
 :::solution
@@ -130,11 +130,11 @@ exact tendsto_const_nhds
 
 ::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n - v n) atTop (𝓝 (a - b))") (lemma := "Tendsto.sub") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, Tendsto.add, Tendsto.neg, Tendsto.add_const, tendsto_neg, tendsto_order, neg_lt_zero, apply, exact, simp")
 :::en
-*The difference.* `sub_eq_add_neg a b : a - b = a + -b`; `simp [sub_eq_add_neg]` rewrites with it also under `fun n =>`.
+*The difference.* `simp [sub_eq_add_neg]` rewrites with `sub_eq_add_neg` also under `fun n =>`.
 :::
 
 :::de
-*Die Differenz.* `sub_eq_add_neg a b : a - b = a + -b`; `simp [sub_eq_add_neg]` schreibt damit auch unter `fun n =>` um.
+*Die Differenz.* `simp [sub_eq_add_neg]` schreibt mit `sub_eq_add_neg` auch unter `fun n =>` um.
 :::
 
 :::solution
@@ -270,11 +270,11 @@ exact h
 
 ::::leanonly (proof := "(u : ℕ → ℝ) (a b : ℝ) (ha : Tendsto u atTop (𝓝 a)) (hb : Tendsto u atTop (𝓝 b)) : a = b") (new := "lt_trichotomy, Eventually.exists, left_lt_add_div_two, add_div_two_lt_right") (uses := "tendsto_order, lt_trichotomy, Eventually.and, left_lt_add_div_two, add_div_two_lt_right, Eventually.exists, tendsto_one_div_add_atTop_nhds_zero_nat, tendsto_one_div_atTop_nhds_zero_nat, Function.comp_def, Nat.cast_add, exact, have, linarith, obtain, rw")
 :::en
-*Only one limit.* `lt_trichotomy a b : a < b ∨ a = b ∨ b < a`. If `a < b`, then `u n` is eventually below and above `(a + b) / 2`, and `Eventually.exists` gives such an `n`. `left_lt_add_div_two : a < (a + b) / 2 ↔ a < b`, `add_div_two_lt_right : (a + b) / 2 < b ↔ a < b`.
+*Only one limit.* If `a < b`, then `u n` is eventually below and above `(a + b) / 2`, and `Eventually.exists` gives such an `n`.
 :::
 
 :::de
-*Nur ein Grenzwert.* `lt_trichotomy a b : a < b ∨ a = b ∨ b < a`. Ist `a < b`, dann liegt `u n` schließlich unter und über `(a + b) / 2`, und `Eventually.exists` gibt ein solches `n`. `left_lt_add_div_two : a < (a + b) / 2 ↔ a < b`, `add_div_two_lt_right : (a + b) / 2 < b ↔ a < b`.
+*Nur ein Grenzwert.* Ist `a < b`, dann liegt `u n` schließlich unter und über `(a + b) / 2`, und `Eventually.exists` gibt ein solches `n`.
 :::
 
 :::solution
@@ -311,11 +311,11 @@ linarith
 
 ::::leanonly (proof := "(u v w : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hw : Tendsto w atTop (𝓝 a)) (huv : ∀ᶠ n in atTop, u n ≤ v n) (hvw : ∀ᶠ n in atTop, v n ≤ w n) : Tendsto v atTop (𝓝 a)") (lemma := "tendsto_of_tendsto_of_tendsto_of_le_of_le'") (new := "lt_of_lt_of_le, lt_of_le_of_lt") (uses := "tendsto_order, lt_of_lt_of_le, lt_of_le_of_lt, Eventually.mono, Eventually.and, tendsto_one_div_add_atTop_nhds_zero_nat, tendsto_one_div_atTop_nhds_zero_nat, lt_trichotomy, Eventually.exists, apply, constructor, exact, filter_upwards, intro, obtain, rw")
 :::en
-*Squeezed.* `lt_of_lt_of_le : a < b → b ≤ c → a < c`, `lt_of_le_of_lt : a ≤ b → b < c → a < c`.
+*Squeezed.*
 :::
 
 :::de
-*Eingeschlossen.* `lt_of_lt_of_le : a < b → b ≤ c → a < c`, `lt_of_le_of_lt : a ≤ b → b < c → a < c`.
+*Eingeschlossen.*
 :::
 
 :::solution
@@ -362,11 +362,11 @@ exact lt_of_le_of_lt h2 h1
 
 ::::leanonly (proof := "(v : ℕ → ℝ) (M : ℝ) (hv : Tendsto v atTop (𝓝 0)) : Tendsto (fun n => -(M * |v n|)) atTop (𝓝 0)") (new := "Tendsto.abs, abs_zero, mul_zero, neg_zero") (uses := "Tendsto.abs, abs_zero, Tendsto.const_mul, mul_zero, Tendsto.neg, neg_zero, tendsto_of_tendsto_of_tendsto_of_le_of_le', tendsto_one_div_add_atTop_nhds_zero_nat, Tendsto.sub_const, Tendsto.sub, exact, have, rw")
 :::en
-*Minus M times |v n|.* The absolute value is continuous: `Tendsto.abs : Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)`. And `abs_zero : |0| = 0`, `mul_zero a : a * 0 = 0`, `neg_zero : -0 = 0`.
+*Minus M times |v n|.*
 :::
 
 :::de
-*Minus M mal |v n|.* Der Betrag ist stetig: `Tendsto.abs : Tendsto u F (𝓝 a) → Tendsto (fun n => |u n|) F (𝓝 |a|)`. Und `abs_zero : |0| = 0`, `mul_zero a : a * 0 = 0`, `neg_zero : -0 = 0`.
+*Minus M mal |v n|.*
 :::
 
 :::solution
@@ -397,11 +397,11 @@ exact Tendsto.neg (Tendsto.const_mul M (Tendsto.abs hv))
 
 ::::leanonly (proof := "(x y M : ℝ) (h : |x| ≤ M) : -(M * |y|) ≤ x * y ∧ x * y ≤ M * |y|") (new := "abs_mul, abs_le, abs_nonneg, mul_le_mul_of_nonneg_right") (uses := "mul_le_mul_of_nonneg_right, abs_nonneg, abs_mul, abs_le, abs_lt, abs_zero, tendsto_of_tendsto_of_tendsto_of_le_of_le', tendsto_one_div_add_atTop_nhds_zero_nat, Tendsto.abs, exact, have, rw")
 :::en
-*Bounded times anything.* `abs_mul a b : |a * b| = |a| * |b|`, `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b`, `abs_nonneg a : 0 ≤ |a|`, `mul_le_mul_of_nonneg_right : b ≤ c → 0 ≤ a → b * a ≤ c * a`.
+*Bounded times anything.*
 :::
 
 :::de
-*Beschränkt mal irgendwas.* `abs_mul a b : |a * b| = |a| * |b|`, `abs_le : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b`, `abs_nonneg a : 0 ≤ |a|`, `mul_le_mul_of_nonneg_right : b ≤ c → 0 ≤ a → b * a ≤ c * a`.
+*Beschränkt mal irgendwas.*
 :::
 
 :::solution

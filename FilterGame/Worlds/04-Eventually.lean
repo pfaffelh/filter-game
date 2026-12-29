@@ -81,11 +81,11 @@ exact le_trans (le_max_right a c) hn
 
 ::::leanonly (proof := "{α : Type} {F : Filter α} {P : α → Prop} (h : ∀ᶠ x in F, P x) : {x | P x} ∈ F") (new := "eventually_iff") (uses := "eventually_iff, le_max_left, le_max_right, le_trans, exact, rw")
 :::en
-*Eventually.* `eventually_iff : (∀ᶠ x in F, P x) ↔ {x | P x} ∈ F`.
+*Eventually.*
 :::
 
 :::de
-*Schließlich.* `eventually_iff : (∀ᶠ x in F, P x) ↔ {x | P x} ∈ F`.
+*Schließlich.*
 :::
 
 :::solution
@@ -250,11 +250,11 @@ exact ⟨hp, hq⟩
 
 ::::leanonly (proof := "(P : ℕ → Prop) (h : ∃ N, ∀ n ≥ N, P n) : ∀ᶠ n in atTop, P n") (new := "eventually_atTop") (uses := "eventually_atTop, Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, exact, rw")
 :::en
-*From some N on.* `eventually_atTop : (∀ᶠ n in atTop, P n) ↔ ∃ N, ∀ n ≥ N, P n`.
+*From some N on.*
 :::
 
 :::de
-*Ab einem N.* `eventually_atTop : (∀ᶠ n in atTop, P n) ↔ ∃ N, ∀ n ≥ N, P n`.
+*Ab einem N.*
 :::
 
 :::solution
@@ -272,11 +272,11 @@ exact eventually_atTop.mpr h
 
 ::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega, have") (uses := "mem_atTop_sets, mem_ofPred_eq, eventually_iff, eventually_atTop, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
 :::en
-*Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`. `omega` closes goals of linear arithmetic on `ℕ` (`+`, `*` by a number, `%`), also from such assumptions.
+*Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`.
 :::
 
 :::de
-*Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`. `omega` schließt Ziele linearer Arithmetik auf `ℕ` (`+`, `*` mit einer Zahl, `%`), auch aus solchen Annahmen.
+*Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`.
 :::
 
 :::solution
@@ -302,11 +302,11 @@ omega
 
 ::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, evens_notMem_atTop, Eventually.and, eventually_atTop, Eventually.mono, eventually_iff, exact, intro, rw")
 :::en
-*Frequently odd.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
+*Frequently odd.* `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
 :::
 
 :::de
-*Häufig ungerade.* `not_eventually : (¬ ∀ᶠ x in F, P x) ↔ ∃ᶠ x in F, ¬ P x`. `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
+*Häufig ungerade.* `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
 :::
 
 :::solution
@@ -331,11 +331,11 @@ exact not_eventually.mp evens_notMem_atTop
 
 ::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, eventually_atTop, Eventually.mono, constructor, intro, omega, rw, use")
 :::en
-*Frequently even.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
+*Frequently even.*
 :::
 
 :::de
-*Häufig gerade.* `frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b`.
+*Häufig gerade.*
 :::
 
 :::solution

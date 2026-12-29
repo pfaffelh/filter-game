@@ -31,11 +31,11 @@ Metric.tendsto_atTop :
 
 ::::leanonly (proof := "(c : ℝ) : Tendsto (fun n : ℕ => c) atTop (𝓝 c)") (lemma := "tendsto_const_nhds") (new := "Metric.tendsto_atTop, dist_self") (uses := "Metric.tendsto_atTop, dist_self, exact, intro, rw, use")
 :::en
-*A constant sequence.* `dist_self x : dist x x = 0`.
+*A constant sequence.*
 :::
 
 :::de
-*Eine konstante Folge.* `dist_self x : dist x x = 0`.
+*Eine konstante Folge.*
 :::
 
 :::solution
@@ -52,11 +52,11 @@ exact hε
 
 ::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) ↔ Tendsto u atTop (𝓝 a)") (new := "Real.dist_eq, simp") (uses := "Metric.tendsto_atTop, Real.dist_eq, tendsto_const_nhds, dist_self, constructor, exact, intro, rfl, rw, simp")
 :::en
-*The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` rewrites with `h` also under `∀` and `∃`, where `rw` cannot.
+*The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`.
 :::
 
 :::de
-*Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`. `Real.dist_eq x y : dist x y = |x - y|`. `simp [h]` schreibt mit `h` auch unter `∀` und `∃` um, wo `rw` es nicht kann.
+*Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`.
 :::
 
 :::solution
@@ -216,11 +216,11 @@ exact tendsto_add_atTop_nat 1
 
 ::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, tendsto_add_atTop_nat, tendsto_def, apply, exact, have")
 :::en
-*Subsequences.* `StrictMono.tendsto_atTop : StrictMono φ → Tendsto φ atTop atTop`.
+*Subsequences.*
 :::
 
 :::de
-*Teilfolgen.* `StrictMono.tendsto_atTop : StrictMono φ → Tendsto φ atTop atTop`.
+*Teilfolgen.*
 :::
 
 :::solution
@@ -244,11 +244,11 @@ exact Tendsto.comp hu h
 
 ::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, Tendsto.congr', tendsto_const_nhds, inter_mem_atTopSets, atTopSets_of_superset, constructor, have, intro, linarith, obtain, rw, use")
 :::en
-*The sum, the usual way:* with `ε / 2` and `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` closes a goal `<`, `≤` or `=` that follows from the assumptions by adding them up.
+*The sum, the usual way:* with `ε / 2` and `max`.
 :::
 
 :::de
-*Die Summe, wie üblich:* mit `ε / 2` und `max`. `half_pos : 0 < ε → 0 < ε / 2`, `abs_lt : |x| < c ↔ -c < x ∧ x < c`. `linarith` schließt ein Ziel `<`, `≤` oder `=`, das durch Addieren der Annahmen folgt.
+*Die Summe, wie üblich:* mit `ε / 2` und `max`.
 :::
 
 :::solution
@@ -329,11 +329,11 @@ exact h
 
 ::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n * v n) atTop (𝓝 (a * b))") (lemma := "Tendsto.mul") (new := "tendsto_mul") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_mul, Tendsto.add, Tendsto.congr', tendsto_add, abs_lt, exact, have")
 :::en
-*The product.* `*` is continuous: `tendsto_mul : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))`.
+*The product.*
 :::
 
 :::de
-*Das Produkt.* `*` ist stetig: `tendsto_mul : Tendsto (fun p => p.1 * p.2) (𝓝 (a, b)) (𝓝 (a * b))`.
+*Das Produkt.*
 :::
 
 :::solution

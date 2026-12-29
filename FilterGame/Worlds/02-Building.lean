@@ -162,11 +162,11 @@ exact ⟨principalSets X, univ_mem_principalSets X, principalSets_of_superset, i
 
 ::::leanonly (proof := "{α : Type} : (univ : Set α) ∈ cofiniteˢ α") (lemma := "univ_mem_cofiniteSets") (new := "mem_cofiniteSets, compl_univ, finite_empty") (uses := "mem_cofiniteSets, compl_univ, finite_empty, inter_mem_principalSets, principalSets_of_superset, principalSets, mem_principalSets, exact, rw")
 :::en
-*Cofinite: everything.* `Sᶜ` is the complement of `S`; `compl_univ : univᶜ = ∅` and `finite_empty : ∅.Finite`.
+*Cofinite: everything.* `Sᶜ` is the complement of `S`.
 :::
 
 :::de
-*Kofinit: alles.* `Sᶜ` ist das Komplement von `S`; `compl_univ : univᶜ = ∅` und `finite_empty : ∅.Finite`.
+*Kofinit: alles.* `Sᶜ` ist das Komplement von `S`.
 :::
 
 :::solution
@@ -179,11 +179,11 @@ exact finite_empty
 
 ::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hUV : U ⊆ V) : V ∈ cofiniteˢ α") (lemma := "cofiniteSets_of_superset") (new := "Finite.subset, compl_subset_compl") (uses := "mem_cofiniteSets, Finite.subset, compl_subset_compl, compl_univ, finite_empty, univ_mem_cofiniteSets, inter_mem_principalSets, apply, exact, rw")
 :::en
-*Cofinite: larger sets.* `Finite.subset : S.Finite → T ⊆ S → T.Finite`, and `compl_subset_compl : Sᶜ ⊆ Tᶜ ↔ T ⊆ S`.
+*Cofinite: larger sets.*
 :::
 
 :::de
-*Kofinit: größere Mengen.* `Finite.subset : S.Finite → T ⊆ S → T.Finite`, und `compl_subset_compl : Sᶜ ⊆ Tᶜ ↔ T ⊆ S`.
+*Kofinit: größere Mengen.*
 :::
 
 :::solution
@@ -211,11 +211,11 @@ exact Finite.subset hU (compl_subset_compl.mpr hUV)
 
 ::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hV : V ∈ cofiniteˢ α) : U ∩ V ∈ cofiniteˢ α") (lemma := "inter_mem_cofiniteSets") (new := "compl_inter, Finite.union") (uses := "mem_cofiniteSets, compl_inter, Finite.union, Finite.subset, compl_subset_compl, compl_univ, finite_empty, apply, exact, rw")
 :::en
-*Cofinite: intersections.* `compl_inter : (S ∩ T)ᶜ = Sᶜ ∪ Tᶜ` and `Finite.union : S.Finite → T.Finite → (S ∪ T).Finite`.
+*Cofinite: intersections.*
 :::
 
 :::de
-*Kofinit: Schnitte.* `compl_inter : (S ∩ T)ᶜ = Sᶜ ∪ Tᶜ` und `Finite.union : S.Finite → T.Finite → (S ∪ T).Finite`.
+*Kofinit: Schnitte.*
 :::
 
 :::solution
@@ -238,11 +238,11 @@ exact hV
 
 ::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, inter_mem_cofiniteSets, cofiniteSets_of_superset, compl_inter, Finite.union, exact, intro, rw, use")
 :::en
-*Large numbers: everything.* To prove `∃ a, …`, name the `a`: `use 0` leaves the rest for `a = 0`.
+*Large numbers: everything.*
 :::
 
 :::de
-*Große Zahlen: alles.* Um `∃ a, …` zu beweisen, nenne das `a`: `use 0` lässt den Rest für `a = 0`.
+*Große Zahlen: alles.*
 :::
 
 :::solution
@@ -302,11 +302,11 @@ exact ha b hb
 
 ::::leanonly (proof := "(m n k : ℕ) (h : max m n ≤ k) : m ≤ k ∧ n ≤ k") (new := "le_max_left, le_max_right, le_trans") (uses := "le_trans, le_max_left, le_max_right, mem_atTopSets, univ_mem_atTopSets, atTopSets_of_superset, compl_inter, apply, constructor, exact")
 :::en
-*The maximum.* `le_max_left a b : a ≤ max a b`, `le_max_right a b : b ≤ max a b`, and `le_trans : a ≤ b → b ≤ c → a ≤ c`.
+*The maximum.*
 :::
 
 :::de
-*Das Maximum.* `le_max_left a b : a ≤ max a b`, `le_max_right a b : b ≤ max a b` und `le_trans : a ≤ b → b ≤ c → a ≤ c`.
+*Das Maximum.*
 :::
 
 :::solution

@@ -36,11 +36,11 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 
 ::::leanonly (proof := "{α β : Type} (F : Filter α) (m : α → β) : univ ∈ mapˢ F m") (lemma := "univ_mem_mapSets") (new := "mapSets, mem_mapSets, preimage_univ") (uses := "mem_mapSets, preimage_univ, univ_mem, univ_mem', mem_univ, mem_of_superset, mapSets, inter_mem_iff, inter_mem, preimage_inter, apply, exact, intro, rw")
 :::en
-*The image filter by hand.* Its sets, `mapˢ F m`: those whose preimage under `m` is in `F`. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
+*The image filter by hand.* Its sets, `mapˢ F m`: those whose preimage under `m` is in `F`.
 :::
 
 :::de
-*Der Bildfilter von Hand.* Seine Mengen, `mapˢ F m`: die, deren Urbild unter `m` in `F` liegt. `mem_mapSets : s ∈ mapˢ F m ↔ m ⁻¹' s ∈ F`, `preimage_univ : m ⁻¹' univ = univ`.
+*Der Bildfilter von Hand.* Seine Mengen, `mapˢ F m`: die, deren Urbild unter `m` in `F` liegt.
 :::
 
 :::solution
@@ -154,11 +154,11 @@ exact ⟨mapSets F m, univ_mem_mapSets F m, mapSets_of_superset, inter_mem_mapSe
 
 ::::leanonly (proof := "{α : Type} (F : Filter α) : map id F = F") (lemma := "map_id") (new := "mem_map, preimage_id") (uses := "mem_map, preimage_id, preimage_univ, inter_mem_mapSets, mapSets_of_superset, preimage_inter, exact, ext, rw")
 :::en
-*The image under id.* Mathlib's `map f F` is the filter of the last level: `mem_map : S ∈ map f F ↔ f ⁻¹' S ∈ F`. Filters with the same sets are equal: `ext S`. `preimage_id : id ⁻¹' S = S`.
+*The image under id.* Mathlib's `map f F` is the filter of the last level. Filters with the same sets are equal: `ext S`.
 :::
 
 :::de
-*Das Bild unter id.* Mathlibs `map f F` ist der Filter des letzten Levels: `mem_map : S ∈ map f F ↔ f ⁻¹' S ∈ F`. Filter mit denselben Mengen sind gleich: `ext S`. `preimage_id : id ⁻¹' S = S`.
+*Das Bild unter id.* Mathlibs `map f F` ist der Filter des letzten Levels. Filter mit denselben Mengen sind gleich: `ext S`.
 :::
 
 :::solution
@@ -212,13 +212,11 @@ exact h (f ⁻¹' S) hS
 
 ::::leanonly (proof := "{α β γ : Type} (F : Filter α) (f : α → β) (g : β → γ) : map g (map f F) = map (g ∘ f) F") (lemma := "map_map") (new := "preimage_comp, rfl") (uses := "mem_map, preimage_comp, preimage_id, map_mono, map_id, preimage_univ, ext, rfl, rw")
 :::en
-*Twice.* `preimage_comp : (g ∘ f) ⁻¹' S = f ⁻¹' (g ⁻¹' S)`. `rfl` closes a goal whose two sides
-say the same by definition.
+*Twice.*
 :::
 
 :::de
-*Zweimal.* `preimage_comp : (g ∘ f) ⁻¹' S = f ⁻¹' (g ⁻¹' S)`. `rfl` schließt ein Ziel, dessen beide
-Seiten nach Definition dasselbe sagen.
+*Zweimal.*
 :::
 
 :::solution
@@ -303,11 +301,11 @@ exact hS
 
 ::::leanonly (proof := "(k : ℕ) : Tendsto (fun n : ℕ => n + k) atTop atTop") (lemma := "tendsto_add_atTop_nat") (new := "tendsto_atTop_atTop") (uses := "tendsto_atTop_atTop, tendsto_id, tendsto_def, Tendsto, preimage_comp, intro, omega, rw, use")
 :::en
-*To infinity.* `tendsto_atTop_atTop : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a`.
+*To infinity.*
 :::
 
 :::de
-*Gegen unendlich.* `tendsto_atTop_atTop : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a`.
+*Gegen unendlich.*
 :::
 
 :::solution
