@@ -104,6 +104,12 @@ elab "game_hovers" : tactic => do
 
 end FilterGame.Hovers
 
+/-- `by_cases h : a = b`: the second case gets `h : a ≠ b`, not `h : ¬a = b` (the user, 2026-12-29: a rule with
+`≠`, as `Submodule.ne_bot_iff`, then rewrites `h`; `rw` does not see `¬a = b` as `a ≠ b`). -/
+macro_rules
+  | `(tactic| by_cases $h:ident : $a = $b) =>
+    `(tactic| open Classical in refine (dite ($a = $b) (fun $h : $a = $b => ?pos) (fun $h : $a ≠ $b => ?neg)))
+
 
 namespace FilterGame
 
