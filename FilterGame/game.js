@@ -640,8 +640,33 @@
     }
     return out
   }
+  // Progress is kept under the address of a world and the name of a level (`levelId`), since 2026-12-30; until then
+  // under its number, which moved when a level was put in before it (as in the order-algebra game). The name: the first
+  // lemma it proves, else its label, else a short hash of its statement.
+  const levelId = r => {
+    const text = r.dataset.proof || r.dataset.statements || ['target', 'goal', 'table', 'inputs', 'gates', 'board'].map(k => r.dataset[k] ?? '').join('|')
+    let h = 5381
+    for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0
+    return (r.dataset.lemma ?? '').split(',')[0].trim() || (r.dataset.label ?? '').trim() || '~' + h.toString(36)
+  }
+  const levelIds = roots => { const seen = {}; return roots.map(r => { const id = levelId(r), n = seen[id] = (seen[id] ?? 0) + 1; return n > 1 ? `${id}~${n}` : id }) }
+  // (the move, once per world: what is kept under the number of a level goes to its name)
+  const moveKeys = (path, ids) => {
+    try {
+      const flag = `fg:named:${path}`, head = `fg:${path}:`
+      if (localStorage.getItem(flag)) return
+      for (const k of Object.keys(localStorage)) {
+        const m = k.startsWith(head) && /^(\d+)((?::.*)?)$/.exec(k.slice(head.length))
+        if (!m) continue
+        if (ids[+m[1]] != null) localStorage.setItem(head + ids[+m[1]] + m[2], localStorage.getItem(k))
+        localStorage.removeItem(k)
+      }
+      localStorage.setItem(flag, '1')
+    } catch {}
+  }
+  const keyOf = root => `fg:${location.pathname}:${root.dataset.id}`
   class LeanOnly {
-    constructor(root, index) { this.root = root; this.index = index; this.board = root.querySelector('.pg-board'); this.picture = null; this.key = `fg:${location.pathname}:${index}` }
+    constructor(root, index) { this.root = root; this.index = index; this.board = root.querySelector('.pg-board'); this.picture = null; this.key = keyOf(root) }
     get solved() { return true }
     get done() { return !!this.proof?.done }
     get canUndo() { return false }
@@ -666,7 +691,7 @@
         .replace(/(?<!<)\s*;\s*(?!>)/g, '\n')
       this.answer = new Set((d.answer || '').split(',').map(s => Number(s.trim()) - 1).filter(i => i >= 0))
       this.board = root.querySelector('.pg-board'); this.picture = null
-      this.key = `fg:${location.pathname}:${index}`
+      this.key = keyOf(root)
       this.picked = new Set(); this.verdicts = null; this.msg = ''; this.busy = false; this.wrong = false
       try { for (const i of JSON.parse(localStorage.getItem(this.key + ':picked') ?? '[]')) this.picked.add(i) } catch {}
       this.render()
@@ -827,7 +852,7 @@
       this.root = root; this.index = index; this.onSolved = onSolved
       this.spec = FILL_BOARDS[root.dataset.board] ?? FILL_BOARDS.maps
       this.board = root.querySelector('.pg-board'); this.picture = null
-      this.key = `fg:${location.pathname}:${index}`
+      this.key = keyOf(root)
       // (the values chosen: per output, one per field)
       this.picks = this.empty()
       try { const p = JSON.parse(localStorage.getItem(this.key + ':fill') ?? 'null'); if (Array.isArray(p) && p.length === this.picks.length && p.every((c, k) => Array.isArray(c) && c.length === this.picks[k].length && c.every(v => v === null || (this.spec.cards ?? FILL_VALUES).includes(v)))) this.picks = p } catch {}
@@ -1071,7 +1096,7 @@
       this.targetF = this.random && /^f\s/.test(d.target)
       this.target0 = this.random ? parseDist(d.target.replace(/^f\s+/, '')) : null
       this.board = root.querySelector('.pg-board')
-      this.key = `fg:${location.pathname}:${index}`
+      this.key = keyOf(root)
       this.row = null; this.sel = null; this.selWire = null; this.selBlock = null
       this.history = []
       this.load()
@@ -2223,7 +2248,8 @@
   // (and the game's push_cast closes a goal that became x = x, as simp does; Mathlib's leaves it open)
   // (and the game's constructor as apply And.intro: Lean's constructor also closes a = a, by Eq.refl, as rfl
   // would, even in a level without rfl; the game's splits A ∧ B, and nothing else)
-  const simpToLean = (line, rules) => line.split('<;>').map(p => p.replace(/^(\s*)simp(?:\s*\[(.*)\])?(\s+at\s.*?)?\s*$/, (_, sp, args, at) => `${sp}simp only [${[...rules, ...(args ? [args] : []), 'Nat.reduceAdd', 'Nat.reduceBEq'].join(', ')}]${at ?? ''} `).replace(/^(\s*)constructor\s*$/, '$1(first | apply And.intro | apply Iff.intro) ').replace(/^(\s*)push_cast\s*$/, '$1push_cast [eq_self_iff_true] ')).join('<;>')
+  // (have h : T without :=, the new goal T first: Mathlib's have, not in this game's imports; Lean said ':=' expected, a playthrough 2026-12-30)
+  const simpToLean = (line, rules) => line.split('<;>').map(p => p.replace(/^(\s*)simp(?:\s*\[(.*)\])?(\s+at\s.*?)?\s*$/, (_, sp, args, at) => `${sp}simp only [${[...rules, ...(args ? [args] : []), 'Nat.reduceAdd', 'Nat.reduceBEq'].join(', ')}]${at ?? ''} `).replace(/^(\s*)constructor\s*$/, '$1(first | apply And.intro | apply Iff.intro) ').replace(/^(\s*)have\s+([^:=\s]+)\s*:(?!=)\s*((?:(?!:=).)+?)\s*$/, '$1(have $2 : $3 := ?_; swap) ').replace(/^(\s*)push_cast\s*$/, '$1push_cast [eq_self_iff_true] ')).join('<;>')
   let HOVER = null
   function hoverShow(chip, sig, text) {
     hoverHide()
@@ -2721,7 +2747,8 @@
       return out
     }
     for (let m; (m = /^∃\s*\(?([^,]*?)\)?\s*,\s*/.exec(t)); t = t.slice(m[0].length).trim()) {
-      const b = m[1].trim(), mem = /^(\S+)\s*∈/.exec(b)
+      // (∃ δ > 0, …: δ and hδ, as for ∈; it gave ⟨δ, >, 0, h⟩, a playthrough 2026-12-30)
+      const b = m[1].trim(), mem = /^(\S+)\s*(?:∈|∉|>|<|≥|≤|≠|⊆)/.exec(b)
       // (Lean's a_1 for a name taken: x, y, z read better)
       if (mem) { const x = /_\d+$/.test(mem[1]) ? pick('x', 'y', 'z', mem[1]) : pick(mem[1], mem[1] + "'"); bound.push(mem[1]); names.push({ name: x }, { name: pick('h' + x, 'h' + x + "'") }) }
       else for (const x of b.replace(/\s*:.*$/, '').split(/\s+/).filter(Boolean)) { bound.push(x); names.push({ name: pick(x, x + "'") }) }
@@ -3003,6 +3030,10 @@
       'Die Regel nimmt hier weniger Argumente: nur die, die in ihrer Aussage vor dem Doppelpunkt stehen (Aussagen zeigen); die anderen findet Lean selbst.'],
     [/Type mismatch[\s\S]*has type[\s\S]*→[\s\S]*but is expected to have type/, 'The rule still waits for an argument: its statement (Show statements) says which ones come in front, in which order.',
       'Die Regel wartet noch auf ein Argument: Ihre Aussage (Aussagen zeigen) sagt, welche vorne stehen, in welcher Reihenfolge.'],
+    // (exact Tendsto.comp tendsto_add (…) on a goal Tendsto (fun n => u n + v n) …: Lean guesses the inner function of the
+    // composition from the goal, wrongly; the same term with have goes, a playthrough 2026-12-30)
+    [/mismatch[\s\S]*in the application\s+(Tendsto\.comp|\S+\.comp)\b/, 'Lean has to guess the parts of the composition from the goal, and guesses wrong. Write the same term with have h2 := …, then exact h2.',
+      'Lean muss die Teile der Verkettung aus dem Ziel erraten und rät falsch. Schreib denselben Term mit have h2 := …, dann exact h2.'],
     [/Application type mismatch|Type mismatch/, 'An argument does not fit where it stands: its statement (Show statements) says which arguments come in front, in which order.',
       'Ein Argument passt nicht an seine Stelle: Die Aussage der Regel (Aussagen zeigen) sagt, welche Argumente vorne stehen, in welcher Reihenfolge.'],
     // (have h2 := hf b 1 with hf : Function.Injective f, whose points are ⦃a₁ a₂⦄: Lean's "(kernel) declaration has
@@ -3270,6 +3301,8 @@
           this.lines = lines.slice(0, k - 1); this.goals = r.steps[k - 1].goals.map(g => cleanGoal(g.goal.text))
           this.hoverInfo = r.steps[k - 1].hovers ?? null
           this.states = r.steps.slice(0, k).map(st => st.goals.map(g => cleanGoal(g.goal.text)))
+          // (saved lines that no longer fit, after the level changed: dropped without a word)
+          this.error = ''; try { localStorage.setItem(this.key, JSON.stringify(this.lines)) } catch {}
         }
         return false
       }
@@ -3639,7 +3672,11 @@
         }
         case 'filter_upwards': {
           // (all assumptions ∀ᶠ … at once, and a name for each at the point: hP → hp, else hP')
-          const vs = this.vars(), ev = vs.filter(v => /^∀ᶠ/.test(v.type)), taken = new Set(vs.map(v => v.name))
+          // (and S ∈ F with the filter F of the goal, as filter_upwards takes them too; only ∀ᶠ went in, a playthrough 2026-12-30)
+          const goal = String(this.goals?.[0] ?? ''), tgt = goal.slice(goal.indexOf('⊢') + 1).trim()
+          const F = (/^∀ᶠ[^,]*?\sin\s(.+?),/.exec(tgt) ?? /^\S.*?\s∈\s(.+)$/.exec(tgt))?.[1]?.trim()
+          const inF = t => { const m = /^\S.*?\s∈\s(.+)$/.exec(String(t).trim()); return !!F && !!m && m[1].trim() === F }
+          const vs = this.vars(), ev = vs.filter(v => usable(v.name) && (/^∀ᶠ/.test(v.type) || inF(v.type))), taken = new Set(vs.map(v => v.name))
           if (!ev.length) return this.put('filter_upwards')
           const x = this.fresh('x', 'n', 'y', 'z')
           const ns = ev.map(v => { const l = v.name.toLowerCase(); const n = l !== v.name && !taken.has(l) ? l : v.name + "'"; taken.add(n); return n })
@@ -3807,7 +3844,11 @@
       // (a rule with arguments of its own, after a rule in the line: an argument of that one, in parentheses with the caret
       // inside, have h2 := mul_mem (inv_mem ▏); without them it stood there bare, mul_mem inv_mem ha, the user 2026-12-28)
       if (!hv && names.length === 1 && takesArgs(n) && /^(apply|exact|have\b.*:=|exists)\s+\S/.test(seg) && !/:=$/.test(t)) return arg(t, '')
-      if (/:=$/.test(t) || /^exists$/.test(seg) || /^(apply|exact|have|exists)\b/.test(seg)) return set(x => t + ' ' + x)
+      // (a theorem A ↔ B: also its directions .2 and .1 for exact, apply and have, exact neg_lt_zero.2 hε; without them only
+      // a detour by rw at, a playthrough 2026-12-30)
+      const iffSig = !hv && INVENTORY.find(i => i.name === n && i.kind !== 'tactic')?.sig
+      const withIff = xs => iffSig && /↔/.test(iffSig) ? [...xs, ...xs.flatMap(x => /\s/.test(x) ? [`(${x}).2`, `(${x}).1`] : [`${x}.2`, `${x}.1`])] : xs
+      if (/:=$/.test(t) || /^exists$/.test(seg) || /^(apply|exact|have|exists)\b/.test(seg)) { names = withIff(names); return set(x => t + ' ' + x) }
       // (simp [rule]: here, since a tapped simp runs right away)
       const ways = [['rw', x => `rw [${x}]`], ['simp_rw', x => `simp_rw [${x}]`], ['simp', x => `simp [${x}]`], ['apply', x => `apply ${x}`], ['exact', x => `exact ${x}`]]
         .filter(([k]) => { const i = INVENTORY.find(x => x.name === k); return i && this.available(i) })
@@ -3829,7 +3870,7 @@
         if (j >= 0) ways.splice(j + 1, 0, ...this.vars().filter(v => usable(v.name) && isFact(v.type)).map(f => [`simp at ${f.name}`, x => `simp [${x}] at ${f.name}`])) }
       // (first the tactic, then, for a theorem about a distribution, which one)
       const opt = ([label, make]) => {
-        const nm = /^(rw|simp_rw)\b/.test(label) ? fill(/ ←(\s|$)/.test(label)) : names
+        const nm = /^(rw|simp_rw)\b/.test(label) ? fill(/ ←(\s|$)/.test(label)) : /^(apply|exact)$/.test(label) ? withIff(names) : names
         return nm.length > 1 ? { label, next: nm.map(x => ({ label: x, text: make(x) })) } : { label, text: make(nm[0]) }
       }
       if (ways.length > 1) { this.choice = { from: n, options: ways.map(opt) }; return this.render() }
@@ -3922,7 +3963,12 @@
       // (the keys only grow within a level, beside the proof: a row more moved the inventory under the mouse, and the
       // next tap hit another rule; a playthrough 2026-12-30)
       if (WIDE.matches && this.keysH) box.style.minHeight = this.keysH + 'px'
-      requestAnimationFrame(() => { if (WIDE.matches && box.isConnected && !box.querySelector('.pg-chip-pop')) this.keysH = Math.max(this.keysH ?? 0, box.offsetHeight) })
+      // (and room for three rows from the start: it still grew under the mouse row by row, a playthrough 2026-12-30)
+      requestAnimationFrame(() => {
+        if (!WIDE.matches || !box.isConnected || box.querySelector('.pg-chip-pop')) return
+        const k = box.querySelector('.pg-key'), three = k ? 3 * k.offsetHeight + 2 * (parseFloat(getComputedStyle(box).rowGap) || 0) : 0
+        this.keysH = Math.max(this.keysH ?? 0, three, box.offsetHeight); box.style.minHeight = this.keysH + 'px'
+      })
       const key = (label, title, f, cls = '') => { const b = el('button', 'pg-key' + cls, label); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title); b.disabled = this.busy; b.addEventListener('click', f); box.append(b); return b }
       // (a gap open: the names of the statement, and signs to put a term together)
       const binders = () => [...this.template.matchAll(/\(([^():]+?)\s*:\s*([^()]*)\)/g)].filter(m => !/^Type\b/.test(m[2].trim())).flatMap(m => m[1].trim().split(/\s+/))
@@ -4737,13 +4783,16 @@
   function stage() {
     const roots = [...document.querySelectorAll('.pg-level')]
     if (!roots.length) return
+    const ids = levelIds(roots)
+    roots.forEach((r, i) => { r.dataset.id = ids[i] })
+    moveKeys(location.pathname, ids)
     STAGE = true
     // (a level whose saved state no longer fits it, after the level changed: started afresh, its state forgotten)
     const make = (r, i) => new (r.classList.contains('pg-circuit') ? Circuit : r.classList.contains('pg-quiz') ? Quiz : r.classList.contains('pg-fill') ? Fill : LeanOnly)(r, i, () => refresh())
     const levels = roots.map((r, i) => {
       try { return make(r, i) } catch (e) {
         console.warn('level', i + 1, 'started afresh:', e)
-        try { const k = `fg:${location.pathname}:${i}`; for (const key of Object.keys(localStorage)) if (key.startsWith(k + ":")) localStorage.removeItem(key) } catch {}
+        try { const k = keyOf(r); for (const key of Object.keys(localStorage)) if (key.startsWith(k + ":")) localStorage.removeItem(key) } catch {}
         r.querySelector('.pg-board')?.replaceChildren()
         return make(r, i)
       }
@@ -5130,7 +5179,7 @@
       if (ev.key === 'ArrowLeft') { if (view() === 'proof' && !(levels[current] instanceof LeanOnly)) setView('board'); else show(current - 1) }
       if (ev.key === 'ArrowRight' && !next.disabled) goNext()
     })
-    try { localStorage.setItem(levelsKey(location.pathname), JSON.stringify(levels.map(l => l instanceof LeanOnly ? 2 : l.proof ? 1 : 0))) } catch {}
+    try { localStorage.setItem(levelsKey(location.pathname), JSON.stringify(levels.map(l => [l instanceof LeanOnly ? 2 : l.proof ? 1 : 0, l.root.dataset.id]))) } catch {}
     const fromHash = Number(/^#level-(\d+)$/.exec(location.hash)?.[1] ?? 0) - 1
     show(fromHash >= 0 ? fromHash : Math.max(0, levels.findIndex(l => !done(l))))
     // The stage fills the screen below the header; measured again when the window changes, without
@@ -5168,7 +5217,7 @@
     return { a, num: tr.querySelector('.num')?.textContent.trim().replace(/\.$/, '') ?? '', path: new URL(a.href).pathname }
   }).filter(w => w && !/\/Lexicon\/$/.test(w.path))
   // (the version: when levels move between worlds, the cached shapes are read anew)
-  const levelsKey = path => `fg:levels45:${path}`
+  const levelsKey = path => `fg:levels46:${path}`
   // the worlds on a side way: which world they come after (not the one above them on the map)
   // The map as a graph, as in verso-nng: each world with the worlds it needs (else the one before it),
   // a branch in a column of its own, the names to the right of the tree.
@@ -5186,11 +5235,16 @@
     const toc = document.querySelector('#toc'), worlds = worldLinks()
     if (!toc || !worlds.length) return
     const info = w => { try { return JSON.parse(localStorage.getItem(levelsKey(w.path))) } catch { return null } }
-    for (const w of worlds) if (!info(w) && !fetched.has(w.path)) {
+    // (and once per visit anew: the levels of a world kept from before were stale after levels came in, Map 7 of 13 until
+    // the world was opened, a playthrough 2026-12-30)
+    const fresh = w => { try { return sessionStorage.getItem(`fg:fresh:${w.path}`) } catch { return '1' } }
+    for (const w of worlds) if ((!info(w) || !fresh(w)) && !fetched.has(w.path)) {
       fetched.add(w.path)
+      try { sessionStorage.setItem(`fg:fresh:${w.path}`, '1') } catch {}
       fetch(w.a.href.replace(/#.*$/, '')).then(r => r.text()).then(html => {
         const doc = new DOMParser().parseFromString(html, 'text/html')
-        const levels = [...doc.querySelectorAll('.pg-level')].map(r => r.classList.contains('pg-leanonly') ? 2 : r.dataset.proof ? 1 : 0)
+        const roots = [...doc.querySelectorAll('.pg-level')], ids = levelIds(roots)
+        const levels = roots.map((r, i) => [r.classList.contains('pg-leanonly') ? 2 : r.dataset.proof ? 1 : 0, ids[i]])
         try { localStorage.setItem(levelsKey(w.path), JSON.stringify(levels)) } catch {}
         worldMap()
       }).catch(() => {})
@@ -5200,7 +5254,8 @@
       const levels = info(w)
       if (!levels) return null
       // (a level in Lean only: solved when its proof is; 2 in the list, 1 a level with a proof, 0 one without)
-      return [levels.filter((kind, i) => (kind === 2 || ls(`fg:${w.path}:${i}`) === '1') && (!kind || ls(`fg:${w.path}:${i}:proofd`) === '1')).length, levels.length]
+      moveKeys(w.path, levels.map(l => l[1]))
+      return [levels.filter(([kind, id]) => (kind === 2 || ls(`fg:${w.path}:${id}`) === '1') && (!kind || ls(`fg:${w.path}:${id}:proofd`) === '1')).length, levels.length]
     }
     const slug = w => /([^/]+)\/$/.exec(w.path)?.[1] ?? ''
     const r = 16, dx = 36, dy = 54, x0 = 22, y0 = 24
