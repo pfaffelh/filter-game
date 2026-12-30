@@ -3013,6 +3013,8 @@
     // insertion; Lean's "pattern is a metavariable" said nothing, the user 2026-12-29)
     [/pattern to be substituted is a metavariable/, 'Lean does not know which map the rule is about: give it its Galois connection or insertion, as in rw [GaloisConnection.l_sup gc].',
       'Lean weiß nicht, um welche Abbildung es in der Regel geht: Gib ihr ihre Galois-Verbindung oder -Insertion mit, wie in rw [GaloisConnection.l_sup gc].'],
+    // (a line ending where its term has not ended, apply or exact foo ≤: the bridge says so, a playthrough 2026-12-30)
+    [/this line is not finished/, 'This line is not finished: something is missing at its end.', 'Diese Zeile ist nicht fertig: An ihrem Ende fehlt noch etwas.'],
     [/unexpected token|unexpected end of input|^expected /, 'Lean cannot read this line: a typo?', 'Lean kann diese Zeile nicht lesen: ein Tippfehler?'],
   ]
   const advice = m => { const a = ADVICE.find(([r]) => r.test(m)); return a ? (LANG === 'de' ? a[2] : a[1]) : '' }
