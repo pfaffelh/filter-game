@@ -2249,7 +2249,7 @@
   // (and the game's constructor as apply And.intro: Lean's constructor also closes a = a, by Eq.refl, as rfl
   // would, even in a level without rfl; the game's splits A ∧ B, and nothing else)
   // (have h : T without :=, the new goal T first: Mathlib's have, not in this game's imports; Lean said ':=' expected, a playthrough 2026-12-30)
-  const simpToLean = (line, rules) => line.split('<;>').map(p => p.replace(/^(\s*)simp(?:\s*\[(.*)\])?(\s+at\s.*?)?\s*$/, (_, sp, args, at) => `${sp}simp only [${[...rules, ...(args ? [args] : []), 'Nat.reduceAdd', 'Nat.reduceBEq'].join(', ')}]${at ?? ''} `).replace(/^(\s*)constructor\s*$/, '$1(first | apply And.intro | apply Iff.intro) ').replace(/^(\s*)have\s+([^:=\s]+)\s*:(?!=)\s*((?:(?!:=).)+?)\s*$/, '$1(have $2 : $3 := ?_; swap) ').replace(/^(\s*)push_cast\s*$/, '$1push_cast [eq_self_iff_true] ')).join('<;>')
+  const simpToLean = (line, rules) => line.split('<;>').map(p => p.replace(/^(\s*)simp(?:\s*\[(.*)\])?(\s+at\s.*?)?\s*$/, (_, sp, args, at) => `${sp}simp only [${[...rules, ...(args ? [args] : []), 'Nat.reduceAdd', 'Nat.reduceBEq'].join(', ')}]${at ?? ''} `).replace(/^(\s*)constructor\s*$/, '$1(first | apply And.intro | apply Iff.intro) ').replace(/^(\s*)have\s+([^:=\s]+)\s*:(?!=)\s*((?:(?!:=).)+?)\s*$/, '$1(have $2 : $3 := ?$2; swap) ').replace(/^(\s*)push_cast\s*$/, '$1push_cast [eq_self_iff_true] ')).join('<;>')
   let HOVER = null
   function hoverShow(chip, sig, text) {
     hoverHide()
