@@ -43,13 +43,21 @@ welche und siehst, wie Beweise über Grenzwerte und Stetigkeit mit ihnen kurz we
 :::
 
 :::en
-*Prerequisites.* The basic tactics of Lean (`intro`, `exact`, `apply`, `rw`, `constructor`,
-`obtain`), as in the Natural Number Game or the Probability Game.
+*Prerequisites.* Limits and ε-δ from a first course in analysis. None in Lean: the tactics come one by one
+in the first world.
 :::
 
 :::de
-*Voraussetzungen.* Die Grundtaktiken von Lean (`intro`, `exact`, `apply`, `rw`, `constructor`,
-`obtain`), wie im Natural Number Game oder im Probability Game.
+*Voraussetzungen.* Grenzwerte und ε-δ aus Analysis I. Keine in Lean: Die Taktiken kommen einzeln in der
+ersten Welt.
+:::
+
+:::en
+*Difficulty.* Mathematics ●●● demanding, Lean ●●○ medium.
+:::
+
+:::de
+*Schwierigkeit.* Mathematik ●●● anspruchsvoll, Lean ●●○ mittel.
 :::
 
 ::::en
