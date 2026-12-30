@@ -3776,7 +3776,11 @@
         if (names.length > 1) { this.choice = { from: n, options: names.map(x => ({ label: x, text: make(x), set: true })) }; return this.render() }
         this.input.value = this.typed = make(names[0]); this.render()
       }
+      // (an assumption that is no equation, hx : x ∈ K: no rule of its own, so an argument of the rule before, rw [foo hx];
+      // it went in after a comma, a playthrough 2026-12-30)
+      const noEq = hv && !/=|↔/.test(String(hv.type))
       if (/\[[^\]]*$/.test(v)) {
+        if (noEq && /[^\s\[,←]$/.test(t)) return set(x => t + ' ' + x)
         if (/^\s*(rw|simp_rw|rewrite)\b/.test(t.replace(/^.*<;>\s*/, ''))) names = fill(t.endsWith('←'))
         if (/[\[←]$/.test(t)) return set(x => t + (t.endsWith('←') ? ' ' : '') + x)
         if (/,$/.test(t)) return set(x => t + ' ' + x)
@@ -3790,6 +3794,7 @@
       if (/\[[^\]]*\S[^\]]*\]$/.test(t)) {
         // (an assumption, hl: an argument of the rule before, rw [card_isLeft_mem hl], or a rule of its
         // own, rw [x, h] with h : a = b; the player chooses, the user)
+        if (noEq) return set(x => t.replace(/\s*\]$/, ` ${x}]`))
         if (hv) {
           const last = t.replace(/\s*\]$/, '').split(/[\[,]\s*/).pop()
           this.choice = { from: n, options: names.flatMap(x => [{ label: `${last} ${x}`, text: t.replace(/\s*\]$/, ` ${x}]`), set: true }, { label: x, text: t.replace(/\s*\]$/, `, ${x}]`), set: true }]) }
@@ -3912,6 +3917,10 @@
     // true and false (where the goal is about Bool), ←, and ⌫, clear, ⌨ (the keyboard after all).
     keys() {
       const box = el('div', 'pg-keys')
+      // (the keys only grow within a level, beside the proof: a row more moved the inventory under the mouse, and the
+      // next tap hit another rule; a playthrough 2026-12-30)
+      if (WIDE.matches && this.keysH) box.style.minHeight = this.keysH + 'px'
+      requestAnimationFrame(() => { if (WIDE.matches && box.isConnected && !box.querySelector('.pg-chip-pop')) this.keysH = Math.max(this.keysH ?? 0, box.offsetHeight) })
       const key = (label, title, f, cls = '') => { const b = el('button', 'pg-key' + cls, label); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title); b.disabled = this.busy; b.addEventListener('click', f); box.append(b); return b }
       // (a gap open: the names of the statement, and signs to put a term together)
       const binders = () => [...this.template.matchAll(/\(([^():]+?)\s*:\s*([^()]*)\)/g)].filter(m => !/^Type\b/.test(m[2].trim())).flatMap(m => m[1].trim().split(/\s+/))
