@@ -154,7 +154,7 @@ rw [mem_principal]
 :::
 ::::
 
-::::leanonly (proof := "{a n : ℕ} {s : Set ℕ} (ha : ∀ b ≥ a, b ∈ s) (hn : n ∉ s) : n < a") (new := "by_cases, absurd, lt_of_not_ge") (uses := "absurd, lt_of_not_ge, principal_mono, le_principal_iff, mem_principal, le_def, apply, by_cases, exact, intro")
+::::leanonly (proof := "{a n : ℕ} {s : Set ℕ} (ha : ∀ b ≥ a, b ∈ s) (hn : n ∉ s) : n < a") (new := "by_cases, absurd, lt_of_not_ge, le_of_not_gt") (uses := "absurd, lt_of_not_ge, le_of_not_gt, principal_mono, le_principal_iff, mem_principal, le_def, apply, by_cases, exact, intro")
 :::en
 *Below the start.* From `a` on everything is in `s`, and `n` is not: so `n` lies below `a`.
 :::
@@ -183,6 +183,13 @@ apply lt_of_not_ge
 intro h
 apply hn
 exact ha n h
+```
+:::
+:::solution
+```
+by_cases h : n < a
+exact h
+exact absurd (ha n (le_of_not_gt h)) hn
 ```
 :::
 ::::

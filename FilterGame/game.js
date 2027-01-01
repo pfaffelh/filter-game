@@ -2584,6 +2584,7 @@
     { name: 'finite_Iio', kind: 'rule', sig: 'finite_Iio a : (Iio a).Finite', en: 'On ℕ: the numbers below a are finitely many.', de: 'Auf ℕ: Die Zahlen unter a sind endlich viele.' },
     { name: 'mem_Iio', kind: 'rule', sig: 'x ∈ Iio a ↔ x < a', en: 'Iio a: the numbers below a.', de: 'Iio a: die Zahlen unter a.' },
     { name: 'lt_of_not_ge', kind: 'rule', sig: '¬ b ≤ a → a < b', en: 'Not b ≤ a: then a < b.', de: 'Nicht b ≤ a: dann a < b.' },
+    { name: 'le_of_not_gt', kind: 'rule', sig: '¬ b < a → a ≤ b', en: 'Not b < a: then a ≤ b.', de: 'Nicht b < a: dann a ≤ b.' },
     { name: 'absurd', kind: 'rule', sig: 'absurd : P → ¬ P → Q', en: 'From P and not P: anything.', de: 'Aus P und nicht P: alles.' },
     { name: 'eventually_iff', kind: 'rule', sig: '(∀ᶠ x in F, P x) ↔ {x | P x} ∈ F', en: 'Eventually P: the set where P holds is in F.', de: 'Schließlich P: Die Menge, wo P gilt, liegt in F.' },
     { name: 'eventually_atTop', kind: 'rule', sig: '(∀ᶠ n in atTop, P n) ↔ ∃ N, ∀ n ≥ N, P n', en: 'Eventually in atTop: from some N on.', de: 'Schließlich in atTop: ab einem N.' },
