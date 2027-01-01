@@ -2266,6 +2266,8 @@
   function hoverHide() { HOVER?.remove(); HOVER = null }
   // LEAN_SIGS begin (written by tests/sigs.py)
   const LEAN_SIGS = {
+    "Nat.le_refl": "theorem Nat.le_refl (n : ℕ) : n ≤ n",
+    "Nat.le_succ": "theorem Nat.le_succ (n : ℕ) : n ≤ n.succ",
     "mem_inter_iff": "theorem mem_inter_iff {α : Type u} (x : α) (a b : Set α) : x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b",
     "univ": "theorem univ {α : Type u} : Set α",
     "mem_ofPred_eq": "theorem mem_ofPred_eq {α : Type u} {x : α} {p : α → Prop} : (x ∈ {y | p y}) = p x",
@@ -2318,6 +2320,7 @@
     "finite_Iio": "theorem finite_Iio {α : Type u_1} [Preorder α] [LocallyFiniteOrderBot α] (a : α) : (Iio a).Finite",
     "mem_Iio": "theorem mem_Iio {α : Type u_1} [Preorder α] {b x : α} : x ∈ Iio b ↔ x < b",
     "lt_of_not_ge": "theorem lt_of_not_ge {α : Type u_1} [LinearOrder α] {a b : α} (h : ¬b ≤ a) : a < b",
+    "le_of_not_gt": "theorem le_of_not_gt {α : Type u_1} [LinearOrder α] {a b : α} (h : ¬b < a) : a ≤ b",
     "absurd": "theorem absurd {a : Prop} {b : Sort v} (h₁ : a) (h₂ : ¬a) : b",
     "eventually_iff": "theorem eventually_iff {α : Type u} {f : Filter α} {P : α → Prop} : (∀ᶠ (x : α) in f, P x) ↔ {x | P x} ∈ f",
     "eventually_atTop": "theorem eventually_atTop {α : Type u_3} [Preorder α] [IsDirectedOrder α] {p : α → Prop} [Nonempty α] : (∀ᶠ (x : α) in atTop, p x) ↔ ∃ a, ∀ (b : α), a ≤ b → p b",
@@ -2329,8 +2332,8 @@
     "mem_map": "theorem mem_map {α : Type u_1} {β : Type u_2} {f : Filter α} {m : α → β} {t : Set β} : t ∈ map m f ↔ m ⁻¹' t ∈ f",
     "preimage_id": "theorem preimage_id {α : Type u_1} {s : Set α} : id ⁻¹' s = s",
     "preimage_comp": "theorem preimage_comp {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : α → β} {g : β → γ} {s : Set γ} : g ∘ f ⁻¹' s = f ⁻¹' g ⁻¹' s",
-    "Tendsto": "theorem Tendsto {α : Type u_1} {β : Type u_2} (f : α → β) (l₁ : Filter α) (l₂ : Filter β) : Prop",
     "tendsto_atTop_atTop": "theorem tendsto_atTop_atTop {α : Type u_3} {β : Type u_4} [Nonempty α] [Preorder α] [IsDirectedOrder α] {f : α → β} [Preorder β] : Tendsto f atTop atTop ↔ ∀ (b : β), ∃ i, ∀ (a : α), i ≤ a → b ≤ f a",
+    "mem_atTop": "theorem mem_atTop {α : Type u_2} [Preorder α] (a : α) : {b | a ≤ b} ∈ atTop",
     "ContinuousAt": "theorem ContinuousAt {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (x : X) : Prop",
     "continuousAt_iff_eps_delta": "theorem continuousAt_iff_eps_delta (f : ℝ → ℝ) (x : ℝ) : ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ (y : ℝ), dist y x < δ → dist (f y) (f x) < ε",
     "continuous_iff_continuousAt": "theorem continuous_iff_continuousAt {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} : Continuous f ↔ ∀ (x : X), ContinuousAt f x",
@@ -2375,6 +2378,7 @@
     "le_sup_left": "theorem le_sup_left {α : Type u} [SemilatticeSup α] {a b : α} : a ≤ a ⊔ b",
     "sup_le": "theorem sup_le {α : Type u} [SemilatticeSup α] {a b c : α} : a ≤ c → b ≤ c → a ⊔ b ≤ c",
     "Eventually.of_forall": "theorem Eventually.of_forall {α : Type u} {p : α → Prop} {f : Filter α} (hp : ∀ (x : α), p x) : ∀ᶠ (x : α) in f, p x",
+    "Eventually.mp": "theorem Eventually.mp {α : Type u} {p q : α → Prop} {f : Filter α} (hp : ∀ᶠ (x : α) in f, p x) (hq : ∀ᶠ (x : α) in f, p x → q x) : ∀ᶠ (x : α) in f, q x",
     "Eventually.mono": "theorem Eventually.mono {α : Type u} {p q : α → Prop} {f : Filter α} (hp : ∀ᶠ (x : α) in f, p x) (hq : ∀ (x : α), p x → q x) : ∀ᶠ (x : α) in f, q x",
     "Eventually.and": "theorem Eventually.and {α : Type u} {p q : α → Prop} {f : Filter α} : Filter.Eventually p f → Filter.Eventually q f → ∀ᶠ (x : α) in f, p x ∧ q x",
     "evens_notMem_atTop": "theorem evens_notMem_atTop : {n | n % 2 = 0} ∉ atTop",
@@ -2599,7 +2603,7 @@
     { name: 'preimage_id', kind: 'rule', sig: 'id ⁻¹\' S = S', en: 'The preimage under id.', de: 'Das Urbild unter id.' },
     { name: 'preimage_comp', kind: 'rule', sig: '(g ∘ f) ⁻¹\' S = f ⁻¹\' (g ⁻¹\' S)', en: 'The preimage under a composition.', de: 'Das Urbild unter einer Verkettung.' },
     { name: 'tendsto_atTop_atTop', kind: 'lemma', sig: 'Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a', en: 'Proved by you in Map and Limit: f tends to infinity: above every b from some i on.', de: 'Von dir bewiesen in „Bild und Grenzwert“: f geht gegen unendlich: über jedem b ab einem i.' },
-    { name: 'mem_atTop', kind: 'lemma', sig: '{x | b ≤ x} ∈ atTop', en: 'Proved by you in Map and Limit: the numbers from b on are a set of atTop.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Die Zahlen ab b sind eine Menge von atTop.' },
+    { name: 'mem_atTop', kind: 'lemma', sig: 'mem_atTop b : {x | b ≤ x} ∈ atTop', en: 'Proved by you in Map and Limit: the numbers from b on are a set of atTop.', de: 'Von dir bewiesen in „Bild und Grenzwert“: Die Zahlen ab b sind eine Menge von atTop.' },
     { name: 'ContinuousAt', kind: 'rule', sig: 'ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))', en: 'Continuity at x (rw [ContinuousAt] unfolds it).', de: 'Stetigkeit in x (rw [ContinuousAt] entfaltet sie).' },
     { name: 'continuousAt_iff_eps_delta', kind: 'rule', sig: 'ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε', en: 'Continuity at x is the ε-δ statement.', de: 'Stetigkeit in x ist die ε-δ-Aussage.' },
     { name: 'continuous_iff_continuousAt', kind: 'rule', sig: 'Continuous f ↔ ∀ x, ContinuousAt f x', en: 'Continuous: continuous at every point.', de: 'Stetig: stetig in jedem Punkt.' },
