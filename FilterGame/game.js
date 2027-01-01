@@ -4001,7 +4001,10 @@
       const nums = numType ? [...new Set(['0', '1', '2', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : [...new Set(goal.match(/(?<![\w₀-₉.^\[])\d+(?![\w₀-₉\]])/g) ?? [])].slice(0, 3)
       // (a name of a fact, a hypothesis as h : P true = Q true, is used as a theorem of the inventory:
       // at the start of a line it asks with which tactic; a name of a thing, P or true, goes in as it is)
-      const facts = new Set(this.vars().filter(v => isFact(v.type)).map(v => v.name))
+      // (and an assumption about a predicate, hq : Q x with Q : ℕ → Prop: no sign in it, it went in as a name, the user 2027-01-01)
+      const preds = new Set(this.vars().filter(v => /(^|→\s*)Prop\s*$/.test(String(v.type).trim())).map(v => v.name))
+      const isPred = t => { const h = String(t).trim().replace(/^¬\s*/, '').split(/[\s(]/)[0]; return preds.has(h) }
+      const facts = new Set(this.vars().filter(v => isFact(v.type) || isPred(v.type)).map(v => v.name))
       // (a name with its type, as its title)
       const tips = Object.fromEntries(this.vars().map(v => [v.name, `${v.name} : ${v.type}`]))
       for (const n of [...names, ...(bool ? ['true', 'false'] : []), ...nums]) {  // (the * of numbers comes with the signs below; here it came twice, Complete 12)
