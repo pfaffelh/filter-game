@@ -762,11 +762,11 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 :::
 
 :::en
-*Level 4.* *The image filter.* As in *Building Filters*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib calls it `map m F`.
+*Level 4.* *Mid-boss: the image filter.* As in *Building Filters*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib calls it `map m F`.
 :::
 
 :::de
-*Level 4.* *Der Bildfilter.* Wie in *Filter bauen*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt ihn `map m F`.
+*Level 4.* *Zwischenboss: der Bildfilter.* Wie in *Filter bauen*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt ihn `map m F`.
 :::
 
 :::en

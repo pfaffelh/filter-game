@@ -133,13 +133,13 @@ exact ⟨hU, hV⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (F : Filter α) (m : α → β) : Filter β") (new := "") (uses := "univ_mem_mapSets, mapSets_of_superset, inter_mem_mapSets, mapSets, mem_mapSets, preimage_univ, inter_mem_iff, univ_mem', exact")
+::::leanonly (proof := "{α β : Type} (F : Filter α) (m : α → β) : Filter β") (new := "") (uses := "univ_mem_mapSets, mapSets_of_superset, inter_mem_mapSets, mapSets, mem_mapSets, preimage_univ, inter_mem_iff, univ_mem', constructor, exact")
 :::en
-*The image filter.* As in *Building Filters*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib calls it `map m F`.
+*Mid-boss: the image filter.* As in *Building Filters*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib calls it `map m F`.
 :::
 
 :::de
-*Der Bildfilter.* Wie in *Filter bauen*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt ihn `map m F`.
+*Zwischenboss: der Bildfilter.* Wie in *Filter bauen*: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt ihn `map m F`.
 :::
 
 :::solution
@@ -150,6 +150,14 @@ exact ⟨mapˢ F m, univ_mem_mapSets F m, mapSets_of_superset, inter_mem_mapSets
 :::solution
 ```
 exact ⟨mapSets F m, univ_mem_mapSets F m, mapSets_of_superset, inter_mem_mapSets⟩
+```
+:::
+:::solution
+```
+constructor
+exact univ_mem_mapSets F m
+exact mapSets_of_superset
+exact inter_mem_mapSets
 ```
 :::
 ::::
