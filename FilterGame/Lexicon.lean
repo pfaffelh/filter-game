@@ -810,35 +810,51 @@ Tendsto f F G = (map f F ≤ G)
 :::
 
 :::en
-*Level 10.* *To infinity.*
+*Level 10.* *From b on.*
 :::
 
 :::de
-*Level 10.* *Gegen unendlich.*
+*Level 10.* *Ab b.*
 :::
 
 :::en
-*Level 11.* *Twice as fast.*
+*Level 11.* *To infinity.*
 :::
 
 :::de
-*Level 11.* *Doppelt so schnell.*
+*Level 11.* *Gegen unendlich.*
 :::
 
 :::en
-*Level 12.* *A larger target.*
+*Level 12.* *Shifted to infinity.*
 :::
 
 :::de
-*Level 12.* *Ein größeres Ziel.*
+*Level 12.* *Verschoben gegen unendlich.*
 :::
 
 :::en
-*Level 13.* *Boss: limits compose* (Formalising Mathematics, lecture 11).
+*Level 13.* *Twice as fast.*
 :::
 
 :::de
-*Level 13.* *Boss: Grenzwerte hintereinander* (Formalising Mathematics, Vorlesung 11).
+*Level 13.* *Doppelt so schnell.*
+:::
+
+:::en
+*Level 14.* *A larger target.*
+:::
+
+:::de
+*Level 14.* *Ein größeres Ziel.*
+:::
+
+:::en
+*Level 15.* *Boss: limits compose* (Formalising Mathematics, lecture 11).
+:::
+
+:::de
+*Level 15.* *Boss: Grenzwerte hintereinander* (Formalising Mathematics, Vorlesung 11).
 :::
 
 :::en

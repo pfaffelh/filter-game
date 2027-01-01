@@ -300,13 +300,101 @@ exact hS
 :::
 ::::
 
-::::leanonly (proof := "(k : ℕ) : Tendsto (fun n : ℕ => n + k) atTop atTop") (lemma := "tendsto_add_atTop_nat") (new := "tendsto_atTop_atTop") (uses := "tendsto_atTop_atTop, tendsto_id, tendsto_def, preimage_comp, map_map, intro, omega, rw, use")
+::::leanonly (proof := "(b : ℕ) : {x | b ≤ x} ∈ (atTop : Filter ℕ)") (lemma := "mem_atTop") (new := "") (uses := "mem_atTop_sets, mem_ofPred_eq, mem_cofinite, tendsto_id, tendsto_def, finite_Iio, compl_inter, exact, intro, rw, use")
+:::en
+*From b on.*
+:::
+
+:::de
+*Ab b.*
+:::
+
+:::solution
+```
+rw [mem_atTop_sets]
+use b
+intro a ha
+exact ha
+```
+:::
+:::solution
+```
+rw [mem_atTop_sets]
+use b
+intro a ha
+rw [mem_ofPred_eq]
+exact ha
+```
+:::
+::::
+
+::::leanonly (proof := "{f : ℕ → ℕ} : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a") (lemma := "tendsto_atTop_atTop") (new := "") (uses := "tendsto_def, mem_atTop, mem_atTop_sets, mem_preimage, mem_ofPred_eq, mem_cofinite, finite_Iio, compl_inter, tendsto_id, preimage_comp, apply, constructor, exact, have, intro, obtain, rw, use")
 :::en
 *To infinity.*
 :::
 
 :::de
 *Gegen unendlich.*
+:::
+
+:::solution
+```
+constructor
+intro h b
+rw [tendsto_def] at h
+have h1 := h {x | b ≤ x} (mem_atTop b)
+rw [mem_atTop_sets] at h1
+obtain ⟨i, hi⟩ := h1
+use i
+intro a ha
+exact hi a ha
+intro h
+rw [tendsto_def]
+intro S hS
+rw [mem_atTop_sets] at hS ⊢
+obtain ⟨b, hb⟩ := hS
+obtain ⟨i, hi⟩ := h b
+use i
+intro a ha
+have h2 := hi a ha
+exact hb (f a) h2
+```
+:::
+:::solution
+```
+constructor
+intro h b
+rw [tendsto_def] at h
+have h1 := h {x | b ≤ x} (mem_atTop b)
+rw [mem_atTop_sets] at h1
+obtain ⟨i, hi⟩ := h1
+use i
+intro a ha
+have h2 := hi a ha
+rw [mem_preimage, mem_ofPred_eq] at h2
+exact h2
+intro h
+rw [tendsto_def]
+intro S hS
+rw [mem_atTop_sets] at hS ⊢
+obtain ⟨b, hb⟩ := hS
+obtain ⟨i, hi⟩ := h b
+use i
+intro a ha
+rw [mem_preimage]
+apply hb
+exact hi a ha
+```
+:::
+::::
+
+::::leanonly (proof := "(k : ℕ) : Tendsto (fun n : ℕ => n + k) atTop atTop") (lemma := "tendsto_add_atTop_nat") (new := "") (uses := "tendsto_atTop_atTop, mem_atTop, tendsto_id, tendsto_def, preimage_comp, intro, omega, rw, use")
+:::en
+*Shifted to infinity.*
+:::
+
+:::de
+*Verschoben gegen unendlich.*
 :::
 
 :::solution
@@ -320,7 +408,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := ": Tendsto (fun n : ℕ => 2 * n) atTop atTop") (new := "") (uses := "tendsto_atTop_atTop, tendsto_add_atTop_nat, tendsto_id, tendsto_def, preimage_comp, intro, omega, rw, use")
+::::leanonly (proof := ": Tendsto (fun n : ℕ => 2 * n) atTop atTop") (new := "") (uses := "tendsto_atTop_atTop, tendsto_add_atTop_nat, mem_atTop, tendsto_id, tendsto_def, intro, omega, rw, use")
 :::en
 *Twice as fast.*
 :::
@@ -340,7 +428,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "le_trans, tendsto_def, le_def, tendsto_add_atTop_nat, tendsto_id, le_max_left, le_max_right, apply, exact, have, intro, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "le_trans, tendsto_def, le_def, tendsto_add_atTop_nat, tendsto_atTop_atTop, le_max_left, le_max_right, apply, exact, have, intro, rw")
 :::en
 *A larger target.*
 :::
