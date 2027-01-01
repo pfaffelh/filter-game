@@ -371,12 +371,12 @@ erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 
 :::en
 - Plan: `cofiniteˢ α` becomes a filter. For that you prove its three properties: `univ` (this level),
-  larger sets (the next), intersections (the one after).
+  larger sets (the next), intersections (the mid-boss).
 :::
 
 :::de
 - Plan: `cofiniteˢ α` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
-  größere Mengen (das nächste), Schnitte (das übernächste).
+  größere Mengen (das nächste), Schnitte (der Zwischenboss).
 :::
 
 :::en
@@ -388,11 +388,11 @@ erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 :::
 
 :::en
-*Level 7.* *Cofinite: intersections.*
+*Level 7.* *Mid-boss: cofinite, intersections.*
 :::
 
 :::de
-*Level 7.* *Kofinit: Schnitte.*
+*Level 7.* *Zwischenboss: kofinit, Schnitte.*
 :::
 
 :::en

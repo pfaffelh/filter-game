@@ -187,7 +187,7 @@ exact ha n h
 :::
 ::::
 
-::::leanonly (proof := ": (cofinite : Filter ℕ) ≤ atTop") (new := "mem_cofinite, mem_atTop_sets, finite_Iio, mem_Iio") (uses := "le_def, mem_atTop_sets, mem_cofinite, Finite.subset, finite_Iio, mem_Iio, absurd, lt_of_not_ge, compl_subset_compl, principal_mono, le_principal_iff, compl_inter, Finite.union, apply, by_cases, exact, intro, obtain, rw")
+::::leanonly (proof := ": (cofinite : Filter ℕ) ≤ atTop") (new := "mem_cofinite, mem_atTop_sets, finite_Iio, mem_Iio") (uses := "le_def, mem_atTop_sets, mem_cofinite, Finite.subset, finite_Iio, mem_Iio, absurd, lt_of_not_ge, compl_subset_compl, principal_mono, le_principal_iff, inter_mem_cofiniteSets, compl_inter, apply, by_cases, exact, intro, obtain, rw")
 :::en
 *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's.
 :::
