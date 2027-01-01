@@ -28,7 +28,9 @@ ist es Stetigkeit. Ein Begriff für alle Grenzwerte. In Lean:
 :::
 
 ```
+-- first by hand: the sets of sets mapˢ F f, made into a filter by you
 mem_mapSets : S ∈ mapˢ F f ↔ f ⁻¹' S ∈ F
+-- then Mathlib's filter map f F, with the same sets
 mem_map     : S ∈ map f F ↔ f ⁻¹' S ∈ F
 Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 ```
