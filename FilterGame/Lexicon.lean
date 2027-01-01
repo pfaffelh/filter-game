@@ -369,6 +369,16 @@ erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 :::
 
 :::en
+- Plan: `cofiniteˢ α` becomes a filter. For that you prove its three properties: `univ` (this level),
+  larger sets (the next), intersections (the one after).
+:::
+
+:::de
+- Plan: `cofiniteˢ α` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
+  größere Mengen (das nächste), Schnitte (das übernächste).
+:::
+
+:::en
 *Level 6.* *Cofinite: larger sets.*
 :::
 
@@ -397,12 +407,12 @@ nicht.
 
 :::en
 - Plan: `atTopˢ` becomes a filter. For that you prove its three properties: `univ` (this level), larger
-  sets (the next), intersections (the boss, with the maximum before it).
+  sets (the next), intersections (with the maximum before it). In the boss you build the filter.
 :::
 
 :::de
 - Plan: `atTopˢ` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
-  größere Mengen (das nächste), Schnitte (der Boss, davor das Maximum).
+  größere Mengen (das nächste), Schnitte (davor das Maximum). Im Boss baust du daraus den Filter.
 :::
 
 :::en
@@ -422,11 +432,19 @@ nicht.
 :::
 
 :::en
-*Level 11.* *Boss: large numbers, intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
+*Level 11.* *Large numbers: intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
 :::
 
 :::de
-*Level 11.* *Boss: große Zahlen, Schnitte.* Ab `a` in `U`, ab `c` in `V`: ab `max a c` in beiden.
+*Level 11.* *Große Zahlen: Schnitte.* Ab `a` in `U`, ab `c` in `V`: ab `max a c` in beiden.
+:::
+
+:::en
+*Level 12.* *Boss: the filter of large numbers.* Mathlib calls it `atTop`.
+:::
+
+:::de
+*Level 12.* *Boss: der Filter der großen Zahlen.* Mathlib nennt ihn `atTop`.
 :::
 
 :::en

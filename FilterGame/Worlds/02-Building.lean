@@ -183,7 +183,7 @@ exact inter_mem_principalSets
 :::
 :::::
 
-::::leanonly (proof := "{α : Type} : (univ : Set α) ∈ cofiniteˢ α") (lemma := "univ_mem_cofiniteSets") (new := "mem_cofiniteSets, compl_univ, finite_empty") (uses := "mem_cofiniteSets, compl_univ, finite_empty, inter_mem_principalSets, principalSets_of_superset, principalSets, mem_principalSets, exact, rw")
+:::::leanonly (proof := "{α : Type} : (univ : Set α) ∈ cofiniteˢ α") (lemma := "univ_mem_cofiniteSets") (new := "mem_cofiniteSets, compl_univ, finite_empty") (uses := "mem_cofiniteSets, compl_univ, finite_empty, inter_mem_principalSets, principalSets_of_superset, principalSets, mem_principalSets, exact, rw")
 :::en
 *Cofinite: everything.* `cofiniteˢ α` too is a set of sets, not yet a filter: here comes the first of
 its three properties. `Sᶜ` is the complement of `S`.
@@ -194,13 +194,25 @@ its three properties. `Sᶜ` is the complement of `S`.
 erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 :::
 
+::::hint (anchor := "statement")
+:::en
+Plan: `cofiniteˢ α` becomes a filter. For that you prove its three properties: `univ` (this level),
+larger sets (the next), intersections (the one after).
+:::
+
+:::de
+Plan: `cofiniteˢ α` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
+größere Mengen (das nächste), Schnitte (das übernächste).
+:::
+::::
+
 :::solution
 ```
 rw [mem_cofiniteSets, compl_univ]
 exact finite_empty
 ```
 :::
-::::
+:::::
 
 ::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hUV : U ⊆ V) : V ∈ cofiniteˢ α") (lemma := "cofiniteSets_of_superset") (new := "Finite.subset, compl_subset_compl") (uses := "mem_cofiniteSets, Finite.subset, compl_subset_compl, compl_univ, finite_empty, univ_mem_cofiniteSets, inter_mem_principalSets, apply, exact, rw")
 :::en
@@ -276,12 +288,12 @@ nicht.
 ::::hint (anchor := "statement")
 :::en
 Plan: `atTopˢ` becomes a filter. For that you prove its three properties: `univ` (this level), larger
-sets (the next), intersections (the boss, with the maximum before it).
+sets (the next), intersections (with the maximum before it). In the boss you build the filter.
 :::
 
 :::de
 Plan: `atTopˢ` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
-größere Mengen (das nächste), Schnitte (der Boss, davor das Maximum).
+größere Mengen (das nächste), Schnitte (davor das Maximum). Im Boss baust du daraus den Filter.
 :::
 ::::
 
@@ -374,11 +386,11 @@ exact h
 
 ::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, atTopSets_of_superset, univ_mem_atTopSets, inter_comm, compl_inter, apply, constructor, exact, intro, obtain, rw, use")
 :::en
-*Boss: large numbers, intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
+*Large numbers: intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
 :::
 
 :::de
-*Boss: große Zahlen, Schnitte.* Ab `a` in `U`, ab `c` in `V`: ab `max a c` in beiden.
+*Große Zahlen: Schnitte.* Ab `a` in `U`, ab `c` in `V`: ab `max a c` in beiden.
 :::
 
 :::solution
@@ -418,6 +430,30 @@ apply ha
 exact le_trans (le_max_left a c) hb
 apply hc
 exact le_trans (le_max_right a c) hb
+```
+:::
+::::
+
+::::leanonly (proof := ": Filter ℕ") (new := "") (uses := "univ_mem_atTopSets, atTopSets_of_superset, inter_mem_atTopSets, le_max_left, le_max_right, le_trans, mem_atTopSets, constructor, exact")
+:::en
+*Boss: the filter of large numbers.* Mathlib calls it `atTop`.
+:::
+
+:::de
+*Boss: der Filter der großen Zahlen.* Mathlib nennt ihn `atTop`.
+:::
+
+:::solution
+```
+exact ⟨atTopˢ, univ_mem_atTopSets, atTopSets_of_superset, inter_mem_atTopSets⟩
+```
+:::
+:::solution
+```
+constructor
+exact univ_mem_atTopSets
+exact atTopSets_of_superset
+exact inter_mem_atTopSets
 ```
 :::
 ::::
