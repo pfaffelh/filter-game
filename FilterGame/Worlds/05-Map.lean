@@ -464,11 +464,11 @@ exact hG S hS
 
 ::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "tendsto_def, preimage_comp, Tendsto.mono_right, tendsto_add_atTop_nat, preimage_id, preimage_univ, apply, exact, have, intro, rw")
 :::en
-*Boss: limits compose* (Formalising Mathematics, lecture 11).
+*Boss: limits compose.*
 :::
 
 :::de
-*Boss: Grenzwerte hintereinander* (Formalising Mathematics, Vorlesung 11).
+*Boss: Grenzwerte hintereinander.*
 :::
 
 :::solution

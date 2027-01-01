@@ -850,11 +850,11 @@ Tendsto f F G = (map f F ≤ G)
 :::
 
 :::en
-*Level 15.* *Boss: limits compose* (Formalising Mathematics, lecture 11).
+*Level 15.* *Boss: limits compose.*
 :::
 
 :::de
-*Level 15.* *Boss: Grenzwerte hintereinander* (Formalising Mathematics, Vorlesung 11).
+*Level 15.* *Boss: Grenzwerte hintereinander.*
 :::
 
 :::en
