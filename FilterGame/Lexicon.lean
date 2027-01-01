@@ -527,13 +527,19 @@ mem_sup       : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G
 :::
 
 :::en
-*Level 6.* *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's, with the same rules under
-Mathlib's names: `mem_cofinite` and `mem_atTop_sets`.
+*Level 6.* *Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's.
 :::
 
 :::de
-*Level 6.* *Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib, mit denselben Regeln unter
-Mathlibs Namen: `mem_cofinite` und `mem_atTop_sets`.
+*Level 6.* *Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib.
+:::
+
+:::en
+- Their rules as in *Building Filters*, with Mathlib's names: `mem_cofinite` and `mem_atTop_sets`.
+:::
+
+:::de
+- Ihre Regeln wie in *Filter bauen*, mit Mathlibs Namen: `mem_cofinite` und `mem_atTop_sets`.
 :::
 
 :::en
