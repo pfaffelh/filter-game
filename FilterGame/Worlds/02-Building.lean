@@ -45,11 +45,13 @@ mem_atTopSets     : s ∈ atTopˢ ↔ ∃ a, ∀ b, a ≤ b → b ∈ s
 
 ::::leanonly (proof := "{α : Type} (X : Set α) : univ ∈ 𝓟ˢ X") (lemma := "univ_mem_principalSets") (new := "mem_principalSets") (uses := "mem_principalSets, subset_univ, mem_univ, Subset.antisymm, subset_inter, inter_subset_right, inter_subset_left, exact, intro, rw")
 :::en
-*Principal filter: everything.*
+*Principal filter: everything.* `𝓟ˢ X` is a set of sets, not yet a filter: in this level and the next
+two you prove the three properties of a filter for it.
 :::
 
 :::de
-*Hauptfilter: alles.*
+*Hauptfilter: alles.* `𝓟ˢ X` ist eine Menge von Mengen, noch kein Filter: In diesem Level und den
+nächsten beiden beweist du für sie die drei Eigenschaften eines Filters.
 :::
 
 :::solution
@@ -183,11 +185,13 @@ exact inter_mem_principalSets
 
 ::::leanonly (proof := "{α : Type} : (univ : Set α) ∈ cofiniteˢ α") (lemma := "univ_mem_cofiniteSets") (new := "mem_cofiniteSets, compl_univ, finite_empty") (uses := "mem_cofiniteSets, compl_univ, finite_empty, inter_mem_principalSets, principalSets_of_superset, principalSets, mem_principalSets, exact, rw")
 :::en
-*Cofinite: everything.* `Sᶜ` is the complement of `S`.
+*Cofinite: everything.* `cofiniteˢ α` too is a set of sets, not yet a filter: here comes the first of
+its three properties. `Sᶜ` is the complement of `S`.
 :::
 
 :::de
-*Kofinit: alles.* `Sᶜ` ist das Komplement von `S`.
+*Kofinit: alles.* Auch `cofiniteˢ α` ist eine Menge von Mengen, noch kein Filter: Hier kommt die
+erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 :::
 
 :::solution
@@ -259,11 +263,14 @@ exact hV
 
 ::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, inter_mem_cofiniteSets, cofiniteSets_of_superset, compl_inter, Finite.union, exact, intro, rw, use")
 :::en
-*Large numbers: everything.*
+*Large numbers: everything.* `atTopˢ` too is a set of sets, not yet a filter: here comes the first of
+its three properties. So the rules of a filter, as `univ_mem`, do not hold for it yet.
 :::
 
 :::de
-*Große Zahlen: alles.*
+*Große Zahlen: alles.* Auch `atTopˢ` ist eine Menge von Mengen, noch kein Filter: Hier kommt die
+erste ihrer drei Eigenschaften. Die Regeln eines Filters, wie `univ_mem`, gelten für sie also noch
+nicht.
 :::
 
 :::solution

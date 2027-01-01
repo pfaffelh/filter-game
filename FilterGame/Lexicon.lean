@@ -312,11 +312,13 @@ mem_atTopSets     : s ∈ atTopˢ ↔ ∃ a, ∀ b, a ≤ b → b ∈ s
 ```
 
 :::en
-*Level 1.* *Principal filter: everything.*
+*Level 1.* *Principal filter: everything.* `𝓟ˢ X` is a set of sets, not yet a filter: in this level and the next
+two you prove the three properties of a filter for it.
 :::
 
 :::de
-*Level 1.* *Hauptfilter: alles.*
+*Level 1.* *Hauptfilter: alles.* `𝓟ˢ X` ist eine Menge von Mengen, noch kein Filter: In diesem Level und den
+nächsten beiden beweist du für sie die drei Eigenschaften eines Filters.
 :::
 
 :::en
@@ -357,11 +359,13 @@ Mathlib calls this one `𝓟 X`.
 :::
 
 :::en
-*Level 5.* *Cofinite: everything.* `Sᶜ` is the complement of `S`.
+*Level 5.* *Cofinite: everything.* `cofiniteˢ α` too is a set of sets, not yet a filter: here comes the first of
+its three properties. `Sᶜ` is the complement of `S`.
 :::
 
 :::de
-*Level 5.* *Kofinit: alles.* `Sᶜ` ist das Komplement von `S`.
+*Level 5.* *Kofinit: alles.* Auch `cofiniteˢ α` ist eine Menge von Mengen, noch kein Filter: Hier kommt die
+erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 :::
 
 :::en
@@ -381,11 +385,14 @@ Mathlib calls this one `𝓟 X`.
 :::
 
 :::en
-*Level 8.* *Large numbers: everything.*
+*Level 8.* *Large numbers: everything.* `atTopˢ` too is a set of sets, not yet a filter: here comes the first of
+its three properties. So the rules of a filter, as `univ_mem`, do not hold for it yet.
 :::
 
 :::de
-*Level 8.* *Große Zahlen: alles.*
+*Level 8.* *Große Zahlen: alles.* Auch `atTopˢ` ist eine Menge von Mengen, noch kein Filter: Hier kommt die
+erste ihrer drei Eigenschaften. Die Regeln eines Filters, wie `univ_mem`, gelten für sie also noch
+nicht.
 :::
 
 :::en
