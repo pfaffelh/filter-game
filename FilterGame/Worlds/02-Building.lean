@@ -411,7 +411,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, atTopSets_of_superset, univ_mem_atTopSets, inter_comm, compl_inter, apply, constructor, exact, have, intro, obtain, rw, use")
+::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, atTopSets_of_superset, univ_mem_atTopSets, inter_comm, compl_inter, apply, constructor, exact, intro, obtain, rw, use")
 :::en
 *Large numbers: intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
 :::
@@ -428,24 +428,13 @@ obtain ⟨c, hc⟩ := hV
 use max a c
 intro b hb
 rw [mem_inter_iff]
-have h1 := le_trans (le_max_left a c) hb
-have h2 := le_trans (le_max_right a c) hb
 constructor
-exact ha b h1
-exact hc b h2
-```
-:::
-:::solution
-```
-rw [mem_atTopSets] at hU hV ⊢
-obtain ⟨a, ha⟩ := hU
-obtain ⟨c, hc⟩ := hV
-use max a c
-intro b hb
-rw [mem_inter_iff]
-have h1 := le_trans (le_max_left a c) hb
-have h2 := le_trans (le_max_right a c) hb
-exact ⟨ha b h1, hc b h2⟩
+apply ha
+apply le_trans (le_max_left a c)
+exact hb
+apply hc
+apply le_trans (le_max_right a c)
+exact hb
 ```
 :::
 :::solution
