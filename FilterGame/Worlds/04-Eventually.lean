@@ -136,7 +136,7 @@ exact h x
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {P Q : α → Prop} (hP : ∀ᶠ x in F, P x) (h : ∀ᶠ x in F, P x → Q x) : ∀ᶠ x in F, Q x") (lemma := "Eventually.mp") (new := "") (uses := "eventually_iff, mem_of_superset, inter_mem, univ_mem, inter_mem_iff, univ_mem', mem_ofPred_eq, Eventually.of_forall, apply, exact, intro, obtain, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {P Q : α → Prop} (hP : ∀ᶠ x in F, P x) (h : ∀ᶠ x in F, P x → Q x) : ∀ᶠ x in F, Q x") (lemma := "Eventually.mp") (new := "") (uses := "eventually_iff, mem_of_superset, inter_mem, mem_inter_iff, univ_mem, inter_mem_iff, univ_mem', mem_ofPred_eq, Eventually.of_forall, apply, exact, intro, obtain, rw")
 :::en
 *Eventually an implication.*
 :::
@@ -162,9 +162,19 @@ obtain ⟨hp, hpq⟩ := hx
 exact hpq hp
 ```
 :::
+:::solution
+```
+rw [eventually_iff] at *
+apply mem_of_superset (inter_mem hP h)
+intro x hx
+rw [mem_inter_iff] at hx
+obtain ⟨hp, hpq⟩ := hx
+exact hpq hp
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {P Q : α → Prop} (hP : ∀ᶠ x in F, P x) (h : ∀ x, P x → Q x) : ∀ᶠ x in F, Q x") (lemma := "Eventually.mono") (new := "") (uses := "eventually_iff, mem_of_superset, Eventually.mp, Eventually.of_forall, univ_mem, inter_mem, inter_mem_iff, univ_mem', mem_ofPred_eq, apply, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {P Q : α → Prop} (hP : ∀ᶠ x in F, P x) (h : ∀ x, P x → Q x) : ∀ᶠ x in F, Q x") (lemma := "Eventually.mono") (new := "") (uses := "eventually_iff, mem_of_superset, Eventually.mp, Eventually.of_forall, univ_mem, inter_mem, inter_mem_iff, univ_mem', mem_ofPred_eq, mem_inter_iff, apply, exact, intro, rw")
 :::en
 *Weaker.*
 :::
