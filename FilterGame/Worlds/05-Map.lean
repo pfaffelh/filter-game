@@ -365,7 +365,7 @@ exact hb (f a) h2
 constructor
 intro h b
 rw [tendsto_def] at h
-have h1 := h {x | b ≤ x} (mem_atTop b)
+have h1 := h _ (mem_atTop b)
 rw [mem_atTop_sets] at h1
 obtain ⟨i, hi⟩ := h1
 use i

@@ -3042,6 +3042,10 @@
     // composition from the goal, wrongly; the same term with have goes, a playthrough 2026-12-30)
     [/mismatch[\s\S]*in the application\s+(Tendsto\.comp|\S+\.comp)\b/, 'Lean has to guess the parts of the composition from the goal, and guesses wrong. Write the same term with have h2 := …, then exact h2.',
       'Lean muss die Teile der Verkettung aus dem Ziel erraten und rät falsch. Schreib denselben Term mit have h2 := …, dann exact h2.'],
+    // (have h2 := h (mem_atTop b) with h : ∀ s ∈ atTop, …: the set comes first, then its proof; Lean's mismatch said
+    // nothing, the user 2027-01-01)
+    [/has type[\s\S]*∈[\s\S]*but is expected to have type\s+Set\b/, 'The set itself comes first, then the proof that it lies there: h S hS, or h _ hS, with _ for the set Lean finds itself.',
+      'Zuerst kommt die Menge selbst, dann der Beweis, dass sie dort liegt: h S hS, oder h _ hS, mit _ für die Menge, die Lean selbst findet.'],
     [/Application type mismatch|Type mismatch/, 'An argument does not fit where it stands: its statement (Show statements) says which arguments come in front, in which order.',
       'Ein Argument passt nicht an seine Stelle: Die Aussage der Regel (Aussagen zeigen) sagt, welche Argumente vorne stehen, in welcher Reihenfolge.'],
     // (have h2 := hf b 1 with hf : Function.Injective f, whose points are ⦃a₁ a₂⦄: Lean's "(kernel) declaration has
