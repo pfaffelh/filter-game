@@ -328,7 +328,7 @@ exact ha
 :::
 ::::
 
-::::leanonly (proof := "{f : ℕ → ℕ} : Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a") (lemma := "tendsto_atTop_atTop") (new := "") (uses := "tendsto_def, mem_atTop, mem_atTop_sets, mem_preimage, mem_ofPred_eq, mem_cofinite, finite_Iio, compl_inter, tendsto_id, preimage_comp, apply, constructor, exact, have, intro, obtain, rw, use")
+::::leanonly (proof := "{f : ℕ → ℕ} : Tendsto f atTop atTop ↔ ⟦(∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a) ‖ (∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a), (∃ i, ∀ b, ∀ a, i ≤ a → b ≤ f a)⟧") (lemma := "tendsto_atTop_atTop") (new := "") (uses := "tendsto_def, mem_atTop, mem_atTop_sets, mem_preimage, mem_ofPred_eq, mem_cofinite, finite_Iio, compl_inter, tendsto_id, preimage_comp, apply, constructor, exact, have, intro, obtain, rw, use")
 :::en
 *To infinity.*
 :::

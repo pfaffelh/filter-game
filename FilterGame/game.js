@@ -3165,7 +3165,7 @@
     // the statement with the gaps as filled (▢ where not yet)
     filledStatement() {
       let i = 0
-      return this.template.replace(/⟦[^⟧]*⟧/g, () => { const f = this.fill[i++]; return f === undefined ? '▢' : /\s/.test(f) ? `(${f})` : f })
+      return this.template.replace(/⟦[^⟧]*⟧/g, () => { const f = this.fill[i++]; return f === undefined ? '▢' : /\s/.test(f) && !/^\(.*\)$/.test(f) ? `(${f})` : f })
     }
     saveFill() { try { localStorage.setItem(this.key + ':gaps', JSON.stringify(this.fill)) } catch {} }
     // a filling that is not what is meant, with a sentence of the level for it: `:::hint (anchor := "wrong:a + b - a")`
@@ -4120,7 +4120,7 @@
       for (const part of this.template.split(/(⟦[^⟧]*⟧)/)) {
         if (!part.startsWith('⟦')) { plain(part); continue }
         const k = gi++, f = this.fill[k]
-        const g = el('span', 'pg-gap' + (f !== undefined ? ' pg-gap-filled' : k === this.fill.length ? ' pg-gap-now' : ''), f === undefined ? '▢' : /\s/.test(f) ? `(${f})` : f)
+        const g = el('span', 'pg-gap' + (f !== undefined ? ' pg-gap-filled' : k === this.fill.length ? ' pg-gap-now' : ''), f === undefined ? '▢' : /\s/.test(f) && !/^\(.*\)$/.test(f) ? `(${f})` : f)
         if (f !== undefined) { g.title = tr('Fill the gaps anew'); g.addEventListener('click', () => this.reopen(k)) }
         stmt.append(g)
       }

@@ -397,13 +397,13 @@ exact not_eventually.mp evens_notMem_atTop
 :::
 ::::
 
-::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, Nat.le_refl, Nat.le_succ, constructor, intro, omega, rw, use")
+::::leanonly (proof := ": ⟦(∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0) ‖ (∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0), (∀ᶠ n in (atTop : Filter ℕ), n % 2 = 0)⟧") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, Nat.le_refl, Nat.le_succ, constructor, intro, omega, rw, use")
 :::en
-*Frequently even.*
+*Even numbers.*
 :::
 
 :::de
-*Häufig gerade.*
+*Gerade Zahlen.*
 :::
 
 :::solution

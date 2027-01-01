@@ -511,11 +511,11 @@ mem_sup       : S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G
 :::
 
 :::en
-*Level 4.* *Two principal filters.*
+*Level 4.* *Two principal filters.* First choose what holds: tap the gap ▢.
 :::
 
 :::de
-*Level 4.* *Zwei Hauptfilter.*
+*Level 4.* *Zwei Hauptfilter.* Wähle zuerst, was gilt: Tippe auf die Lücke ▢.
 :::
 
 :::en
@@ -692,11 +692,11 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 12.* *Frequently even.*
+*Level 12.* *Even numbers.*
 :::
 
 :::de
-*Level 12.* *Häufig gerade.*
+*Level 12.* *Gerade Zahlen.*
 :::
 
 :::en

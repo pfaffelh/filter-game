@@ -134,13 +134,13 @@ exact mem_of_superset h (mem_principal.mp hT)
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {S T : Set α} : 𝓟 S ≤ 𝓟 T ↔ S ⊆ T") (lemma := "principal_mono") (new := "") (uses := "le_principal_iff, mem_principal, le_refl, le_def, inter_mem_iff, univ_mem', rw")
+::::leanonly (proof := "{α : Type} {S T : Set α} : 𝓟 S ≤ 𝓟 T ↔ S ⟦⊆ ‖ ⊆, ⊇⟧ T") (lemma := "principal_mono") (new := "") (uses := "le_principal_iff, mem_principal, le_refl, le_def, inter_mem_iff, univ_mem', rw")
 :::en
-*Two principal filters.*
+*Two principal filters.* First choose what holds: tap the gap ▢.
 :::
 
 :::de
-*Zwei Hauptfilter.*
+*Zwei Hauptfilter.* Wähle zuerst, was gilt: Tippe auf die Lücke ▢.
 :::
 
 :::solution
