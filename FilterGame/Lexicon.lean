@@ -348,14 +348,15 @@ Mathlib calls this one `𝓟 X`.
 :::
 
 :::en
-- `constructor` leaves four goals: the three proofs, then the sets of the filter. In the proofs these
-  sets are still open, written `?sets`: your first `exact` fixes them too, and the fourth goal is gone.
+- `constructor` on a goal `Filter α`: one goal per field, `univ_sets`, `sets_of_superset`, `inter_sets`,
+  then `sets`, the sets of the filter. In the first three the sets are still open, written `?sets`: your
+  first `exact` fixes them too, and the goal `sets` is gone.
 :::
 
 :::de
-- `constructor` lässt vier Ziele: die drei Beweise, dann die Mengen des Filters. In den Beweisen sind
-  diese Mengen noch offen, geschrieben `?sets`: Dein erstes `exact` legt sie mit fest, und das vierte
-  Ziel ist weg.
+- `constructor` bei einem Ziel `Filter α`: ein Ziel pro Feld, `univ_sets`, `sets_of_superset`,
+  `inter_sets`, dann `sets`, die Mengen des Filters. In den ersten drei sind die Mengen noch offen,
+  geschrieben `?sets`: Dein erstes `exact` legt sie mit fest, und das Ziel `sets` ist weg.
 :::
 
 :::en
