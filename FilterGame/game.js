@@ -3694,10 +3694,24 @@
           const F = (/^∀ᶠ[^,]*?\sin\s(.+?),/.exec(tgt) ?? /^\S.*?\s∈\s(.+)$/.exec(tgt))?.[1]?.trim()
           const inF = t => { const m = /^\S.*?\s∈\s(.+)$/.exec(String(t).trim()); return !!F && !!m && m[1].trim() === F }
           const vs = this.vars(), ev = vs.filter(v => usable(v.name) && (/^∀ᶠ/.test(v.type) || inF(v.type))), taken = new Set(vs.map(v => v.name))
-          if (!ev.length) return this.put('filter_upwards')
+          // (hu : ∀ s ∈ G, u ⁻¹' s ∈ F with hS : S ∈ G goes in as the term hu S hS: the game offered h alone, and
+          // one had to think of changing it, the user 2027-01-02)
+          const terms = []
+          for (const v of vs) {
+            const m = usable(v.name) && /^∀\s+(\S+)\s+∈\s+(.+?),\s*(.+)$/.exec(String(v.type).trim())
+            if (!m || !inF(m[3])) continue
+            for (const w of vs) {
+              const k = /^(.+?)\s+∈\s+(.+)$/.exec(String(w.type).trim())
+              if (!usable(w.name) || !k || k[2].trim() !== m[2].trim()) continue
+              const S = k[1].trim()
+              terms.push({ name: `${v.name} ${/\s/.test(S) ? `(${S})` : S} ${w.name}`, base: v.name })
+            }
+          }
+          const all = [...ev, ...terms]
+          if (!all.length) return this.put('filter_upwards')
           const x = this.fresh('x', 'n', 'y', 'z')
-          const ns = ev.map(v => { const l = v.name.toLowerCase(); const n = l !== v.name && !taken.has(l) ? l : v.name + "'"; taken.add(n); return n })
-          return this.put(`filter_upwards [${ev.map(v => v.name).join(', ')}] with ${x} ${ns.join(' ')}`)
+          const ns = all.map(v => { const b = v.base ?? v.name, l = b.toLowerCase(); let n = l !== b && !taken.has(l) ? l : b + "'"; while (taken.has(n)) n += "'"; taken.add(n); return n })
+          return this.put(`filter_upwards [${all.map(v => v.name).join(', ')}] with ${x} ${ns.join(' ')}`)
         }
         case 'apply': case 'exists': return this.put(it.name + ' ')
         default: return this.put(it.insert.trim())
