@@ -43,15 +43,15 @@ mem_atTopSets     : s ∈ atTopˢ ↔ ∃ a, ∀ b, a ≤ b → b ∈ s
 ```
 ::::
 
-::::leanonly (proof := "{α : Type} (X : Set α) : univ ∈ 𝓟ˢ X") (lemma := "univ_mem_principalSets") (new := "mem_principalSets") (uses := "mem_principalSets, subset_univ, mem_univ, Subset.antisymm, subset_inter, inter_subset_right, inter_subset_left, exact, intro, rw")
+::::leanonly (proof := "{α : Type} (X : Set α) : univ ∈ 𝓟ˢ X") (lemma := "univ_mem_principalSets") (new := "mem_principalSets, principalSets") (uses := "mem_principalSets, subset_univ, mem_univ, principalSets, Subset.antisymm, subset_inter, inter_subset_right, exact, intro, rw")
 :::en
 *Principal filter: everything.* `𝓟ˢ X` is a set of sets, not yet a filter: in this level and the next
-two you prove the three properties of a filter for it.
+two you prove the three properties of a filter for it, then you build the filter.
 :::
 
 :::de
 *Hauptfilter: alles.* `𝓟ˢ X` ist eine Menge von Mengen, noch kein Filter: In diesem Level und den
-nächsten beiden beweist du für sie die drei Eigenschaften eines Filters.
+nächsten beiden beweist du für sie die drei Eigenschaften eines Filters, dann baust du den Filter.
 :::
 
 :::solution
@@ -74,7 +74,7 @@ exact subset_univ X
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hUV : U ⊆ V) : V ∈ 𝓟ˢ X") (lemma := "principalSets_of_superset") (new := "") (uses := "mem_principalSets, Subset.trans, Subset.refl, Subset.antisymm, subset_univ, subset_inter, inter_subset_right, apply, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hUV : U ⊆ V) : V ∈ 𝓟ˢ X") (lemma := "principalSets_of_superset") (new := "") (uses := "mem_principalSets, Subset.trans, Subset.refl, principalSets, Subset.antisymm, subset_univ, subset_inter, apply, exact, intro, rw")
 :::en
 *Principal filter: larger sets.*
 :::
@@ -105,7 +105,7 @@ exact hUV
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hV : V ∈ 𝓟ˢ X) : U ∩ V ∈ 𝓟ˢ X") (lemma := "inter_mem_principalSets") (new := "") (uses := "mem_principalSets, subset_inter, mem_inter_iff, Subset.antisymm, subset_univ, inter_subset_right, Subset.trans, apply, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {X U V : Set α} (hU : U ∈ 𝓟ˢ X) (hV : V ∈ 𝓟ˢ X) : U ∩ V ∈ 𝓟ˢ X") (lemma := "inter_mem_principalSets") (new := "") (uses := "mem_principalSets, subset_inter, mem_inter_iff, principalSets, Subset.antisymm, subset_univ, Subset.trans, apply, exact, intro, rw")
 :::en
 *Principal filter: intersections.*
 :::
@@ -138,14 +138,14 @@ exact hV
 :::
 ::::
 
-:::::leanonly (proof := "{α : Type} (X : Set α) : Filter α") (new := "principalSets") (uses := "univ_mem_principalSets, principalSets_of_superset, inter_mem_principalSets, principalSets, mem_principalSets, Subset.antisymm, subset_univ, subset_inter, constructor, exact")
+:::::leanonly (proof := "{α : Type} (X : Set α) : Filter α") (new := "") (uses := "univ_mem_principalSets, principalSets_of_superset, inter_mem_principalSets, principalSets, mem_principalSets, Subset.antisymm, subset_univ, subset_inter, constructor, exact")
 :::en
-*A filter.* A filter is its sets and the three proofs: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`.
+*Mid-boss: a filter.* A filter is its sets and the three proofs: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`.
 Mathlib calls this one `𝓟 X`.
 :::
 
 :::de
-*Ein Filter.* Ein Filter besteht aus seinen Mengen und den drei Beweisen:
+*Zwischenboss: ein Filter.* Ein Filter besteht aus seinen Mengen und den drei Beweisen:
 `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt diesen `𝓟 X`.
 :::
 
@@ -184,7 +184,7 @@ exact inter_mem_principalSets
 :::
 :::::
 
-:::::leanonly (proof := "{α : Type} : (univ : Set α) ∈ cofiniteˢ α") (lemma := "univ_mem_cofiniteSets") (new := "mem_cofiniteSets, compl_univ, finite_empty") (uses := "mem_cofiniteSets, compl_univ, finite_empty, inter_mem_principalSets, principalSets_of_superset, principalSets, mem_principalSets, exact, rw")
+:::::leanonly (proof := "{α : Type} : (univ : Set α) ∈ cofiniteˢ α") (lemma := "univ_mem_cofiniteSets") (new := "mem_cofiniteSets, compl_univ, finite_empty") (uses := "mem_cofiniteSets, compl_univ, finite_empty, inter_mem_principalSets, principalSets_of_superset, mem_principalSets, principalSets, exact, rw")
 :::en
 *Cofinite: everything.* `cofiniteˢ α` too is a set of sets, not yet a filter: here comes the first of
 its three properties. `Sᶜ` is the complement of `S`.
@@ -198,12 +198,14 @@ erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 ::::hint (anchor := "statement")
 :::en
 Plan: `cofiniteˢ α` becomes a filter. For that you prove its three properties: `univ` (this level),
-larger sets (the next), intersections (the mid-boss).
+larger sets (the next), intersections (the one after). Then, in the second mid-boss, you build
+the filter.
 :::
 
 :::de
 Plan: `cofiniteˢ α` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
-größere Mengen (das nächste), Schnitte (der Zwischenboss).
+größere Mengen (das nächste), Schnitte (das übernächste). Dann, im zweiten Zwischenboss, baust du
+den Filter.
 :::
 ::::
 
@@ -215,7 +217,7 @@ exact finite_empty
 :::
 :::::
 
-::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hUV : U ⊆ V) : V ∈ cofiniteˢ α") (lemma := "cofiniteSets_of_superset") (new := "Finite.subset, compl_subset_compl, compl_inter, Finite.union") (uses := "mem_cofiniteSets, Finite.subset, compl_subset_compl, compl_univ, finite_empty, univ_mem_cofiniteSets, inter_mem_principalSets, apply, exact, rw")
+::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hUV : U ⊆ V) : V ∈ cofiniteˢ α") (lemma := "cofiniteSets_of_superset") (new := "Finite.subset, compl_subset_compl") (uses := "mem_cofiniteSets, Finite.subset, compl_subset_compl, compl_univ, finite_empty, univ_mem_cofiniteSets, inter_mem_principalSets, apply, exact, rw")
 :::en
 *Cofinite: larger sets.*
 :::
@@ -247,13 +249,13 @@ exact Finite.subset hU (compl_subset_compl.mpr hUV)
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hV : V ∈ cofiniteˢ α) : U ∩ V ∈ cofiniteˢ α") (lemma := "inter_mem_cofiniteSets") (new := "") (uses := "mem_cofiniteSets, compl_inter, Finite.union, Finite.subset, compl_subset_compl, compl_univ, finite_empty, apply, exact, rw")
+::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hV : V ∈ cofiniteˢ α) : U ∩ V ∈ cofiniteˢ α") (lemma := "inter_mem_cofiniteSets") (new := "compl_inter, Finite.union") (uses := "mem_cofiniteSets, compl_inter, Finite.union, Finite.subset, compl_subset_compl, compl_univ, finite_empty, apply, exact, rw")
 :::en
-*Mid-boss: cofinite, intersections.*
+*Cofinite: intersections.*
 :::
 
 :::de
-*Zwischenboss: kofinit, Schnitte.*
+*Kofinit: Schnitte.*
 :::
 
 :::solution
@@ -274,7 +276,31 @@ exact hV
 :::
 ::::
 
-:::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, inter_mem_cofiniteSets, cofiniteSets_of_superset, Finite.subset, compl_subset_compl, exact, intro, rw, use")
+::::leanonly (proof := "{α : Type} : Filter α") (new := "") (uses := "univ_mem_cofiniteSets, cofiniteSets_of_superset, inter_mem_cofiniteSets, compl_inter, Finite.union, Finite.subset, compl_subset_compl, constructor, exact")
+:::en
+*Mid-boss: the cofinite filter.*
+:::
+
+:::de
+*Zwischenboss: der kofinite Filter.*
+:::
+
+:::solution
+```
+exact ⟨cofiniteˢ α, univ_mem_cofiniteSets, cofiniteSets_of_superset, inter_mem_cofiniteSets⟩
+```
+:::
+:::solution
+```
+constructor
+exact univ_mem_cofiniteSets
+exact cofiniteSets_of_superset
+exact inter_mem_cofiniteSets
+```
+:::
+::::
+
+:::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, inter_mem_cofiniteSets, cofiniteSets_of_superset, compl_inter, Finite.union, exact, intro, rw, use")
 :::en
 *Large numbers: everything.* `atTopˢ` too is a set of sets, not yet a filter: here comes the first of
 its three properties. So the rules of a filter, as `univ_mem`, do not hold for it yet.
@@ -323,7 +349,7 @@ exact mem_univ b
 :::
 :::::
 
-::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hUV : U ⊆ V) : V ∈ atTopˢ") (lemma := "atTopSets_of_superset") (new := "") (uses := "mem_atTopSets, univ_mem_atTopSets, inter_mem_cofiniteSets, Finite.subset, compl_subset_compl, apply, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hUV : U ⊆ V) : V ∈ atTopˢ") (lemma := "atTopSets_of_superset") (new := "") (uses := "mem_atTopSets, univ_mem_atTopSets, inter_mem_cofiniteSets, compl_inter, Finite.union, apply, exact, intro, obtain, rw, use")
 :::en
 *Large numbers: larger sets.*
 :::
@@ -353,7 +379,7 @@ exact ha b hb
 :::
 ::::
 
-::::leanonly (proof := "(m n k : ℕ) (h : max m n ≤ k) : m ≤ k ∧ n ≤ k") (new := "le_max_left, le_max_right, le_trans") (uses := "le_trans, le_max_left, le_max_right, mem_atTopSets, univ_mem_atTopSets, atTopSets_of_superset, inter_mem_cofiniteSets, apply, constructor, exact")
+::::leanonly (proof := "(m n k : ℕ) (h : max m n ≤ k) : m ≤ k ∧ n ≤ k") (new := "le_max_left, le_max_right, le_trans") (uses := "le_trans, le_max_left, le_max_right, mem_atTopSets, univ_mem_atTopSets, atTopSets_of_superset, compl_inter, apply, constructor, exact")
 :::en
 *The maximum.*
 :::
@@ -385,7 +411,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, atTopSets_of_superset, univ_mem_atTopSets, inter_comm, inter_mem_cofiniteSets, apply, constructor, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hV : V ∈ atTopˢ) : U ∩ V ∈ atTopˢ") (lemma := "inter_mem_atTopSets") (new := "") (uses := "mem_atTopSets, mem_inter_iff, le_trans, le_max_left, le_max_right, atTopSets_of_superset, univ_mem_atTopSets, inter_comm, compl_inter, apply, constructor, exact, intro, obtain, rw, use")
 :::en
 *Large numbers: intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
 :::

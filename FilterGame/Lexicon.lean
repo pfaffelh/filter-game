@@ -313,12 +313,12 @@ mem_atTopSets     : s ∈ atTopˢ ↔ ∃ a, ∀ b, a ≤ b → b ∈ s
 
 :::en
 *Level 1.* *Principal filter: everything.* `𝓟ˢ X` is a set of sets, not yet a filter: in this level and the next
-two you prove the three properties of a filter for it.
+two you prove the three properties of a filter for it, then you build the filter.
 :::
 
 :::de
 *Level 1.* *Hauptfilter: alles.* `𝓟ˢ X` ist eine Menge von Mengen, noch kein Filter: In diesem Level und den
-nächsten beiden beweist du für sie die drei Eigenschaften eines Filters.
+nächsten beiden beweist du für sie die drei Eigenschaften eines Filters, dann baust du den Filter.
 :::
 
 :::en
@@ -338,12 +338,12 @@ nächsten beiden beweist du für sie die drei Eigenschaften eines Filters.
 :::
 
 :::en
-*Level 4.* *A filter.* A filter is its sets and the three proofs: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`.
+*Level 4.* *Mid-boss: a filter.* A filter is its sets and the three proofs: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`.
 Mathlib calls this one `𝓟 X`.
 :::
 
 :::de
-*Level 4.* *Ein Filter.* Ein Filter besteht aus seinen Mengen und den drei Beweisen:
+*Level 4.* *Zwischenboss: ein Filter.* Ein Filter besteht aus seinen Mengen und den drei Beweisen:
 `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt diesen `𝓟 X`.
 :::
 
@@ -371,12 +371,14 @@ erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 
 :::en
 - Plan: `cofiniteˢ α` becomes a filter. For that you prove its three properties: `univ` (this level),
-  larger sets (the next), intersections (the mid-boss).
+  larger sets (the next), intersections (the one after). Then, in the second mid-boss, you build
+  the filter.
 :::
 
 :::de
 - Plan: `cofiniteˢ α` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
-  größere Mengen (das nächste), Schnitte (der Zwischenboss).
+  größere Mengen (das nächste), Schnitte (das übernächste). Dann, im zweiten Zwischenboss, baust du
+  den Filter.
 :::
 
 :::en
@@ -388,20 +390,28 @@ erste ihrer drei Eigenschaften. `Sᶜ` ist das Komplement von `S`.
 :::
 
 :::en
-*Level 7.* *Mid-boss: cofinite, intersections.*
+*Level 7.* *Cofinite: intersections.*
 :::
 
 :::de
-*Level 7.* *Zwischenboss: kofinit, Schnitte.*
+*Level 7.* *Kofinit: Schnitte.*
 :::
 
 :::en
-*Level 8.* *Large numbers: everything.* `atTopˢ` too is a set of sets, not yet a filter: here comes the first of
+*Level 8.* *Mid-boss: the cofinite filter.*
+:::
+
+:::de
+*Level 8.* *Zwischenboss: der kofinite Filter.*
+:::
+
+:::en
+*Level 9.* *Large numbers: everything.* `atTopˢ` too is a set of sets, not yet a filter: here comes the first of
 its three properties. So the rules of a filter, as `univ_mem`, do not hold for it yet.
 :::
 
 :::de
-*Level 8.* *Große Zahlen: alles.* Auch `atTopˢ` ist eine Menge von Mengen, noch kein Filter: Hier kommt die
+*Level 9.* *Große Zahlen: alles.* Auch `atTopˢ` ist eine Menge von Mengen, noch kein Filter: Hier kommt die
 erste ihrer drei Eigenschaften. Die Regeln eines Filters, wie `univ_mem`, gelten für sie also noch
 nicht.
 :::
@@ -417,35 +427,35 @@ nicht.
 :::
 
 :::en
-*Level 9.* *Large numbers: larger sets.*
+*Level 10.* *Large numbers: larger sets.*
 :::
 
 :::de
-*Level 9.* *Große Zahlen: größere Mengen.*
+*Level 10.* *Große Zahlen: größere Mengen.*
 :::
 
 :::en
-*Level 10.* *The maximum.*
+*Level 11.* *The maximum.*
 :::
 
 :::de
-*Level 10.* *Das Maximum.*
+*Level 11.* *Das Maximum.*
 :::
 
 :::en
-*Level 11.* *Large numbers: intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
+*Level 12.* *Large numbers: intersections.* From `a` on in `U`, from `c` on in `V`: from `max a c` on in both.
 :::
 
 :::de
-*Level 11.* *Große Zahlen: Schnitte.* Ab `a` in `U`, ab `c` in `V`: ab `max a c` in beiden.
+*Level 12.* *Große Zahlen: Schnitte.* Ab `a` in `U`, ab `c` in `V`: ab `max a c` in beiden.
 :::
 
 :::en
-*Level 12.* *Boss: the filter of large numbers.*
+*Level 13.* *Boss: the filter of large numbers.*
 :::
 
 :::de
-*Level 12.* *Boss: der Filter der großen Zahlen.*
+*Level 13.* *Boss: der Filter der großen Zahlen.*
 :::
 
 :::en
