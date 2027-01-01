@@ -31,7 +31,6 @@ ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))
 -- in ℝ (given): the neighbourhoods are the sets with a ball
 Metric.mem_nhds_iff : s ∈ 𝓝 x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
 Metric.mem_ball     : y ∈ Metric.ball x ε ↔ dist y x < ε
-continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 ```
 ::::
 
@@ -264,92 +263,37 @@ exact hf
 :::
 ::::
 
-::::leanonly (proof := "(f g k : ℝ → ℝ) (x : ℝ) (hf : ContinuousAt f x) (hg : ContinuousAt g (f x)) (hk : ContinuousAt k (g (f x))) : ContinuousAt (k ∘ g ∘ f) x") (new := "") (uses := "ContinuousAt.comp, continuousAt_iff_eps_delta, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, apply, exact, have")
+::::leanonly (proof := "(f : ℝ → ℝ) (u : ℕ → ℝ) (a : ℝ) (hf : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y a < δ → dist (f y) (f a) < ε) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (f ∘ u) atTop (𝓝 (f a))") (new := "") (uses := "continuousAt_iff_eps_delta, ContinuousAt, Tendsto.comp, tendsto_def, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, ContinuousAt.comp, apply, exact, have, intro, rw")
 :::en
-*Three maps.* With `ε` and `δ`: three of them.
+*Boss: continuous along sequences.* `f` is continuous at `a`, with `ε` and `δ`; `u n` converges to `a`.
 :::
 
 :::de
-*Drei Abbildungen.* Mit `ε` und `δ`: drei davon.
+*Boss: stetig entlang Folgen.* `f` ist stetig in `a`, mit `ε` und `δ`; `u n` konvergiert gegen `a`.
 :::
 
 :::solution
 ```
-have h1 := ContinuousAt.comp hg hf
-exact ContinuousAt.comp hk h1
+rw [← continuousAt_iff_eps_delta] at hf
+rw [ContinuousAt] at hf
+exact Tendsto.comp hf hu
 ```
 :::
 :::solution
 ```
-apply ContinuousAt.comp
-exact hk
-exact ContinuousAt.comp hg hf
-```
-:::
-::::
-
-::::leanonly (proof := ": Continuous (id : ℝ → ℝ)") (lemma := "continuous_id") (new := "continuous_iff_continuousAt") (uses := "continuous_iff_continuousAt, continuousAt_id, ContinuousAt, tendsto_def, continuousAt_iff_eps_delta, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, exact, intro, rw")
-:::en
-*The identity, continuous everywhere.*
-:::
-
-:::de
-*Die Identität, überall stetig.*
-:::
-
-:::solution
-```
-rw [continuous_iff_continuousAt]
-intro x
-exact continuousAt_id
+rw [← continuousAt_iff_eps_delta] at hf
+rw [ContinuousAt] at hf
+apply Tendsto.comp hf
+exact hu
 ```
 :::
 :::solution
 ```
-rw [continuous_iff_continuousAt]
-intro x
-rw [ContinuousAt, tendsto_def]
+rw [← continuousAt_iff_eps_delta, ContinuousAt] at hf
+rw [tendsto_def] at *
 intro S hS
-exact hS
-```
-:::
-::::
-
-::::leanonly (proof := "(f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (g ∘ f)") (lemma := "Continuous.comp") (new := "") (uses := "continuous_iff_continuousAt, ContinuousAt.comp, ContinuousAt, Tendsto.comp, continuous_id, continuousAt_iff_eps_delta, Metric.mem_nhds_iff, Metric.mem_ball, apply, exact, have, intro, rw")
-:::en
-*Boss: continuous maps compose.*
-:::
-
-:::de
-*Boss: Verkettung stetiger Abbildungen.*
-:::
-
-:::solution
-```
-rw [continuous_iff_continuousAt] at *
-intro x
-have h1 := hg (f x)
-have h2 := hf x
-exact ContinuousAt.comp h1 h2
-```
-:::
-:::solution
-```
-rw [continuous_iff_continuousAt] at *
-intro x
-apply ContinuousAt.comp
-exact hg (f x)
-exact hf x
-```
-:::
-:::solution
-```
-rw [continuous_iff_continuousAt] at *
-intro x
-rw [ContinuousAt]
-have h1 := hg (f x)
-have h2 := hf x
-exact Tendsto.comp h1 h2
+have h1 := hf S hS
+exact hu (f ⁻¹' S) h1
 ```
 :::
 ::::

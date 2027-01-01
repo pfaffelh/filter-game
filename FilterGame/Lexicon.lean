@@ -883,7 +883,6 @@ ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))
 -- in ℝ (given): the neighbourhoods are the sets with a ball
 Metric.mem_nhds_iff : s ∈ 𝓝 x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
 Metric.mem_ball     : y ∈ Metric.ball x ε ↔ dist y x < ε
-continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 ```
 
 :::en
@@ -935,27 +934,11 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 :::
 
 :::en
-*Level 7.* *Three maps.* With `ε` and `δ`: three of them.
+*Level 7.* *Boss: continuous along sequences.* `f` is continuous at `a`, with `ε` and `δ`; `u n` converges to `a`.
 :::
 
 :::de
-*Level 7.* *Drei Abbildungen.* Mit `ε` und `δ`: drei davon.
-:::
-
-:::en
-*Level 8.* *The identity, continuous everywhere.*
-:::
-
-:::de
-*Level 8.* *Die Identität, überall stetig.*
-:::
-
-:::en
-*Level 9.* *Boss: continuous maps compose.*
-:::
-
-:::de
-*Level 9.* *Boss: Verkettung stetiger Abbildungen.*
+*Level 7.* *Boss: stetig entlang Folgen.* `f` ist stetig in `a`, mit `ε` und `δ`; `u n` konvergiert gegen `a`.
 :::
 
 :::en
