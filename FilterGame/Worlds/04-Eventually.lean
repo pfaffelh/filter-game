@@ -136,7 +136,35 @@ exact h x
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {P Q : α → Prop} (hP : ∀ᶠ x in F, P x) (h : ∀ x, P x → Q x) : ∀ᶠ x in F, Q x") (lemma := "Eventually.mono") (new := "") (uses := "eventually_iff, mem_of_superset, univ_mem, inter_mem, inter_mem_iff, univ_mem', mem_ofPred_eq, Eventually.of_forall, apply, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {P Q : α → Prop} (hP : ∀ᶠ x in F, P x) (h : ∀ᶠ x in F, P x → Q x) : ∀ᶠ x in F, Q x") (lemma := "Eventually.mp") (new := "") (uses := "eventually_iff, mem_of_superset, inter_mem, univ_mem, inter_mem_iff, univ_mem', mem_ofPred_eq, Eventually.of_forall, apply, exact, intro, obtain, rw")
+:::en
+*Eventually an implication.*
+:::
+
+:::de
+*Schließlich eine Implikation.*
+:::
+
+:::solution
+```
+rw [eventually_iff] at *
+apply mem_of_superset (inter_mem hP h)
+intro x hx
+exact hx.2 hx.1
+```
+:::
+:::solution
+```
+rw [eventually_iff] at *
+apply mem_of_superset (inter_mem hP h)
+intro x hx
+obtain ⟨hp, hpq⟩ := hx
+exact hpq hp
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} {F : Filter α} {P Q : α → Prop} (hP : ∀ᶠ x in F, P x) (h : ∀ x, P x → Q x) : ∀ᶠ x in F, Q x") (lemma := "Eventually.mono") (new := "") (uses := "eventually_iff, mem_of_superset, Eventually.mp, Eventually.of_forall, univ_mem, inter_mem, inter_mem_iff, univ_mem', mem_ofPred_eq, apply, exact, intro, rw")
 :::en
 *Weaker.*
 :::
@@ -157,6 +185,12 @@ exact h x hx
 ```
 rw [eventually_iff] at *
 exact mem_of_superset hP h
+```
+:::
+:::solution
+```
+apply Eventually.mp hP
+exact Eventually.of_forall h
 ```
 :::
 ::::
@@ -186,7 +220,7 @@ exact hQ
 :::
 ::::
 
-::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "have") (uses := "Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, have, intro, obtain")
+::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "have") (uses := "Eventually.and, Eventually.mono, Eventually.mp, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, have, intro, obtain")
 :::en
 *Three statements.*
 :::
@@ -223,9 +257,15 @@ intro n hn
 exact hn.2.2 ⟨hn.1, hn.2.1⟩
 ```
 :::
+:::solution
+```
+have h := Eventually.and hP hQ
+exact Eventually.mp h hR
+```
+:::
 ::::
 
-::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "filter_upwards") (uses := "Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, apply, exact, filter_upwards")
+::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "filter_upwards") (uses := "Eventually.and, Eventually.mono, Eventually.mp, eventually_iff, apply, exact, filter_upwards")
 :::en
 *A new tactic.*
 :::
@@ -249,7 +289,7 @@ exact ⟨hp, hq⟩
 :::
 ::::
 
-::::leanonly (proof := "(P : ℕ → Prop) (h : ∃ N, ∀ n ≥ N, P n) : ∀ᶠ n in atTop, P n") (new := "eventually_atTop") (uses := "eventually_atTop, Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, exact, rw")
+::::leanonly (proof := "(P : ℕ → Prop) (h : ∃ N, ∀ n ≥ N, P n) : ∀ᶠ n in atTop, P n") (new := "eventually_atTop") (uses := "eventually_atTop, Eventually.and, Eventually.mono, Eventually.mp, eventually_iff, exact, rw")
 :::en
 *From some N on.*
 :::
@@ -271,7 +311,7 @@ exact eventually_atTop.mpr h
 :::
 ::::
 
-::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega") (uses := "mem_atTop_sets, mem_ofPred_eq, eventually_iff, eventually_atTop, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
+::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega") (uses := "mem_atTop_sets, mem_ofPred_eq, eventually_iff, eventually_atTop, mem_cofinite, Eventually.and, Eventually.mono, finite_Iio, compl_inter, have, intro, obtain, omega, rw")
 :::en
 *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`.
 :::

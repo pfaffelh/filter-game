@@ -628,75 +628,83 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 4.* *Weaker.*
+*Level 4.* *Eventually an implication.*
 :::
 
 :::de
-*Level 4.* *Schwächer.*
+*Level 4.* *Schließlich eine Implikation.*
 :::
 
 :::en
-*Level 5.* *Both.* `{x | P x ∧ Q x}` is `{x | P x} ∩ {x | Q x}`.
+*Level 5.* *Weaker.*
 :::
 
 :::de
-*Level 5.* *Beides.* `{x | P x ∧ Q x}` ist `{x | P x} ∩ {x | Q x}`.
+*Level 5.* *Schwächer.*
 :::
 
 :::en
-*Level 6.* *Three statements.*
+*Level 6.* *Both.* `{x | P x ∧ Q x}` is `{x | P x} ∩ {x | Q x}`.
 :::
 
 :::de
-*Level 6.* *Drei Aussagen.*
+*Level 6.* *Beides.* `{x | P x ∧ Q x}` ist `{x | P x} ∩ {x | Q x}`.
 :::
 
 :::en
-*Level 7.* *A new tactic.*
+*Level 7.* *Three statements.*
 :::
 
 :::de
-*Level 7.* *Eine neue Taktik.*
+*Level 7.* *Drei Aussagen.*
 :::
 
 :::en
-*Level 8.* *From some N on.*
+*Level 8.* *A new tactic.*
 :::
 
 :::de
-*Level 8.* *Ab einem N.*
+*Level 8.* *Eine neue Taktik.*
 :::
 
 :::en
-*Level 9.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`.
+*Level 9.* *From some N on.*
 :::
 
 :::de
-*Level 9.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`.
+*Level 9.* *Ab einem N.*
 :::
 
 :::en
-*Level 10.* *Frequently odd.* `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
+*Level 10.* *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`.
 :::
 
 :::de
-*Level 10.* *Häufig ungerade.* `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
+*Level 10.* *Nicht schließlich gerade.* `s ∉ F` ist `¬ (s ∈ F)`: `intro h` nimmt `h : s ∈ F` und lässt `False`.
 :::
 
 :::en
-*Level 11.* *Frequently even.*
+*Level 11.* *Frequently odd.* `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
 :::
 
 :::de
-*Level 11.* *Häufig gerade.*
+*Level 11.* *Häufig ungerade.* `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
 :::
 
 :::en
-*Level 12.* *Boss: once more, without max.* The statement of the first level.
+*Level 12.* *Frequently even.*
 :::
 
 :::de
-*Level 12.* *Boss: noch einmal, ohne max.* Die Aussage des ersten Levels.
+*Level 12.* *Häufig gerade.*
+:::
+
+:::en
+*Level 13.* *Boss: once more, without max.* The statement of the first level.
+:::
+
+:::de
+*Level 13.* *Boss: noch einmal, ohne max.* Die Aussage des ersten Levels.
 :::
 
 :::en
