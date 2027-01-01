@@ -346,6 +346,16 @@ Mathlib calls this one `𝓟 X`.
 :::
 
 :::en
+- `constructor` leaves one goal for each of the three proofs. The sets of the filter are still open,
+  written `?sets`: your first `exact` fixes them too.
+:::
+
+:::de
+- `constructor` lässt für jeden der drei Beweise ein Ziel. Die Mengen des Filters sind noch offen,
+  geschrieben `?sets`: Dein erstes `exact` legt sie mit fest.
+:::
+
+:::en
 *Level 5.* *Cofinite: everything.* `Sᶜ` is the complement of `S`.
 :::
 

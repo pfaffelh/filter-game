@@ -147,6 +147,18 @@ Mathlib calls this one `𝓟 X`.
 `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`. Mathlib nennt diesen `𝓟 X`.
 :::
 
+::::hint (anchor := "after:constructor")
+:::en
+`constructor` leaves one goal for each of the three proofs. The sets of the filter are still open,
+written `?sets`: your first `exact` fixes them too.
+:::
+
+:::de
+`constructor` lässt für jeden der drei Beweise ein Ziel. Die Mengen des Filters sind noch offen,
+geschrieben `?sets`: Dein erstes `exact` legt sie mit fest.
+:::
+::::
+
 :::solution
 ```
 exact ⟨𝓟ˢ X, univ_mem_principalSets X, principalSets_of_superset, inter_mem_principalSets⟩
