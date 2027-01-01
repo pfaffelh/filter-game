@@ -191,7 +191,7 @@ exact hQ
 :::
 ::::
 
-::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "have") (uses := "Eventually.mono, Eventually.and, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, have, intro, obtain")
+::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "have") (uses := "Eventually.and, Eventually.mono, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, have, intro, obtain")
 :::en
 *Three statements.*
 :::
@@ -202,29 +202,8 @@ exact hQ
 
 :::solution
 ```
-apply Eventually.mono (Eventually.and hP (Eventually.and hQ hR))
-intro n h
-exact h.2.2 ⟨h.1, h.2.1⟩
-```
-:::
-:::solution
-```
-apply Eventually.mono (Eventually.and (Eventually.and hP hQ) hR)
-intro n h
-exact h.2 h.1
-```
-:::
-:::solution
-```
-apply Eventually.mono (Eventually.and (Eventually.and hP hQ) hR)
-intro n h
-obtain ⟨hpq, hr⟩ := h
-exact hr hpq
-```
-:::
-:::solution
-```
-have h := Eventually.and (Eventually.and hP hQ) hR
+have hPQ := Eventually.and hP hQ
+have h := Eventually.and hPQ hR
 apply Eventually.mono h
 intro n hn
 exact hn.2 hn.1
@@ -238,6 +217,15 @@ apply Eventually.mono h
 intro n hn
 obtain ⟨hpq, hr⟩ := hn
 exact hr hpq
+```
+:::
+:::solution
+```
+have hQR := Eventually.and hQ hR
+have h := Eventually.and hP hQR
+apply Eventually.mono h
+intro n hn
+exact hn.2.2 ⟨hn.1, hn.2.1⟩
 ```
 :::
 ::::
