@@ -2579,8 +2579,8 @@
     { name: 'mem_top', kind: 'rule', sig: 'S ∈ ⊤ ↔ S = univ', en: 'The largest filter ⊤ has only univ.', de: 'Der größte Filter ⊤ hat nur univ.' },
     { name: 'mem_bot', kind: 'rule', sig: 'S ∈ ⊥', en: 'The smallest filter ⊥ has every set.', de: 'Der kleinste Filter ⊥ hat jede Menge.' },
     { name: 'mem_sup', kind: 'rule', sig: 'S ∈ F ⊔ G ↔ S ∈ F ∧ S ∈ G', en: 'The sets of the supremum: those of both.', de: 'Die Mengen des Supremums: die von beiden.' },
-    { name: 'mem_cofinite', kind: 'rule', sig: 's ∈ cofinite ↔ sᶜ.Finite', en: 'Mathlib\'s cofinite filter: its sets have a finite complement (as cofiniteˢ).', de: 'Mathlibs kofiniter Filter: Seine Mengen haben ein endliches Komplement (wie cofiniteˢ).' },
-    { name: 'mem_atTop_sets', kind: 'rule', sig: 's ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s', en: 'Mathlib\'s atTop: its sets contain everything from some a on (as atTopˢ).', de: 'Mathlibs atTop: Seine Mengen enthalten alles ab einem a (wie atTopˢ).' },
+    { name: 'mem_cofinite', kind: 'rule', known: true, sig: 's ∈ cofinite ↔ sᶜ.Finite', en: 'Mathlib\'s cofinite filter: its sets have a finite complement (as cofiniteˢ).', de: 'Mathlibs kofiniter Filter: Seine Mengen haben ein endliches Komplement (wie cofiniteˢ).' },
+    { name: 'mem_atTop_sets', kind: 'rule', known: true, sig: 's ∈ atTop ↔ ∃ a, ∀ b ≥ a, b ∈ s', en: 'Mathlib\'s atTop: its sets contain everything from some a on (as atTopˢ).', de: 'Mathlibs atTop: Seine Mengen enthalten alles ab einem a (wie atTopˢ).' },
     { name: 'finite_Iio', kind: 'rule', sig: 'finite_Iio a : (Iio a).Finite', en: 'On ℕ: the numbers below a are finitely many.', de: 'Auf ℕ: Die Zahlen unter a sind endlich viele.' },
     { name: 'mem_Iio', kind: 'rule', sig: 'x ∈ Iio a ↔ x < a', en: 'Iio a: the numbers below a.', de: 'Iio a: die Zahlen unter a.' },
     { name: 'lt_of_not_ge', kind: 'rule', sig: '¬ b ≤ a → a < b', en: 'Not b ≤ a: then a < b.', de: 'Nicht b ≤ a: dann a < b.' },
@@ -4902,7 +4902,9 @@
       const seen = new Set()
       return movesOf(levels[k]).filter(m => !before.has(m[0]) && !seen.has(m[0]) && seen.add(m[0]))
     }
-    const newItems = k => { const p = levels[k].proof; return p ? INVENTORY.filter(i => p.isNew(i) && i.kind !== 'lemma') : [] }
+    // (known: an item with a card of the same statement before, for the game's sets of sets: no card again, the level text
+    // names it; mem_cofinite, mem_atTop_sets in Order 6, the user 2027-01-01)
+    const newItems = k => { const p = levels[k].proof; return p ? INVENTORY.filter(i => p.isNew(i) && i.kind !== 'lemma' && !i.known) : [] }
     // what a bubble of a tip points at: a new move or gate on the board (on a phone the gates may be
     // behind ＋), a new item in the inventory
     const visible = e => (e?.offsetParent || (e instanceof SVGElement && e.getClientRects().length) ? e : null)

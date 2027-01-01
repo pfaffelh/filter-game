@@ -196,11 +196,13 @@ exact absurd (ha n (le_of_not_gt h)) hn
 
 ::::leanonly (proof := ": (cofinite : Filter ℕ) ≤ atTop") (new := "mem_cofinite, mem_atTop_sets, finite_Iio, mem_Iio") (uses := "le_def, mem_atTop_sets, mem_cofinite, Finite.subset, finite_Iio, mem_Iio, absurd, lt_of_not_ge, compl_subset_compl, principal_mono, le_principal_iff, compl_inter, Finite.union, apply, by_cases, exact, intro, obtain, rw")
 :::en
-*Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's.
+*Cofinite and atTop.* Two filters of *Building Filters*, now Mathlib's, with the same rules under
+Mathlib's names: `mem_cofinite` and `mem_atTop_sets`.
 :::
 
 :::de
-*Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib.
+*Kofinit und atTop.* Zwei Filter aus *Filter bauen*, jetzt die von Mathlib, mit denselben Regeln unter
+Mathlibs Namen: `mem_cofinite` und `mem_atTop_sets`.
 :::
 
 :::solution
