@@ -26,6 +26,7 @@ Zuerst die Verkettung wie üblich, mit `ε` und `δ`; dann mit Filtern; dann zei
 :::
 
 ```
+-- rw [ContinuousAt] unfolds it
 ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))
 -- in ℝ (given): the neighbourhoods are the sets with a ball
 Metric.mem_nhds_iff : s ∈ 𝓝 x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
@@ -79,50 +80,25 @@ exact hy
 :::
 ::::
 
-::::leanonly (proof := "{f : ℝ → ℝ} {x : ℝ} : ContinuousAt f x ↔ ∀ A ∈ 𝓝 (f x), f ⁻¹' A ∈ 𝓝 x") (lemma := "continuousAt_def") (new := "") (uses := "constructor, exact, intro, rfl")
+::::leanonly (proof := "(x : ℝ) : ContinuousAt id x") (lemma := "continuousAt_id") (new := "ContinuousAt") (uses := "ContinuousAt, tendsto_def, preimage_id, tendsto_id, preimage_comp, preimage_univ, preimage_inter, mem_preimage, exact, intro, rw")
 :::en
-*Continuity with filters.* `ContinuousAt f x` is `Tendsto f (𝓝 x) (𝓝 (f x))`.
+*Continuity with filters.* `rw [ContinuousAt]` unfolds the definition.
 :::
 
 :::de
-*Stetigkeit mit Filtern.* `ContinuousAt f x` ist `Tendsto f (𝓝 x) (𝓝 (f x))`.
+*Stetigkeit mit Filtern.* `rw [ContinuousAt]` entfaltet die Definition.
 :::
 
 :::solution
 ```
-rfl
-```
-:::
-:::solution
-```
-constructor
-intro h
-exact h
-intro h
-exact h
-```
-:::
-::::
-
-::::leanonly (proof := "(x : ℝ) : ContinuousAt id x") (lemma := "continuousAt_id") (new := "") (uses := "continuousAt_def, preimage_id, tendsto_id, preimage_comp, preimage_univ, preimage_inter, mem_preimage, exact, intro, rw")
-:::en
-*The identity.*
-:::
-
-:::de
-*Die Identität.*
-:::
-
-:::solution
-```
-rw [continuousAt_def]
+rw [ContinuousAt, tendsto_def]
 intro S hS
 exact hS
 ```
 :::
 :::solution
 ```
-rw [continuousAt_def]
+rw [ContinuousAt, tendsto_def]
 intro S hS
 rw [preimage_id]
 exact hS
@@ -130,12 +106,13 @@ exact hS
 :::
 :::solution
 ```
+rw [ContinuousAt]
 exact tendsto_id
 ```
 :::
 ::::
 
-::::leanonly (proof := "{f g : ℝ → ℝ} {x : ℝ} (hg : ContinuousAt g (f x)) (hf : ContinuousAt f x) : ContinuousAt (g ∘ f) x") (lemma := "ContinuousAt.comp") (new := "") (uses := "continuousAt_def, preimage_comp, Tendsto.comp, preimage_id, preimage_univ, preimage_inter, mem_preimage, apply, exact, have, intro, rw")
+::::leanonly (proof := "{f g : ℝ → ℝ} {x : ℝ} (hg : ContinuousAt g (f x)) (hf : ContinuousAt f x) : ContinuousAt (g ∘ f) x") (lemma := "ContinuousAt.comp") (new := "") (uses := "ContinuousAt, tendsto_def, preimage_comp, Tendsto.comp, preimage_id, preimage_univ, preimage_inter, mem_preimage, apply, exact, have, intro, rw")
 :::en
 *The composition, with filters.*
 :::
@@ -146,7 +123,7 @@ exact tendsto_id
 
 :::solution
 ```
-rw [continuousAt_def] at *
+rw [ContinuousAt, tendsto_def] at *
 intro S hS
 have h1 := hg S hS
 exact hf (g ⁻¹' S) h1
@@ -154,7 +131,7 @@ exact hf (g ⁻¹' S) h1
 :::
 :::solution
 ```
-rw [continuousAt_def] at *
+rw [ContinuousAt, tendsto_def] at *
 intro S hS
 rw [preimage_comp]
 apply hf
@@ -163,6 +140,7 @@ exact hg S hS
 :::
 :::solution
 ```
+rw [ContinuousAt] at *
 exact Tendsto.comp hg hf
 ```
 :::
@@ -191,7 +169,7 @@ exact ⟨ε, hε, Subset.refl _⟩
 :::
 ::::
 
-::::leanonly (proof := "(f : ℝ → ℝ) (x : ℝ) : ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε") (lemma := "continuousAt_iff_eps_delta") (new := "") (uses := "continuousAt_def, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, mem_preimage, ContinuousAt.comp, preimage_comp, preimage_id, preimage_univ, apply, constructor, exact, have, intro, obtain, rw, use")
+::::leanonly (proof := "(f : ℝ → ℝ) (x : ℝ) : ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε") (lemma := "continuousAt_iff_eps_delta") (new := "") (uses := "ContinuousAt, tendsto_def, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, mem_preimage, ContinuousAt.comp, preimage_comp, preimage_id, preimage_univ, apply, constructor, exact, have, intro, obtain, rw, use")
 :::en
 *ε and δ, from the filters.*
 :::
@@ -204,7 +182,7 @@ exact ⟨ε, hε, Subset.refl _⟩
 ```
 constructor
 intro h ε hε
-rw [continuousAt_def] at h
+rw [ContinuousAt, tendsto_def] at h
 have h1 := h _ (Metric.ball_mem_nhds (f x) hε)
 rw [Metric.mem_nhds_iff] at h1
 obtain ⟨δ, hδ, h2⟩ := h1
@@ -214,7 +192,7 @@ exact hδ
 intro y hy
 exact h2 hy
 intro h
-rw [continuousAt_def]
+rw [ContinuousAt, tendsto_def]
 intro A hA
 rw [Metric.mem_nhds_iff] at hA ⊢
 obtain ⟨ε, hε, hA2⟩ := hA
@@ -231,7 +209,7 @@ exact h2 y hy
 ```
 constructor
 intro h ε hε
-rw [continuousAt_def] at h
+rw [ContinuousAt, tendsto_def] at h
 have h1 := h _ (Metric.ball_mem_nhds (f x) hε)
 rw [Metric.mem_nhds_iff] at h1
 obtain ⟨δ, hδ, h2⟩ := h1
@@ -244,7 +222,7 @@ have h3 := h2 hy
 rw [mem_preimage, Metric.mem_ball] at h3
 exact h3
 intro h
-rw [continuousAt_def]
+rw [ContinuousAt, tendsto_def]
 intro A hA
 rw [Metric.mem_nhds_iff] at hA ⊢
 obtain ⟨ε, hε, hA2⟩ := hA
@@ -262,7 +240,7 @@ exact h2 y hy
 :::
 ::::
 
-::::leanonly (proof := "(f g : ℝ → ℝ) (x : ℝ) (hf : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε) (hg : ∀ ε > 0, ∃ δ > 0, ∀ z, dist z (f x) < δ → dist (g z) (g (f x)) < ε) : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist ((g ∘ f) y) ((g ∘ f) x) < ε") (new := "") (uses := "continuousAt_iff_eps_delta, ContinuousAt.comp, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, continuousAt_def, apply, exact, rw")
+::::leanonly (proof := "(f g : ℝ → ℝ) (x : ℝ) (hf : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε) (hg : ∀ ε > 0, ∃ δ > 0, ∀ z, dist z (f x) < δ → dist (g z) (g (f x)) < ε) : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist ((g ∘ f) y) ((g ∘ f) x) < ε") (new := "") (uses := "continuousAt_iff_eps_delta, ContinuousAt.comp, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, ContinuousAt, apply, exact, rw")
 :::en
 *The first level once more.*
 :::
@@ -310,7 +288,7 @@ exact ContinuousAt.comp hg hf
 :::
 ::::
 
-::::leanonly (proof := ": Continuous (id : ℝ → ℝ)") (lemma := "continuous_id") (new := "continuous_iff_continuousAt") (uses := "continuous_iff_continuousAt, continuousAt_id, continuousAt_def, continuousAt_iff_eps_delta, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, exact, intro, rw")
+::::leanonly (proof := ": Continuous (id : ℝ → ℝ)") (lemma := "continuous_id") (new := "continuous_iff_continuousAt") (uses := "continuous_iff_continuousAt, continuousAt_id, ContinuousAt, tendsto_def, continuousAt_iff_eps_delta, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, exact, intro, rw")
 :::en
 *The identity, continuous everywhere.*
 :::
@@ -330,14 +308,14 @@ exact continuousAt_id
 ```
 rw [continuous_iff_continuousAt]
 intro x
-rw [continuousAt_def]
+rw [ContinuousAt, tendsto_def]
 intro S hS
 exact hS
 ```
 :::
 ::::
 
-::::leanonly (proof := "(f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (g ∘ f)") (lemma := "Continuous.comp") (new := "") (uses := "continuous_iff_continuousAt, ContinuousAt.comp, continuous_id, continuousAt_iff_eps_delta, Metric.mem_nhds_iff, Metric.mem_ball, apply, exact, have, intro, rw")
+::::leanonly (proof := "(f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (g ∘ f)") (lemma := "Continuous.comp") (new := "") (uses := "continuous_iff_continuousAt, ContinuousAt.comp, ContinuousAt, Tendsto.comp, continuous_id, continuousAt_iff_eps_delta, Metric.mem_nhds_iff, Metric.mem_ball, apply, exact, have, intro, rw")
 :::en
 *Boss: continuous maps compose.*
 :::
@@ -362,6 +340,16 @@ intro x
 apply ContinuousAt.comp
 exact hg (f x)
 exact hf x
+```
+:::
+:::solution
+```
+rw [continuous_iff_continuousAt] at *
+intro x
+rw [ContinuousAt]
+have h1 := hg (f x)
+have h2 := hf x
+exact Tendsto.comp h1 h2
 ```
 :::
 ::::

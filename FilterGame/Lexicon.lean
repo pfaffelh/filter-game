@@ -878,6 +878,7 @@ Zuerst die Verkettung wie üblich, mit `ε` und `δ`; dann mit Filtern; dann zei
 :::
 
 ```
+-- rw [ContinuousAt] unfolds it
 ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))
 -- in ℝ (given): the neighbourhoods are the sets with a ball
 Metric.mem_nhds_iff : s ∈ 𝓝 x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
@@ -894,75 +895,67 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 :::
 
 :::en
-*Level 2.* *Continuity with filters.* `ContinuousAt f x` is `Tendsto f (𝓝 x) (𝓝 (f x))`.
+*Level 2.* *Continuity with filters.* `rw [ContinuousAt]` unfolds the definition.
 :::
 
 :::de
-*Level 2.* *Stetigkeit mit Filtern.* `ContinuousAt f x` ist `Tendsto f (𝓝 x) (𝓝 (f x))`.
+*Level 2.* *Stetigkeit mit Filtern.* `rw [ContinuousAt]` entfaltet die Definition.
 :::
 
 :::en
-*Level 3.* *The identity.*
+*Level 3.* *The composition, with filters.*
 :::
 
 :::de
-*Level 3.* *Die Identität.*
+*Level 3.* *Die Verkettung, mit Filtern.*
 :::
 
 :::en
-*Level 4.* *The composition, with filters.*
+*Level 4.* *A ball is a neighbourhood.* In `ℝ` the neighbourhoods of `x` are the sets that contain a ball around `x`.
 :::
 
 :::de
-*Level 4.* *Die Verkettung, mit Filtern.*
+*Level 4.* *Eine Kugel ist eine Umgebung.* In `ℝ` sind die Umgebungen von `x` die Mengen, die eine Kugel um `x` enthalten.
 :::
 
 :::en
-*Level 5.* *A ball is a neighbourhood.* In `ℝ` the neighbourhoods of `x` are the sets that contain a ball around `x`.
+*Level 5.* *ε and δ, from the filters.*
 :::
 
 :::de
-*Level 5.* *Eine Kugel ist eine Umgebung.* In `ℝ` sind die Umgebungen von `x` die Mengen, die eine Kugel um `x` enthalten.
+*Level 5.* *ε und δ, aus den Filtern.*
 :::
 
 :::en
-*Level 6.* *ε and δ, from the filters.*
+*Level 6.* *The first level once more.*
 :::
 
 :::de
-*Level 6.* *ε und δ, aus den Filtern.*
+*Level 6.* *Das erste Level noch einmal.*
 :::
 
 :::en
-*Level 7.* *The first level once more.*
+*Level 7.* *Three maps.* With `ε` and `δ`: three of them.
 :::
 
 :::de
-*Level 7.* *Das erste Level noch einmal.*
+*Level 7.* *Drei Abbildungen.* Mit `ε` und `δ`: drei davon.
 :::
 
 :::en
-*Level 8.* *Three maps.* With `ε` and `δ`: three of them.
+*Level 8.* *The identity, continuous everywhere.*
 :::
 
 :::de
-*Level 8.* *Drei Abbildungen.* Mit `ε` und `δ`: drei davon.
+*Level 8.* *Die Identität, überall stetig.*
 :::
 
 :::en
-*Level 9.* *The identity, continuous everywhere.*
+*Level 9.* *Boss: continuous maps compose.*
 :::
 
 :::de
-*Level 9.* *Die Identität, überall stetig.*
-:::
-
-:::en
-*Level 10.* *Boss: continuous maps compose.*
-:::
-
-:::de
-*Level 10.* *Boss: Verkettung stetiger Abbildungen.*
+*Level 9.* *Boss: Verkettung stetiger Abbildungen.*
 :::
 
 :::en
