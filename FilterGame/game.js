@@ -2528,6 +2528,8 @@
       en: 'For a goal ∃ a, P a: use a names the a, and leaves P a.',
       de: 'Für ein Ziel ∃ a, P a: use a nennt das a und lässt P a übrig.' },
     { name: 'omega', kind: 'tactic', insert: 'omega', sig: 'omega', en: 'Closes goals of linear arithmetic on ℕ and ℤ (+, * by a number, %, /), also from such assumptions: n + 3 > n, (2 * n) % 2 = 0.', de: 'Schließt Ziele linearer Arithmetik auf ℕ und ℤ (+, * mit einer Zahl, %, /), auch aus solchen Annahmen: n + 3 > n, (2 * n) % 2 = 0.' },
+    { name: 'Nat.le_refl', kind: 'rule', sig: 'n ≤ n', en: 'Every number is ≤ itself.', de: 'Jede Zahl ist ≤ sich selbst.' },
+    { name: 'Nat.le_succ', kind: 'rule', sig: 'n ≤ n + 1', en: 'n + 1 is at least n.', de: 'n + 1 ist mindestens n.' },
     { name: 'linarith', kind: 'tactic', insert: 'linarith', sig: 'linarith', en: 'Closes a goal <, ≤ or = (or False) that follows from the assumptions by adding them up, with numbers as factors.', de: 'Schließt ein Ziel <, ≤ oder = (oder False), das durch Addieren der Annahmen folgt, mit Zahlen als Faktoren.' },
     { name: 'mem_inter_iff', kind: 'rule', sig: 'x ∈ S ∩ T ↔ x ∈ S ∧ x ∈ T', en: 'In the intersection: in both.', de: 'Im Schnitt: in beiden.' },
     { name: 'univ', kind: 'rule', sig: 'univ = {x | True}', en: 'The set of all elements (rw [univ] unfolds it).', de: 'Die Menge aller Elemente (rw [univ] entfaltet sie).' },

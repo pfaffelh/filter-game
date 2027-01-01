@@ -321,7 +321,7 @@ exact eventually_atTop.mpr h
 :::
 ::::
 
-::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega") (uses := "mem_atTop_sets, mem_ofPred_eq, eventually_iff, eventually_atTop, mem_cofinite, Eventually.and, Eventually.mono, finite_Iio, compl_inter, have, intro, obtain, omega, rw")
+::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega, Nat.le_refl, Nat.le_succ") (uses := "mem_atTop_sets, mem_ofPred_eq, eventually_iff, eventually_atTop, Nat.le_refl, Nat.le_succ, mem_cofinite, Eventually.and, Eventually.mono, finite_Iio, compl_inter, have, intro, obtain, omega, rw")
 :::en
 *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`.
 :::
@@ -349,9 +349,20 @@ have h1 := hN (2 * N + 1)
 omega
 ```
 :::
+:::solution
+```
+intro h
+rw [mem_atTop_sets] at h
+obtain ⟨a, h2⟩ := h
+have h3 := h2 a (Nat.le_refl a)
+have h4 := h2 (a + 1) (Nat.le_succ a)
+rw [mem_ofPred_eq] at h3 h4
+omega
+```
+:::
 ::::
 
-::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, evens_notMem_atTop, Eventually.and, eventually_atTop, Eventually.mono, eventually_iff, exact, intro, rw")
+::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, evens_notMem_atTop, Eventually.and, Nat.le_refl, Nat.le_succ, eventually_atTop, exact, intro, rw")
 :::en
 *Frequently odd.* `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
 :::
@@ -380,7 +391,7 @@ exact not_eventually.mp evens_notMem_atTop
 :::
 ::::
 
-::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, eventually_atTop, Eventually.mono, constructor, intro, omega, rw, use")
+::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), n % 2 = 0") (new := "frequently_atTop") (uses := "frequently_atTop, not_eventually, evens_notMem_atTop, Eventually.and, Nat.le_refl, Nat.le_succ, constructor, intro, omega, rw, use")
 :::en
 *Frequently even.*
 :::
@@ -409,7 +420,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "eventually_atTop, Eventually.and, evens_notMem_atTop, frequently_atTop, not_eventually, Eventually.mono, constructor, exact, filter_upwards, rw")
+::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "eventually_atTop, Eventually.and, evens_notMem_atTop, frequently_atTop, not_eventually, Nat.le_refl, constructor, exact, filter_upwards, rw")
 :::en
 *Boss: once more, without max.* The statement of the first level.
 :::
