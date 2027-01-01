@@ -92,7 +92,7 @@ exact hN n hn
 :::
 ::::
 
-::::leanonly (proof := "(c : ℝ) : Tendsto (fun n : ℕ => c) atTop (𝓝 c)") (lemma := "tendsto_const_nhds") (new := "dist_self") (uses := "Metric.tendsto_atTop, dist_self, Metric.mem_nhds_iff, Metric.mem_ball, Metric.ball_mem_nhds, tendsto_def, exact, intro, rw, use")
+::::leanonly (proof := "(c : ℝ) : Tendsto (fun n : ℕ => c) atTop (𝓝 c)") (lemma := "tendsto_const_nhds") (new := "dist_self") (uses := "Metric.tendsto_atTop, dist_self, tendsto_def, Metric.mem_nhds_iff, mem_atTop_sets, mem_preimage, Metric.mem_ball, mem_cofinite, preimage_comp, preimage_id, preimage_univ, finite_Iio, apply, exact, intro, obtain, rw, use")
 :::en
 *A constant sequence.*
 :::
@@ -108,6 +108,21 @@ intro ε hε
 use 0
 intro n hn
 rw [dist_self]
+exact hε
+```
+:::
+:::solution
+```
+rw [tendsto_def]
+intro s hs
+rw [Metric.mem_nhds_iff] at hs
+obtain ⟨ε, hε, h⟩ := hs
+rw [mem_atTop_sets]
+use 0
+intro n hn
+rw [mem_preimage]
+apply h
+rw [Metric.mem_ball, dist_self]
 exact hε
 ```
 :::
