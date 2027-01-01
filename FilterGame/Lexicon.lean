@@ -396,6 +396,16 @@ nicht.
 :::
 
 :::en
+- Plan: `atTopˢ` becomes a filter. For that you prove its three properties: `univ` (this level), larger
+  sets (the next), intersections (the boss, with the maximum before it).
+:::
+
+:::de
+- Plan: `atTopˢ` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
+  größere Mengen (das nächste), Schnitte (der Boss, davor das Maximum).
+:::
+
+:::en
 *Level 9.* *Large numbers: larger sets.*
 :::
 

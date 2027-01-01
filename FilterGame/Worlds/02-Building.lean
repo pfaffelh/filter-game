@@ -261,7 +261,7 @@ exact hV
 :::
 ::::
 
-::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, inter_mem_cofiniteSets, cofiniteSets_of_superset, compl_inter, Finite.union, exact, intro, rw, use")
+:::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, inter_mem_cofiniteSets, cofiniteSets_of_superset, compl_inter, Finite.union, exact, intro, rw, use")
 :::en
 *Large numbers: everything.* `atTopˢ` too is a set of sets, not yet a filter: here comes the first of
 its three properties. So the rules of a filter, as `univ_mem`, do not hold for it yet.
@@ -272,6 +272,18 @@ its three properties. So the rules of a filter, as `univ_mem`, do not hold for i
 erste ihrer drei Eigenschaften. Die Regeln eines Filters, wie `univ_mem`, gelten für sie also noch
 nicht.
 :::
+
+::::hint (anchor := "statement")
+:::en
+Plan: `atTopˢ` becomes a filter. For that you prove its three properties: `univ` (this level), larger
+sets (the next), intersections (the boss, with the maximum before it).
+:::
+
+:::de
+Plan: `atTopˢ` wird ein Filter. Dafür beweist du seine drei Eigenschaften: `univ` (dieses Level),
+größere Mengen (das nächste), Schnitte (der Boss, davor das Maximum).
+:::
+::::
 
 :::solution
 ```
@@ -296,7 +308,7 @@ intro b hb
 exact mem_univ b
 ```
 :::
-::::
+:::::
 
 ::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hUV : U ⊆ V) : V ∈ atTopˢ") (lemma := "atTopSets_of_superset") (new := "") (uses := "mem_atTopSets, univ_mem_atTopSets, inter_mem_cofiniteSets, compl_inter, Finite.union, apply, exact, intro, obtain, rw, use")
 :::en
