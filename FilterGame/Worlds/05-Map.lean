@@ -32,7 +32,7 @@ ist es Stetigkeit. Ein Begriff für alle Grenzwerte. In Lean:
 mem_mapSets : S ∈ mapˢ F f ↔ f ⁻¹' S ∈ F
 -- then Mathlib's filter map f F, with the same sets
 mem_map     : S ∈ map f F ↔ f ⁻¹' S ∈ F
-Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
+Tendsto f F G = (map f F ≤ G)
 ```
 ::::
 
@@ -249,36 +249,32 @@ rfl
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {f : α → β} : Tendsto f F G ↔ ∀ S ∈ G, f ⁻¹' S ∈ F") (lemma := "tendsto_def") (new := "Tendsto") (uses := "Tendsto, le_def, map_map, map_mono, preimage_comp, mem_map, rfl, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {f : α → β} : Tendsto f F G ↔ ∀ S ∈ G, f ⁻¹' S ∈ F") (lemma := "tendsto_def") (new := "") (uses := "map_map, map_mono, preimage_comp, mem_map, constructor, exact, intro, rfl")
 :::en
-*Tendsto.* `rw [Tendsto]` unfolds `Tendsto f F G = (map f F ≤ G)`.
+*Tendsto.* `Tendsto f F G` is `map f F ≤ G`.
 :::
 
 :::de
-*Tendsto.* `rw [Tendsto]` entfaltet `Tendsto f F G = (map f F ≤ G)`.
+*Tendsto.* `Tendsto f F G` ist `map f F ≤ G`.
 :::
 
 :::solution
 ```
-rw [Tendsto, le_def]
 rfl
 ```
 :::
 :::solution
 ```
-rw [Tendsto]
-rw [le_def]
-rfl
-```
-:::
-:::solution
-```
-rfl
+constructor
+intro h
+exact h
+intro h
+exact h
 ```
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) : Tendsto id F F") (lemma := "tendsto_id") (new := "") (uses := "Tendsto, map_id, tendsto_def, le_def, map_map, preimage_comp, map_mono, mem_map, exact, intro, rw")
+::::leanonly (proof := "{α : Type} (F : Filter α) : Tendsto id F F") (lemma := "tendsto_id") (new := "") (uses := "tendsto_def, preimage_id, preimage_comp, map_map, preimage_univ, preimage_inter, exact, intro, rw")
 :::en
 *The identity.*
 :::
@@ -289,11 +285,6 @@ rfl
 
 :::solution
 ```
-rw [Tendsto, map_id]
-```
-:::
-:::solution
-```
 rw [tendsto_def]
 intro S hS
 exact hS
@@ -301,15 +292,15 @@ exact hS
 :::
 :::solution
 ```
-rw [Tendsto]
-rw [le_def]
+rw [tendsto_def]
 intro S hS
+rw [preimage_id]
 exact hS
 ```
 :::
 ::::
 
-::::leanonly (proof := "(k : ℕ) : Tendsto (fun n : ℕ => n + k) atTop atTop") (lemma := "tendsto_add_atTop_nat") (new := "tendsto_atTop_atTop") (uses := "tendsto_atTop_atTop, tendsto_id, tendsto_def, Tendsto, preimage_comp, intro, omega, rw, use")
+::::leanonly (proof := "(k : ℕ) : Tendsto (fun n : ℕ => n + k) atTop atTop") (lemma := "tendsto_add_atTop_nat") (new := "tendsto_atTop_atTop") (uses := "tendsto_atTop_atTop, tendsto_id, tendsto_def, preimage_comp, map_map, intro, omega, rw, use")
 :::en
 *To infinity.*
 :::
@@ -329,7 +320,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := ": Tendsto (fun n : ℕ => 2 * n) atTop atTop") (new := "") (uses := "tendsto_atTop_atTop, tendsto_add_atTop_nat, tendsto_id, Tendsto, tendsto_def, intro, omega, rw, use")
+::::leanonly (proof := ": Tendsto (fun n : ℕ => 2 * n) atTop atTop") (new := "") (uses := "tendsto_atTop_atTop, tendsto_add_atTop_nat, tendsto_id, tendsto_def, preimage_comp, intro, omega, rw, use")
 :::en
 *Twice as fast.*
 :::
@@ -349,7 +340,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "Tendsto, le_trans, tendsto_def, le_def, tendsto_add_atTop_nat, tendsto_id, le_max_left, le_max_right, apply, exact, intro, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "le_trans, tendsto_def, le_def, tendsto_add_atTop_nat, tendsto_id, le_max_left, le_max_right, apply, exact, have, intro, rw")
 :::en
 *A larger target.*
 :::
@@ -360,7 +351,6 @@ omega
 
 :::solution
 ```
-rw [Tendsto] at *
 exact le_trans h hG
 ```
 :::
@@ -369,19 +359,22 @@ exact le_trans h hG
 rw [tendsto_def] at h ⊢
 rw [le_def] at hG
 intro S hS
-exact h S (hG S hS)
+have h2 := hG S hS
+exact h S h2
 ```
 :::
 :::solution
 ```
-rw [Tendsto] at *
-apply le_trans h
-exact hG
+rw [tendsto_def] at h ⊢
+rw [le_def] at hG
+intro S hS
+apply h S
+exact hG S hS
 ```
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "Tendsto, map_map, le_trans, map_mono, tendsto_def, le_max_left, le_max_right, Tendsto.mono_right, tendsto_add_atTop_nat, apply, exact, intro, rw")
+::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "tendsto_def, preimage_comp, Tendsto.mono_right, tendsto_add_atTop_nat, preimage_id, preimage_univ, apply, exact, have, intro, rw")
 :::en
 *Boss: limits compose* (Formalising Mathematics, lecture 11).
 :::
@@ -392,24 +385,19 @@ exact hG
 
 :::solution
 ```
-rw [Tendsto] at *
-rw [← map_map]
-exact le_trans (map_mono hf) hg
+rw [tendsto_def] at *
+intro S hS
+have h1 := hg S hS
+exact hf (g ⁻¹' S) h1
 ```
 :::
 :::solution
 ```
 rw [tendsto_def] at *
 intro S hS
-exact hf (g ⁻¹' S) (hg S hS)
-```
-:::
-:::solution
-```
-rw [Tendsto] at *
-rw [← map_map]
-apply le_trans (map_mono hf)
-exact hg
+rw [preimage_comp]
+apply hf
+exact hg S hS
 ```
 :::
 ::::

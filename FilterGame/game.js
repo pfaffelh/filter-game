@@ -2598,7 +2598,6 @@
     { name: 'mem_map', kind: 'rule', sig: 'S ∈ map f F ↔ f ⁻¹\' S ∈ F', en: 'The sets of the image filter: their preimage is in F.', de: 'Die Mengen des Bildfilters: Ihr Urbild liegt in F.' },
     { name: 'preimage_id', kind: 'rule', sig: 'id ⁻¹\' S = S', en: 'The preimage under id.', de: 'Das Urbild unter id.' },
     { name: 'preimage_comp', kind: 'rule', sig: '(g ∘ f) ⁻¹\' S = f ⁻¹\' (g ⁻¹\' S)', en: 'The preimage under a composition.', de: 'Das Urbild unter einer Verkettung.' },
-    { name: 'Tendsto', kind: 'rule', sig: 'Tendsto f F G = (map f F ≤ G)', en: 'f maps F into G (rw [Tendsto] unfolds it).', de: 'f bildet F in G ab (rw [Tendsto] entfaltet es).' },
     { name: 'tendsto_atTop_atTop', kind: 'rule', sig: 'Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a → b ≤ f a', en: 'f tends to infinity: above every b from some i on.', de: 'f geht gegen unendlich: über jedem b ab einem i.' },
     { name: 'ContinuousAt', kind: 'rule', sig: 'ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))', en: 'Continuity at x (rw [ContinuousAt] unfolds it).', de: 'Stetigkeit in x (rw [ContinuousAt] entfaltet sie).' },
     { name: 'continuousAt_iff_eps_delta', kind: 'rule', sig: 'ContinuousAt f x ↔ ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε', en: 'Continuity at x is the ε-δ statement.', de: 'Stetigkeit in x ist die ε-δ-Aussage.' },

@@ -206,7 +206,7 @@ exact Tendsto.add_const (-c) hu
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a c : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => c * u n) atTop (𝓝 (c * a))") (lemma := "Tendsto.const_mul") (new := "") (uses := "Tendsto, Tendsto.prodMk_nhds, tendsto_const_nhds, Tendsto.comp, tendsto_mul, Tendsto.mul, Tendsto.sub_const, Tendsto.sub, sub_eq_add_neg, Tendsto.add_const, exact, have")
+::::leanonly (proof := "(u : ℕ → ℝ) (a c : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => c * u n) atTop (𝓝 (c * a))") (lemma := "Tendsto.const_mul") (new := "") (uses := "Tendsto.prodMk_nhds, tendsto_const_nhds, Tendsto.comp, tendsto_mul, Tendsto.mul, Tendsto.sub_const, Tendsto.sub, sub_eq_add_neg, Tendsto.add_const, exact, have")
 :::en
 *Times a constant,* as the product in *Limits in ℝ*: `(c, u n)` converges to `(c, a)`, and `*` is continuous.
 :::

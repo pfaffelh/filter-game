@@ -734,7 +734,7 @@ ist es Stetigkeit. Ein Begriff für alle Grenzwerte. In Lean:
 mem_mapSets : S ∈ mapˢ F f ↔ f ⁻¹' S ∈ F
 -- then Mathlib's filter map f F, with the same sets
 mem_map     : S ∈ map f F ↔ f ⁻¹' S ∈ F
-Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
+Tendsto f F G = (map f F ≤ G)
 ```
 
 :::en
@@ -794,11 +794,11 @@ Tendsto f F G = (map f F ≤ G)          -- rw [Tendsto] unfolds it
 :::
 
 :::en
-*Level 8.* *Tendsto.* `rw [Tendsto]` unfolds `Tendsto f F G = (map f F ≤ G)`.
+*Level 8.* *Tendsto.* `Tendsto f F G` is `map f F ≤ G`.
 :::
 
 :::de
-*Level 8.* *Tendsto.* `rw [Tendsto]` entfaltet `Tendsto f F G = (map f F ≤ G)`.
+*Level 8.* *Tendsto.* `Tendsto f F G` ist `map f F ≤ G`.
 :::
 
 :::en
