@@ -136,7 +136,7 @@ exact hV
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (X : Set α) : Filter α") (new := "principalSets") (uses := "univ_mem_principalSets, principalSets_of_superset, inter_mem_principalSets, principalSets, mem_principalSets, Subset.antisymm, subset_univ, subset_inter, exact")
+::::leanonly (proof := "{α : Type} (X : Set α) : Filter α") (new := "principalSets") (uses := "univ_mem_principalSets, principalSets_of_superset, inter_mem_principalSets, principalSets, mem_principalSets, Subset.antisymm, subset_univ, subset_inter, constructor, exact")
 :::en
 *A filter.* A filter is its sets and the three proofs: `⟨sets, univ_sets, sets_of_superset, inter_sets⟩`.
 Mathlib calls this one `𝓟 X`.
@@ -156,6 +156,14 @@ exact ⟨𝓟ˢ X, univ_mem_principalSets X, principalSets_of_superset, inter_me
 :::solution
 ```
 exact ⟨principalSets X, univ_mem_principalSets X, principalSets_of_superset, inter_mem_principalSets⟩
+```
+:::
+:::solution
+```
+constructor
+exact univ_mem_principalSets X
+exact principalSets_of_superset
+exact inter_mem_principalSets
 ```
 :::
 ::::
