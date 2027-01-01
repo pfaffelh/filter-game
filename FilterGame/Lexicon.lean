@@ -968,12 +968,12 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 
 :::en
 A sequence `u : ℕ → ℝ` converges to `a` when `Tendsto u atTop (𝓝 a)`. The usual proofs of limit
-theorems juggle `ε`, `N` and `max`; with filters they are compositions. In Lean:
+theorems juggle `ε`, `N` and `max`; with filters they are compositions. First you show that the filter statement is the one with `ε` and `N`:
 :::
 
 :::de
 Eine Folge `u : ℕ → ℝ` konvergiert gegen `a`, wenn `Tendsto u atTop (𝓝 a)`. Die üblichen Beweise der
-Grenzwertsätze jonglieren mit `ε`, `N` und `max`; mit Filtern sind es Verkettungen. In Lean:
+Grenzwertsätze jonglieren mit `ε`, `N` und `max`; mit Filtern sind es Verkettungen. Zuerst zeigst du, dass die Aussage mit Filtern die mit `ε` und `N` ist:
 :::
 
 ```
@@ -982,91 +982,99 @@ Metric.tendsto_atTop :
 ```
 
 :::en
-*Level 1.* *A constant sequence.*
+*Level 1.* *ε and N, from the filters.* As `continuousAt_iff_eps_delta` in Continuity, now with `atTop` in place of `𝓝 x`.
 :::
 
 :::de
-*Level 1.* *Eine konstante Folge.*
+*Level 1.* *ε und N, aus den Filtern.* Wie `continuousAt_iff_eps_delta` in „Stetigkeit“, jetzt mit `atTop` statt `𝓝 x`.
 :::
 
 :::en
-*Level 2.* *The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`.
+*Level 2.* *A constant sequence.*
 :::
 
 :::de
-*Level 2.* *Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`.
+*Level 2.* *Eine konstante Folge.*
 :::
 
 :::en
-*Level 3.* *Equal from some N on: the usual way.*
+*Level 3.* *The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`.
 :::
 
 :::de
-*Level 3.* *Gleich ab einem N: wie üblich.*
+*Level 3.* *Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`.
 :::
 
 :::en
-*Level 4.* *The same with filters,* for all filters.
+*Level 4.* *Equal from some N on: the usual way.*
 :::
 
 :::de
-*Level 4.* *Dasselbe mit Filtern,* für alle Filter.
+*Level 4.* *Gleich ab einem N: wie üblich.*
 :::
 
 :::en
-*Level 5.* *Equal from some N on, once more.*
+*Level 5.* *The same with filters,* for all filters.
 :::
 
 :::de
-*Level 5.* *Gleich ab einem N, noch einmal.*
+*Level 5.* *Dasselbe mit Filtern,* für alle Filter.
 :::
 
 :::en
-*Level 6.* *Shifted by one:* `u` after `n ↦ n + 1`.
+*Level 6.* *Equal from some N on, once more.*
 :::
 
 :::de
-*Level 6.* *Um eins verschoben:* `u` nach `n ↦ n + 1`.
+*Level 6.* *Gleich ab einem N, noch einmal.*
 :::
 
 :::en
-*Level 7.* *Subsequences.*
+*Level 7.* *Shifted by one:* `u` after `n ↦ n + 1`.
 :::
 
 :::de
-*Level 7.* *Teilfolgen.*
+*Level 7.* *Um eins verschoben:* `u` nach `n ↦ n + 1`.
 :::
 
 :::en
-*Level 8.* *The sum, the usual way:* with `ε / 2` and `max`.
+*Level 8.* *Subsequences.*
 :::
 
 :::de
-*Level 8.* *Die Summe, wie üblich:* mit `ε / 2` und `max`.
+*Level 8.* *Teilfolgen.*
 :::
 
 :::en
-*Level 9.* *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
+*Level 9.* *The sum, the usual way:* with `ε / 2` and `max`.
 :::
 
 :::de
-*Level 9.* *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
+*Level 9.* *Die Summe, wie üblich:* mit `ε / 2` und `max`.
 :::
 
 :::en
-*Level 10.* *The product.*
+*Level 10.* *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
 :::
 
 :::de
-*Level 10.* *Das Produkt.*
+*Level 10.* *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
 :::
 
 :::en
-*Level 11.* *Boss: a product with a subsequence.*
+*Level 11.* *The product.*
 :::
 
 :::de
-*Level 11.* *Boss: ein Produkt mit einer Teilfolge.*
+*Level 11.* *Das Produkt.*
+:::
+
+:::en
+*Level 12.* *Boss: a product with a subsequence.*
+:::
+
+:::de
+*Level 12.* *Boss: ein Produkt mit einer Teilfolge.*
 :::
 
 :::en

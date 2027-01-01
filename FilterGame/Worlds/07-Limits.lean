@@ -15,12 +15,12 @@ file := "Limits"
 ::::hint (anchor := "intro")
 :::en
 A sequence `u : ℕ → ℝ` converges to `a` when `Tendsto u atTop (𝓝 a)`. The usual proofs of limit
-theorems juggle `ε`, `N` and `max`; with filters they are compositions. In Lean:
+theorems juggle `ε`, `N` and `max`; with filters they are compositions. First you show that the filter statement is the one with `ε` and `N`:
 :::
 
 :::de
 Eine Folge `u : ℕ → ℝ` konvergiert gegen `a`, wenn `Tendsto u atTop (𝓝 a)`. Die üblichen Beweise der
-Grenzwertsätze jonglieren mit `ε`, `N` und `max`; mit Filtern sind es Verkettungen. In Lean:
+Grenzwertsätze jonglieren mit `ε`, `N` und `max`; mit Filtern sind es Verkettungen. Zuerst zeigst du, dass die Aussage mit Filtern die mit `ε` und `N` ist:
 :::
 
 ```
@@ -29,7 +29,70 @@ Metric.tendsto_atTop :
 ```
 ::::
 
-::::leanonly (proof := "(c : ℝ) : Tendsto (fun n : ℕ => c) atTop (𝓝 c)") (lemma := "tendsto_const_nhds") (new := "Metric.tendsto_atTop, dist_self") (uses := "Metric.tendsto_atTop, dist_self, exact, intro, rw, use")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) : Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε") (lemma := "Metric.tendsto_atTop") (new := "") (uses := "tendsto_def, Metric.ball_mem_nhds, mem_atTop_sets, Metric.mem_nhds_iff, mem_preimage, Metric.mem_ball, mem_cofinite, preimage_comp, preimage_id, preimage_univ, finite_Iio, apply, constructor, exact, have, intro, obtain, rw, use")
+:::en
+*ε and N, from the filters.* As `continuousAt_iff_eps_delta` in Continuity, now with `atTop` in place of `𝓝 x`.
+:::
+
+:::de
+*ε und N, aus den Filtern.* Wie `continuousAt_iff_eps_delta` in „Stetigkeit“, jetzt mit `atTop` statt `𝓝 x`.
+:::
+
+:::solution
+```
+constructor
+intro h ε hε
+rw [tendsto_def] at h
+have h1 := h _ (Metric.ball_mem_nhds a hε)
+rw [mem_atTop_sets] at h1
+obtain ⟨N, hN⟩ := h1
+use N
+intro n hn
+exact hN n hn
+intro h
+rw [tendsto_def]
+intro S hS
+rw [Metric.mem_nhds_iff] at hS
+rw [mem_atTop_sets]
+obtain ⟨ε, hε, hS2⟩ := hS
+obtain ⟨N, hN⟩ := h ε hε
+use N
+intro n hn
+apply hS2
+exact hN n hn
+```
+:::
+:::solution
+```
+constructor
+intro h ε hε
+rw [tendsto_def] at h
+have h1 := h _ (Metric.ball_mem_nhds a hε)
+rw [mem_atTop_sets] at h1
+obtain ⟨N, hN⟩ := h1
+use N
+intro n hn
+have h2 := hN n hn
+rw [mem_preimage, Metric.mem_ball] at h2
+exact h2
+intro h
+rw [tendsto_def]
+intro S hS
+rw [Metric.mem_nhds_iff] at hS
+rw [mem_atTop_sets]
+obtain ⟨ε, hε, hS2⟩ := hS
+obtain ⟨N, hN⟩ := h ε hε
+use N
+intro n hn
+rw [mem_preimage]
+apply hS2
+rw [Metric.mem_ball]
+exact hN n hn
+```
+:::
+::::
+
+::::leanonly (proof := "(c : ℝ) : Tendsto (fun n : ℕ => c) atTop (𝓝 c)") (lemma := "tendsto_const_nhds") (new := "dist_self") (uses := "Metric.tendsto_atTop, dist_self, Metric.mem_nhds_iff, Metric.mem_ball, Metric.ball_mem_nhds, tendsto_def, exact, intro, rw, use")
 :::en
 *A constant sequence.*
 :::
@@ -50,7 +113,7 @@ exact hε
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) ↔ Tendsto u atTop (𝓝 a)") (new := "Real.dist_eq, simp") (uses := "Metric.tendsto_atTop, Real.dist_eq, tendsto_const_nhds, dist_self, constructor, exact, intro, rfl, rw, simp")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) ↔ Tendsto u atTop (𝓝 a)") (new := "Real.dist_eq, simp") (uses := "Metric.tendsto_atTop, Real.dist_eq, tendsto_const_nhds, dist_self, Metric.mem_nhds_iff, Metric.mem_ball, constructor, exact, intro, rfl, rw, simp")
 :::en
 *The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`.
 :::
@@ -83,7 +146,7 @@ exact h ε hε
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a : ℝ) (h : ∃ N, ∀ n ≥ N, u n = v n) (hu : Tendsto u atTop (𝓝 a)) : Tendsto v atTop (𝓝 a)") (new := "") (uses := "Metric.tendsto_atTop, le_trans, le_max_left, le_max_right, tendsto_const_nhds, Real.dist_eq, dist_self, exact, have, intro, obtain, rw, use")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a : ℝ) (h : ∃ N, ∀ n ≥ N, u n = v n) (hu : Tendsto u atTop (𝓝 a)) : Tendsto v atTop (𝓝 a)") (new := "") (uses := "Metric.tendsto_atTop, le_trans, le_max_left, le_max_right, tendsto_const_nhds, Real.dist_eq, dist_self, Metric.mem_nhds_iff, exact, have, intro, obtain, rw, use")
 :::en
 *Equal from some N on: the usual way.*
 :::
@@ -123,7 +186,7 @@ exact h3
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {u v : α → β} (h : ∀ᶠ n in F, u n = v n) (hu : Tendsto u F G) : Tendsto v F G") (lemma := "Tendsto.congr'") (new := "") (uses := "tendsto_def, mem_preimage, Eventually.and, Eventually.mono, tendsto_const_nhds, preimage_comp, preimage_id, preimage_univ, apply, exact, filter_upwards, have, intro, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {u v : α → β} (h : ∀ᶠ n in F, u n = v n) (hu : Tendsto u F G) : Tendsto v F G") (lemma := "Tendsto.congr'") (new := "") (uses := "tendsto_def, mem_preimage, Eventually.and, Eventually.mono, tendsto_const_nhds, Metric.tendsto_atTop, preimage_comp, preimage_id, apply, exact, filter_upwards, have, intro, rw")
 :::en
 *The same with filters,* for all filters.
 :::
@@ -164,7 +227,7 @@ exact hn.1
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a : ℝ) (h : ∃ N, ∀ n ≥ N, u n = v n) (hu : Tendsto u atTop (𝓝 a)) : Tendsto v atTop (𝓝 a)") (new := "") (uses := "eventually_atTop, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, preimage_id, apply, exact, rw")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a : ℝ) (h : ∃ N, ∀ n ≥ N, u n = v n) (hu : Tendsto u atTop (𝓝 a)) : Tendsto v atTop (𝓝 a)") (new := "") (uses := "eventually_atTop, Tendsto.congr', tendsto_const_nhds, Metric.tendsto_atTop, tendsto_def, preimage_comp, apply, exact, rw")
 :::en
 *Equal from some N on, once more.*
 :::
@@ -193,7 +256,7 @@ exact hu
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u (n + 1)) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, tendsto_add_atTop_nat, Tendsto.congr', tendsto_const_nhds, tendsto_def, preimage_comp, apply, exact")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (fun n => u (n + 1)) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, tendsto_add_atTop_nat, Tendsto.congr', tendsto_const_nhds, Metric.tendsto_atTop, tendsto_def, apply, exact")
 :::en
 *Shifted by one:* `u` after `n ↦ n + 1`.
 :::
@@ -220,7 +283,7 @@ exact tendsto_add_atTop_nat 1
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, tendsto_add_atTop_nat, tendsto_def, apply, exact, have")
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, Metric.tendsto_atTop, tendsto_add_atTop_nat, apply, exact, have")
 :::en
 *Subsequences.*
 :::
@@ -248,7 +311,7 @@ exact Tendsto.comp hu h
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, Tendsto.congr', tendsto_const_nhds, StrictMono.tendsto_atTop, Tendsto.comp, constructor, have, intro, linarith, obtain, rw, use")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, Tendsto.congr', tendsto_const_nhds, StrictMono.tendsto_atTop, Metric.tendsto_atTop, constructor, have, intro, linarith, obtain, rw, use")
 :::en
 *The sum, the usual way:* with `ε / 2` and `max`.
 :::
