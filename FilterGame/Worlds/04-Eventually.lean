@@ -428,11 +428,11 @@ omega
 
 ::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "eventually_atTop, Eventually.and, evens_notMem_atTop, frequently_atTop, not_eventually, Nat.le_refl, constructor, exact, filter_upwards, rw")
 :::en
-*Boss: once more, without max.* The statement of the first level.
+*Boss: once more, without max.*
 :::
 
 :::de
-*Boss: noch einmal, ohne max.* Die Aussage des ersten Levels.
+*Boss: noch einmal, ohne max.*
 :::
 
 :::solution

@@ -700,11 +700,11 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 13.* *Boss: once more, without max.* The statement of the first level.
+*Level 13.* *Boss: once more, without max.*
 :::
 
 :::de
-*Level 13.* *Boss: noch einmal, ohne max.* Die Aussage des ersten Levels.
+*Level 13.* *Boss: noch einmal, ohne max.*
 :::
 
 :::en
