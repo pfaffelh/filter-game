@@ -362,7 +362,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, evens_notMem_atTop, Eventually.and, Nat.le_refl, Nat.le_succ, eventually_atTop, exact, intro, rw")
+::::leanonly (proof := ": ∃ᶠ n in (atTop : Filter ℕ), ¬ (n % 2 = 0)") (new := "not_eventually") (uses := "not_eventually, eventually_iff, evens_notMem_atTop, Eventually.and, Nat.le_refl, Nat.le_succ, eventually_atTop, exact, intro, rw")
 :::en
 *Frequently odd.* `∀ᶠ n in atTop, n % 2 = 0` says `{n | n % 2 = 0} ∈ atTop`.
 :::
@@ -371,6 +371,12 @@ omega
 *Häufig ungerade.* `∀ᶠ n in atTop, n % 2 = 0` sagt `{n | n % 2 = 0} ∈ atTop`.
 :::
 
+:::solution
+```
+rw [← not_eventually, eventually_iff]
+exact evens_notMem_atTop
+```
+:::
 :::solution
 ```
 rw [← not_eventually]
