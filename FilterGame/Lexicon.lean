@@ -971,17 +971,32 @@ Metric.tendsto_atTop :
 :::
 
 :::en
-The limit theorems of analysis, with filters. One new rule: a limit in `ℝ` is two statements about
-`∀ᶠ`. So bounds, squeezing and uniqueness become questions about `∀ᶠ`, and `filter_upwards` does what
-`max` does in an `ε`-`N` proof. The rules for `-` and `c *` follow from the continuity of the operation,
-as `Tendsto.add`. In Lean:
+The limit theorems of analysis, with filters. One new rule, `tendsto_order` below: in `ℝ`, `f` tends
+to `a` along `F` exactly when two statements about `∀ᶠ` hold. First, for every `a' < a`, eventually
+`a' < f x`. Second, for every `a' > a`, eventually `f x < a'`. With `a' = a - ε` and `a' = a + ε` this is
+the `ε`-definition. So bounds, squeezing and uniqueness become questions about `∀ᶠ`.
+
+To use two such statements at once, take `filter_upwards` from the world Eventually: with
+`h1 : ∀ᶠ x in F, P x` and `h2 : ∀ᶠ x in F, Q x`, the line `filter_upwards [h1, h2] with x hx1 hx2` turns
+the goal `∀ᶠ x in F, R x` into the goal `R x` for a point `x` with `hx1 : P x` and `hx2 : Q x`. It does
+what `max N₁ N₂` does in an `ε`-`N` proof.
+
+The rules for `-` and `c *` follow from the continuity of the operation, as `Tendsto.add`. In Lean:
 :::
 
 :::de
-Die Grenzwertsätze der Analysis, mit Filtern. Eine neue Regel: Ein Grenzwert in `ℝ` sind zwei Aussagen
-über `∀ᶠ`. So werden Schranken, Einschließung und Eindeutigkeit zu Fragen über `∀ᶠ`, und
-`filter_upwards` tut, was in einem `ε`-`N`-Beweis `max` tut. Die Regeln für `-` und `c *` folgen aus der
-Stetigkeit der Operation, wie `Tendsto.add`. In Lean:
+Die Grenzwertsätze der Analysis, mit Filtern. Eine neue Regel, `tendsto_order` unten: In `ℝ` strebt
+`f` entlang `F` genau dann gegen `a`, wenn zwei Aussagen über `∀ᶠ` gelten. Erstens: Für jedes `a' < a` gilt
+schließlich `a' < f x`. Zweitens: Für jedes `a' > a` gilt schließlich `f x < a'`. Mit `a' = a - ε` und
+`a' = a + ε` ist das die `ε`-Definition. So werden Schranken, Einschließung und Eindeutigkeit zu Fragen
+über `∀ᶠ`.
+
+Um zwei solche Aussagen zugleich zu nutzen, nimm `filter_upwards` aus der Welt Schließlich: Mit
+`h1 : ∀ᶠ x in F, P x` und `h2 : ∀ᶠ x in F, Q x` macht die Zeile `filter_upwards [h1, h2] with x hx1 hx2`
+aus dem Ziel `∀ᶠ x in F, R x` das Ziel `R x` für einen Punkt `x` mit `hx1 : P x` und `hx2 : Q x`. Sie tut,
+was in einem `ε`-`N`-Beweis `max N₁ N₂` tut.
+
+Die Regeln für `-` und `c *` folgen aus der Stetigkeit der Operation, wie `Tendsto.add`. In Lean:
 :::
 
 ```
