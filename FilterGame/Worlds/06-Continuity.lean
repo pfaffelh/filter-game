@@ -265,11 +265,11 @@ exact hf
 
 ::::leanonly (proof := "(f : ℝ → ℝ) (u : ℕ → ℝ) (a : ℝ) (hf : ∀ ε > 0, ∃ δ > 0, ∀ y, dist y a < δ → dist (f y) (f a) < ε) (hu : Tendsto u atTop (𝓝 a)) : Tendsto (f ∘ u) atTop (𝓝 (f a))") (new := "") (uses := "continuousAt_iff_eps_delta, ContinuousAt, Tendsto.comp, tendsto_def, Metric.ball_mem_nhds, Metric.mem_nhds_iff, Metric.mem_ball, ContinuousAt.comp, apply, exact, have, intro, rw")
 :::en
-*Boss: continuous along sequences.* `f` is continuous at `a`, with `ε` and `δ`; `u n` converges to `a`.
+*Boss: continuous along sequences.*
 :::
 
 :::de
-*Boss: stetig entlang Folgen.* `f` ist stetig in `a`, mit `ε` und `δ`; `u n` konvergiert gegen `a`.
+*Boss: stetig entlang Folgen.*
 :::
 
 :::solution

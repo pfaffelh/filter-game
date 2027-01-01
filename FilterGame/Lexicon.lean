@@ -934,11 +934,11 @@ Metric.mem_ball     : y ∈ Metric.ball x ε ↔ dist y x < ε
 :::
 
 :::en
-*Level 7.* *Boss: continuous along sequences.* `f` is continuous at `a`, with `ε` and `δ`; `u n` converges to `a`.
+*Level 7.* *Boss: continuous along sequences.*
 :::
 
 :::de
-*Level 7.* *Boss: stetig entlang Folgen.* `f` ist stetig in `a`, mit `ε` und `δ`; `u n` konvergiert gegen `a`.
+*Level 7.* *Boss: stetig entlang Folgen.*
 :::
 
 :::en
