@@ -981,83 +981,75 @@ Metric.tendsto_atTop :
 :::
 
 :::en
-*Level 3.* *The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`.
+*Level 3.* *Equal from some N on: the usual way.*
 :::
 
 :::de
-*Level 3.* *Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`.
+*Level 3.* *Gleich ab einem N: wie üblich.*
 :::
 
 :::en
-*Level 4.* *Equal from some N on: the usual way.*
+*Level 4.* *The same with filters,* for all filters.
 :::
 
 :::de
-*Level 4.* *Gleich ab einem N: wie üblich.*
+*Level 4.* *Dasselbe mit Filtern,* für alle Filter.
 :::
 
 :::en
-*Level 5.* *The same with filters,* for all filters.
+*Level 5.* *Equal from some N on, once more.*
 :::
 
 :::de
-*Level 5.* *Dasselbe mit Filtern,* für alle Filter.
+*Level 5.* *Gleich ab einem N, noch einmal.*
 :::
 
 :::en
-*Level 6.* *Equal from some N on, once more.*
+*Level 6.* *Shifted by one:* `u` after `n ↦ n + 1`.
 :::
 
 :::de
-*Level 6.* *Gleich ab einem N, noch einmal.*
+*Level 6.* *Um eins verschoben:* `u` nach `n ↦ n + 1`.
 :::
 
 :::en
-*Level 7.* *Shifted by one:* `u` after `n ↦ n + 1`.
+*Level 7.* *Subsequences.*
 :::
 
 :::de
-*Level 7.* *Um eins verschoben:* `u` nach `n ↦ n + 1`.
+*Level 7.* *Teilfolgen.*
 :::
 
 :::en
-*Level 8.* *Subsequences.*
+*Level 8.* *The sum, the usual way:* with `ε / 2` and `max`.
 :::
 
 :::de
-*Level 8.* *Teilfolgen.*
+*Level 8.* *Die Summe, wie üblich:* mit `ε / 2` und `max`.
 :::
 
 :::en
-*Level 9.* *The sum, the usual way:* with `ε / 2` and `max`.
+*Level 9.* *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
 :::
 
 :::de
-*Level 9.* *Die Summe, wie üblich:* mit `ε / 2` und `max`.
+*Level 9.* *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
 :::
 
 :::en
-*Level 10.* *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
+*Level 10.* *The product.*
 :::
 
 :::de
-*Level 10.* *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
+*Level 10.* *Das Produkt.*
 :::
 
 :::en
-*Level 11.* *The product.*
+*Level 11.* *Boss: a product with a subsequence.*
 :::
 
 :::de
-*Level 11.* *Das Produkt.*
-:::
-
-:::en
-*Level 12.* *Boss: a product with a subsequence.*
-:::
-
-:::de
-*Level 12.* *Boss: ein Produkt mit einer Teilfolge.*
+*Level 11.* *Boss: ein Produkt mit einer Teilfolge.*
 :::
 
 :::en

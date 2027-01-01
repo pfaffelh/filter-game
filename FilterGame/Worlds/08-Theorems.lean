@@ -149,7 +149,7 @@ exact tendsto_const_nhds
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n - v n) atTop (𝓝 (a - b))") (lemma := "Tendsto.sub") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, Tendsto.add, Tendsto.neg, Tendsto.add_const, tendsto_neg, tendsto_order, neg_lt_zero, apply, exact, simp")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n - v n) atTop (𝓝 (a - b))") (lemma := "Tendsto.sub") (new := "sub_eq_add_neg, simp") (uses := "sub_eq_add_neg, Tendsto.add, Tendsto.neg, Tendsto.add_const, tendsto_neg, tendsto_order, neg_lt_zero, apply, exact, simp")
 :::en
 *The difference.* `simp [sub_eq_add_neg]` rewrites with `sub_eq_add_neg` also under `fun n =>`.
 :::

@@ -128,40 +128,7 @@ exact hε
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) : (∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) ↔ Tendsto u atTop (𝓝 a)") (new := "Real.dist_eq, simp") (uses := "Metric.tendsto_atTop, Real.dist_eq, tendsto_const_nhds, dist_self, Metric.mem_nhds_iff, Metric.mem_ball, constructor, exact, intro, rfl, rw, simp")
-:::en
-*The definition with `ε` and `N`,* with `|u n - a|` in place of `dist (u n) a`.
-:::
-
-:::de
-*Die Definition mit `ε` und `N`,* mit `|u n - a|` statt `dist (u n) a`.
-:::
-
-:::solution
-```
-rw [Metric.tendsto_atTop]
-simp [Real.dist_eq]
-```
-:::
-:::solution
-```
-rw [Metric.tendsto_atTop]
-rfl
-```
-:::
-:::solution
-```
-rw [Metric.tendsto_atTop]
-constructor
-intro h ε hε
-exact h ε hε
-intro h ε hε
-exact h ε hε
-```
-:::
-::::
-
-::::leanonly (proof := "(u v : ℕ → ℝ) (a : ℝ) (h : ∃ N, ∀ n ≥ N, u n = v n) (hu : Tendsto u atTop (𝓝 a)) : Tendsto v atTop (𝓝 a)") (new := "") (uses := "Metric.tendsto_atTop, le_trans, le_max_left, le_max_right, tendsto_const_nhds, Real.dist_eq, dist_self, Metric.mem_nhds_iff, exact, have, intro, obtain, rw, use")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a : ℝ) (h : ∃ N, ∀ n ≥ N, u n = v n) (hu : Tendsto u atTop (𝓝 a)) : Tendsto v atTop (𝓝 a)") (new := "") (uses := "Metric.tendsto_atTop, le_trans, le_max_left, le_max_right, tendsto_const_nhds, dist_self, Metric.mem_nhds_iff, Metric.mem_ball, exact, have, intro, obtain, rw, use")
 :::en
 *Equal from some N on: the usual way.*
 :::
