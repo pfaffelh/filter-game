@@ -441,11 +441,11 @@ nicht.
 :::
 
 :::en
-*Level 12.* *Boss: the filter of large numbers.* Mathlib calls it `atTop`.
+*Level 12.* *Boss: the filter of large numbers.*
 :::
 
 :::de
-*Level 12.* *Boss: der Filter der großen Zahlen.* Mathlib nennt ihn `atTop`.
+*Level 12.* *Boss: der Filter der großen Zahlen.*
 :::
 
 :::en

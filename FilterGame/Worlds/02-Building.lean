@@ -437,11 +437,11 @@ exact le_trans (le_max_right a c) hb
 
 ::::leanonly (proof := ": Filter ℕ") (new := "") (uses := "univ_mem_atTopSets, atTopSets_of_superset, inter_mem_atTopSets, le_max_left, le_max_right, le_trans, mem_atTopSets, constructor, exact")
 :::en
-*Boss: the filter of large numbers.* Mathlib calls it `atTop`.
+*Boss: the filter of large numbers.*
 :::
 
 :::de
-*Boss: der Filter der großen Zahlen.* Mathlib nennt ihn `atTop`.
+*Boss: der Filter der großen Zahlen.*
 :::
 
 :::solution
