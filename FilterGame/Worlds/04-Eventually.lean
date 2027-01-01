@@ -193,11 +193,11 @@ exact hQ
 
 ::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "") (uses := "Eventually.mono, Eventually.and, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, intro, obtain")
 :::en
-*Three statements* (Mathematics in Lean).
+*Three statements.*
 :::
 
 :::de
-*Drei Aussagen* (Mathematics in Lean).
+*Drei Aussagen.*
 :::
 
 :::solution

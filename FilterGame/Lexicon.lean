@@ -644,11 +644,11 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 :::
 
 :::en
-*Level 6.* *Three statements* (Mathematics in Lean).
+*Level 6.* *Three statements.*
 :::
 
 :::de
-*Level 6.* *Drei Aussagen* (Mathematics in Lean).
+*Level 6.* *Drei Aussagen.*
 :::
 
 :::en
