@@ -100,8 +100,10 @@ obtain ⟨N, hN⟩ := h
 obtain ⟨M, hM⟩ := hu ε hε
 use max N M
 intro n hn
-rw [← hN n (le_trans (le_max_left N M) hn)]
-exact hM n (le_trans (le_max_right N M) hn)
+have h1 := le_trans (le_max_left N M) hn
+have h2 := le_trans (le_max_right N M) hn
+rw [← hN n h1]
+exact hM n h2
 ```
 :::
 :::solution
@@ -112,14 +114,16 @@ obtain ⟨N, hN⟩ := h
 obtain ⟨M, hM⟩ := hu ε hε
 use max N M
 intro n hn
-have h1 := hM n (le_trans (le_max_right N M) hn)
-rw [hN n (le_trans (le_max_left N M) hn)] at h1
-exact h1
+have h1 := le_trans (le_max_left N M) hn
+have h2 := le_trans (le_max_right N M) hn
+have h3 := hM n h2
+rw [hN n h1] at h3
+exact h3
 ```
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {u v : α → β} (h : ∀ᶠ n in F, u n = v n) (hu : Tendsto u F G) : Tendsto v F G") (lemma := "Tendsto.congr'") (new := "") (uses := "tendsto_def, mem_preimage, Eventually.mono, Eventually.and, tendsto_const_nhds, preimage_comp, preimage_id, preimage_univ, apply, exact, filter_upwards, intro, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G : Filter β} {u v : α → β} (h : ∀ᶠ n in F, u n = v n) (hu : Tendsto u F G) : Tendsto v F G") (lemma := "Tendsto.congr'") (new := "") (uses := "tendsto_def, mem_preimage, Eventually.and, Eventually.mono, tendsto_const_nhds, preimage_comp, preimage_id, preimage_univ, apply, exact, filter_upwards, have, intro, rw")
 :::en
 *The same with filters,* for all filters.
 :::
@@ -150,7 +154,9 @@ exact hn
 ```
 rw [tendsto_def] at *
 intro S hS
-apply Eventually.mono (Eventually.and (hu S hS) h)
+have h1 := hu S hS
+have h2 := Eventually.and h1 h
+apply Eventually.mono h2
 intro n hn
 rw [← hn.2]
 exact hn.1
@@ -258,8 +264,10 @@ obtain ⟨N₁, h₁⟩ := hu (ε / 2) (half_pos hε)
 obtain ⟨N₂, h₂⟩ := hv (ε / 2) (half_pos hε)
 use max N₁ N₂
 intro n hn
-have a1 := h₁ n (le_trans (le_max_left N₁ N₂) hn)
-have a2 := h₂ n (le_trans (le_max_right N₁ N₂) hn)
+have m1 := le_trans (le_max_left N₁ N₂) hn
+have m2 := le_trans (le_max_right N₁ N₂) hn
+have a1 := h₁ n m1
+have a2 := h₂ n m2
 rw [abs_lt] at a1 a2 ⊢
 obtain ⟨a1l, a1r⟩ := a1
 obtain ⟨a2l, a2r⟩ := a2
@@ -275,8 +283,10 @@ obtain ⟨N₁, h₁⟩ := hu (ε / 2) (half_pos hε)
 obtain ⟨N₂, h₂⟩ := hv (ε / 2) (half_pos hε)
 use max N₁ N₂
 intro n hn
-have a1 := h₁ n (le_trans (le_max_left N₁ N₂) hn)
-have a2 := h₂ n (le_trans (le_max_right N₁ N₂) hn)
+have m1 := le_trans (le_max_left N₁ N₂) hn
+have m2 := le_trans (le_max_right N₁ N₂) hn
+have a1 := h₁ n m1
+have a2 := h₂ n m2
 rw [abs_lt] at a1 a2
 rw [abs_lt]
 obtain ⟨a1l, a1r⟩ := a1
@@ -293,8 +303,10 @@ obtain ⟨N₁, h₁⟩ := hu (ε / 2) (half_pos hε)
 obtain ⟨N₂, h₂⟩ := hv (ε / 2) (half_pos hε)
 use max N₁ N₂
 intro n hn
-have a1 := h₁ n (le_trans (le_max_left N₁ N₂) hn)
-have a2 := h₂ n (le_trans (le_max_right N₁ N₂) hn)
+have m1 := le_trans (le_max_left N₁ N₂) hn
+have m2 := le_trans (le_max_right N₁ N₂) hn
+have a1 := h₁ n m1
+have a2 := h₂ n m2
 rw [abs_lt] at a1 a2 ⊢
 constructor
 linarith
@@ -372,11 +384,6 @@ exact h3
 ```
 have h1 := Tendsto.comp hu (StrictMono.tendsto_atTop hφ)
 exact Tendsto.mul h1 hv
-```
-:::
-:::solution
-```
-exact Tendsto.mul (Tendsto.comp hu (StrictMono.tendsto_atTop hφ)) hv
 ```
 :::
 ::::

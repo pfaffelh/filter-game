@@ -85,7 +85,7 @@ exact hS
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {F : Filter α} {S : Set α} : F ≤ 𝓟 S ↔ S ∈ F") (lemma := "le_principal_iff") (new := "mem_principal") (uses := "le_def, mem_principal, Subset.refl, mem_of_superset, Subset.trans, univ_mem, inter_mem, le_refl, inter_mem_iff, univ_mem', Subset.antisymm, apply, constructor, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {F : Filter α} {S : Set α} : F ≤ 𝓟 S ↔ S ∈ F") (lemma := "le_principal_iff") (new := "mem_principal") (uses := "le_def, mem_principal, Subset.refl, mem_of_superset, Subset.trans, univ_mem, inter_mem, le_refl, inter_mem_iff, univ_mem', Subset.antisymm, apply, constructor, exact, have, intro, rw")
 :::en
 *Inside a set.*
 :::
@@ -99,7 +99,8 @@ exact hS
 constructor
 intro h
 rw [le_def] at h
-exact h S (mem_principal.mpr (Subset.refl S))
+have hS := mem_principal.mpr (Subset.refl S)
+exact h S hS
 intro h
 rw [le_def]
 intro T hT
@@ -125,7 +126,8 @@ exact mem_of_superset h hT
 ```
 constructor
 intro h
-exact h (mem_principal.mpr (Subset.refl S))
+have hS := mem_principal.mpr (Subset.refl S)
+exact h hS
 intro h T hT
 exact mem_of_superset h (mem_principal.mp hT)
 ```
@@ -154,7 +156,7 @@ rw [mem_principal]
 :::
 ::::
 
-::::leanonly (proof := "{a n : ℕ} {s : Set ℕ} (ha : ∀ b ≥ a, b ∈ s) (hn : n ∉ s) : n < a") (new := "by_cases, absurd, lt_of_not_ge, le_of_not_gt") (uses := "absurd, lt_of_not_ge, le_of_not_gt, principal_mono, le_principal_iff, mem_principal, le_def, apply, by_cases, exact, intro")
+::::leanonly (proof := "{a n : ℕ} {s : Set ℕ} (ha : ∀ b ≥ a, b ∈ s) (hn : n ∉ s) : n < a") (new := "by_cases, absurd, lt_of_not_ge, le_of_not_gt") (uses := "absurd, lt_of_not_ge, le_of_not_gt, principal_mono, le_principal_iff, mem_principal, le_def, apply, by_cases, exact, have, intro")
 :::en
 *Below the start.* From `a` on everything is in `s`, and `n` is not: so `n` lies below `a`.
 :::
@@ -189,7 +191,8 @@ exact ha n h
 ```
 by_cases h : n < a
 exact h
-exact absurd (ha n (le_of_not_gt h)) hn
+have h2 := le_of_not_gt h
+exact absurd (ha n h2) hn
 ```
 :::
 ::::

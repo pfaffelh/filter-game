@@ -35,7 +35,7 @@ frequently_atTop : (∃ᶠ n in atTop, P n) ↔ ∀ a, ∃ b ≥ a, P b
 ```
 ::::
 
-::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "le_trans, le_max_left, le_max_right, apply, constructor, exact, intro, obtain, use, -inter_mem_atTopSets, -atTopSets_of_superset, -mem_atTopSets, -univ_mem_atTopSets")
+::::leanonly (proof := "(P Q : ℕ → Prop) (hP : ∃ N, ∀ n ≥ N, P n) (hQ : ∃ N, ∀ n ≥ N, Q n) : ∃ N, ∀ n ≥ N, P n ∧ Q n") (new := "") (uses := "le_trans, le_max_left, le_max_right, apply, constructor, exact, have, intro, obtain, use, -inter_mem_atTopSets, -atTopSets_of_superset, -mem_atTopSets, -univ_mem_atTopSets")
 :::en
 *The usual way.* From `a` on `P`, from `c` on `Q`: from `max a c` on both.
 :::
@@ -50,9 +50,11 @@ obtain ⟨a, ha⟩ := hP
 obtain ⟨c, hc⟩ := hQ
 use max a c
 intro n hn
+have h1 := le_trans (le_max_left a c) hn
+have h2 := le_trans (le_max_right a c) hn
 constructor
-exact ha n (le_trans (le_max_left a c) hn)
-exact hc n (le_trans (le_max_right a c) hn)
+exact ha n h1
+exact hc n h2
 ```
 :::
 :::solution
@@ -61,7 +63,9 @@ obtain ⟨a, ha⟩ := hP
 obtain ⟨c, hc⟩ := hQ
 use max a c
 intro n hn
-exact ⟨ha n (le_trans (le_max_left a c) hn), hc n (le_trans (le_max_right a c) hn)⟩
+have h1 := le_trans (le_max_left a c) hn
+have h2 := le_trans (le_max_right a c) hn
+exact ⟨ha n h1, hc n h2⟩
 ```
 :::
 :::solution

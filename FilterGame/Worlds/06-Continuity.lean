@@ -220,7 +220,7 @@ exact tendsto_id
 :::
 ::::
 
-::::leanonly (proof := "(f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (g ∘ f)") (lemma := "Continuous.comp") (new := "") (uses := "continuous_iff_continuousAt, ContinuousAt.comp, ContinuousAt, Tendsto.comp, continuous_id, continuousAt_iff_eps_delta, continuousAt_id, tendsto_id, apply, exact, intro, rw")
+::::leanonly (proof := "(f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (g ∘ f)") (lemma := "Continuous.comp") (new := "") (uses := "continuous_iff_continuousAt, ContinuousAt.comp, ContinuousAt, Tendsto.comp, continuous_id, continuousAt_iff_eps_delta, continuousAt_id, tendsto_id, apply, exact, have, intro, rw")
 :::en
 *Boss: continuous maps compose.*
 :::
@@ -233,7 +233,9 @@ exact tendsto_id
 ```
 rw [continuous_iff_continuousAt] at *
 intro x
-exact ContinuousAt.comp (hg (f x)) (hf x)
+have h1 := hg (f x)
+have h2 := hf x
+exact ContinuousAt.comp h1 h2
 ```
 :::
 :::solution
@@ -250,7 +252,9 @@ exact hf x
 rw [continuous_iff_continuousAt] at *
 intro x
 rw [ContinuousAt]
-exact Tendsto.comp (hg (f x)) (hf x)
+have h1 := hg (f x)
+have h2 := hf x
+exact Tendsto.comp h1 h2
 ```
 :::
 ::::
