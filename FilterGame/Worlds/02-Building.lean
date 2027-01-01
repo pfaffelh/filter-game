@@ -149,13 +149,14 @@ Mathlib calls this one `𝓟 X`.
 
 ::::hint (anchor := "after:constructor")
 :::en
-`constructor` leaves one goal for each of the three proofs. The sets of the filter are still open,
-written `?sets`: your first `exact` fixes them too.
+`constructor` leaves four goals: the three proofs, then the sets of the filter. In the proofs these
+sets are still open, written `?sets`: your first `exact` fixes them too, and the fourth goal is gone.
 :::
 
 :::de
-`constructor` lässt für jeden der drei Beweise ein Ziel. Die Mengen des Filters sind noch offen,
-geschrieben `?sets`: Dein erstes `exact` legt sie mit fest.
+`constructor` lässt vier Ziele: die drei Beweise, dann die Mengen des Filters. In den Beweisen sind
+diese Mengen noch offen, geschrieben `?sets`: Dein erstes `exact` legt sie mit fest, und das vierte
+Ziel ist weg.
 :::
 ::::
 
