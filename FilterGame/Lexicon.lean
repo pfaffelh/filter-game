@@ -868,21 +868,20 @@ Tendsto f F G = (map f F ≤ G)
 :::en
 `𝓝 x` is the filter of neighbourhoods of `x : ℝ`: the sets that contain an interval around `x`.
 Mathlib defines continuity with filters: `f` is continuous at `x` when it maps `𝓝 x` into `𝓝 (f x)`.
-First the composition the usual way, with `ε` and `δ`; then with filters. In Lean (`dist y x = |y - x|`):
+First the composition the usual way, with `ε` and `δ`; then with filters; then you show that both say the same. In Lean (`dist y x = |y - x|`):
 :::
 
 :::de
 `𝓝 x` ist der Filter der Umgebungen von `x : ℝ`: die Mengen, die ein Intervall um `x` enthalten.
 Mathlib definiert Stetigkeit mit Filtern: `f` ist stetig in `x`, wenn es `𝓝 x` in `𝓝 (f x)` abbildet.
-Zuerst die Verkettung wie üblich, mit `ε` und `δ`; dann mit Filtern. In Lean (`dist y x = |y - x|`):
+Zuerst die Verkettung wie üblich, mit `ε` und `δ`; dann mit Filtern; dann zeigst du, dass beides dasselbe sagt. In Lean (`dist y x = |y - x|`):
 :::
 
 ```
--- rw [ContinuousAt] unfolds it
 ContinuousAt f x = Tendsto f (𝓝 x) (𝓝 (f x))
-continuousAt_iff_eps_delta :
-  ContinuousAt f x ↔
-    ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → dist (f y) (f x) < ε
+-- in ℝ (given): the neighbourhoods are the sets with a ball
+Metric.mem_nhds_iff : s ∈ 𝓝 x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
+Metric.mem_ball     : y ∈ Metric.ball x ε ↔ dist y x < ε
 continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 ```
 
@@ -895,51 +894,75 @@ continuous_iff_continuousAt : Continuous f ↔ ∀ x, ContinuousAt f x
 :::
 
 :::en
-*Level 2.* *Continuity with filters.* `rw [ContinuousAt]` unfolds the definition.
+*Level 2.* *Continuity with filters.* `ContinuousAt f x` is `Tendsto f (𝓝 x) (𝓝 (f x))`.
 :::
 
 :::de
-*Level 2.* *Stetigkeit mit Filtern.* `rw [ContinuousAt]` entfaltet die Definition.
+*Level 2.* *Stetigkeit mit Filtern.* `ContinuousAt f x` ist `Tendsto f (𝓝 x) (𝓝 (f x))`.
 :::
 
 :::en
-*Level 3.* *The composition, with filters.*
+*Level 3.* *The identity.*
 :::
 
 :::de
-*Level 3.* *Die Verkettung, mit Filtern.*
+*Level 3.* *Die Identität.*
 :::
 
 :::en
-*Level 4.* *The first level once more.*
+*Level 4.* *The composition, with filters.*
 :::
 
 :::de
-*Level 4.* *Das erste Level noch einmal.*
+*Level 4.* *Die Verkettung, mit Filtern.*
 :::
 
 :::en
-*Level 5.* *Three maps.* With `ε` and `δ`: three of them.
+*Level 5.* *A ball is a neighbourhood.* In `ℝ` the neighbourhoods of `x` are the sets that contain a ball around `x`.
 :::
 
 :::de
-*Level 5.* *Drei Abbildungen.* Mit `ε` und `δ`: drei davon.
+*Level 5.* *Eine Kugel ist eine Umgebung.* In `ℝ` sind die Umgebungen von `x` die Mengen, die eine Kugel um `x` enthalten.
 :::
 
 :::en
-*Level 6.* *The identity, continuous everywhere.*
+*Level 6.* *ε and δ, from the filters.*
 :::
 
 :::de
-*Level 6.* *Die Identität, überall stetig.*
+*Level 6.* *ε und δ, aus den Filtern.*
 :::
 
 :::en
-*Level 7.* *Boss: continuous maps compose.*
+*Level 7.* *The first level once more.*
 :::
 
 :::de
-*Level 7.* *Boss: Verkettung stetiger Abbildungen.*
+*Level 7.* *Das erste Level noch einmal.*
+:::
+
+:::en
+*Level 8.* *Three maps.* With `ε` and `δ`: three of them.
+:::
+
+:::de
+*Level 8.* *Drei Abbildungen.* Mit `ε` und `δ`: drei davon.
+:::
+
+:::en
+*Level 9.* *The identity, continuous everywhere.*
+:::
+
+:::de
+*Level 9.* *Die Identität, überall stetig.*
+:::
+
+:::en
+*Level 10.* *Boss: continuous maps compose.*
+:::
+
+:::de
+*Level 10.* *Boss: Verkettung stetiger Abbildungen.*
 :::
 
 :::en
