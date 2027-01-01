@@ -191,7 +191,7 @@ exact hQ
 :::
 ::::
 
-::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "") (uses := "Eventually.mono, Eventually.and, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, intro, obtain")
+::::leanonly (proof := "(P Q R : ℕ → Prop) (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n) (hR : ∀ᶠ n in atTop, P n ∧ Q n → R n) : ∀ᶠ n in atTop, R n") (new := "have") (uses := "Eventually.mono, Eventually.and, eventually_iff, inter_mem_iff, univ_mem', univ_mem, apply, exact, have, intro, obtain")
 :::en
 *Three statements.*
 :::
@@ -219,6 +219,24 @@ exact h.2 h.1
 apply Eventually.mono (Eventually.and (Eventually.and hP hQ) hR)
 intro n h
 obtain ⟨hpq, hr⟩ := h
+exact hr hpq
+```
+:::
+:::solution
+```
+have h := Eventually.and (Eventually.and hP hQ) hR
+apply Eventually.mono h
+intro n hn
+exact hn.2 hn.1
+```
+:::
+:::solution
+```
+have hPQ := Eventually.and hP hQ
+have h := Eventually.and hPQ hR
+apply Eventually.mono h
+intro n hn
+obtain ⟨hpq, hr⟩ := hn
 exact hr hpq
 ```
 :::
@@ -270,7 +288,7 @@ exact eventually_atTop.mpr h
 :::
 ::::
 
-::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega, have") (uses := "mem_atTop_sets, mem_ofPred_eq, eventually_iff, eventually_atTop, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
+::::leanonly (proof := ": {n : ℕ | n % 2 = 0} ∉ (atTop : Filter ℕ)") (lemma := "evens_notMem_atTop") (new := "omega") (uses := "mem_atTop_sets, mem_ofPred_eq, eventually_iff, eventually_atTop, mem_cofinite, inter_mem_iff, Eventually.and, Eventually.mono, finite_Iio, have, intro, obtain, omega, rw")
 :::en
 *Not eventually even.* `s ∉ F` is `¬ (s ∈ F)`: `intro h` takes `h : s ∈ F` and leaves `False`.
 :::
