@@ -72,7 +72,7 @@ for w in order:
                     while body[k] != '```': sol.append(body[k]); k += 1
             levels.append(dict(world=w, line=i, kind=kind, group=group, new=names(attr(h, 'new') or ''),
                                lemma=names(attr(h, 'lemma') or ''), sol='\n'.join(sol), has_sol=':::solution' in body,
-                               old=names(attr(h, 'uses') or ''), hand=(attr(h, 'uses') or '').startswith('!')))
+                               proof=attr(h, 'proof') or '', old=names(attr(h, 'uses') or ''), hand=(attr(h, 'uses') or '').startswith('!')))
             i = end
         i += 1
 
@@ -82,6 +82,9 @@ changed = {}
 stats = []
 prev_shown = {}  # world → what the level before showed
 recent_lemmas = {}  # world → the lemmas of the levels before, latest last
+# (the sets of sets made by hand, mapˢ F m: once the level that builds their filter is done, no extra of theirs any more;
+# mapSets_of_superset stood in Map 5 and 6, the user 2027-01-01)
+retired = set()
 for n, L in enumerate(levels):
     w = L['world']
     # what was earned before this level (with the place where it came: later is more recent), and what is new here
@@ -111,7 +114,7 @@ for n, L in enumerate(levels):
         taken = [x[1:] for x in L['old'] if x.startswith('-') and x != '-']
         hand = [x[1:] for x in L['old'] if x.startswith('+')]
         fams = {family(t) for t in shown} - {None}
-        cand = [t for t in earned if t in theorems and t not in shown and t not in taken and t not in hand and t not in NOT_EXTRA.get(w, set())]
+        cand = [t for t in earned if t in theorems and t not in shown and t not in taken and t not in hand and t not in NOT_EXTRA.get(w, set()) and not any(r in t for r in retired)]
         before = prev_shown.get(w, set())
         lemmas2 = recent_lemmas.get(w, [])[-2:]
         lemmas2 = [x for l in lemmas2 for x in l]
@@ -124,6 +127,7 @@ for n, L in enumerate(levels):
             else: return None
             return (r, -earned[t])
         extra = sorted((t for t in cand if rank(t) is not None), key=rank)[:EXTRA]
+        if re.search(r':\s*Filter\s+\S+\s*$', L['proof']): retired |= set(re.findall(r'[a-z][A-Za-z]*Sets(?![A-Za-z])', text))
         shown += extra
         tacs = [t for t in sorted(tactics) if (t in text if t == '<;>' else re.search(r"(?<![\w.'])" + re.escape(t) + r"(?![\w.'])", text))]
         out = shown + tacs + ['-' + x for x in taken] + ['+' + x for x in hand]

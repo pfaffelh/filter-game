@@ -162,7 +162,7 @@ exact inter_mem_mapSets
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (F : Filter α) : map id F = F") (lemma := "map_id") (new := "mem_map, preimage_id") (uses := "mem_map, preimage_id, preimage_univ, inter_mem_mapSets, mapSets_of_superset, preimage_inter, exact, ext, rw")
+::::leanonly (proof := "{α : Type} (F : Filter α) : map id F = F") (lemma := "map_id") (new := "mem_map, preimage_id") (uses := "mem_map, preimage_id, preimage_univ, preimage_inter, mem_preimage, preimage_mono, exact, ext, rw")
 :::en
 *The image under id.* Mathlib's `map f F` is the filter of the last level. Filters with the same sets are equal: `ext S`.
 :::
@@ -185,7 +185,7 @@ exact mem_map
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F G : Filter α} {f : α → β} (h : F ≤ G) : map f F ≤ map f G") (lemma := "map_mono") (new := "") (uses := "le_def, mem_map, map_id, inter_mem_mapSets, preimage_id, mapSets_of_superset, apply, exact, intro, rw")
+::::leanonly (proof := "{α β : Type} {F G : Filter α} {f : α → β} (h : F ≤ G) : map f F ≤ map f G") (lemma := "map_mono") (new := "") (uses := "le_def, mem_map, map_id, preimage_id, preimage_univ, preimage_inter, apply, exact, intro, rw")
 :::en
 *Monotone.*
 :::
@@ -220,7 +220,7 @@ exact h (f ⁻¹' S) hS
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} (F : Filter α) (f : α → β) (g : β → γ) : map g (map f F) = map (g ∘ f) F") (lemma := "map_map") (new := "preimage_comp, rfl") (uses := "mem_map, preimage_comp, preimage_id, map_mono, map_id, preimage_univ, ext, rfl, rw")
+::::leanonly (proof := "{α β γ : Type} (F : Filter α) (f : α → β) (g : β → γ) : map g (map f F) = map (g ∘ f) F") (lemma := "map_map") (new := "preimage_comp, rfl") (uses := "mem_map, preimage_comp, preimage_id, preimage_univ, preimage_inter, map_mono, ext, rfl, rw")
 :::en
 *Twice.*
 :::
@@ -349,7 +349,7 @@ omega
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "Tendsto, le_trans, tendsto_def, le_def, tendsto_add_atTop_nat, tendsto_id, inter_mem_atTopSets, le_max_left, apply, exact, intro, rw")
+::::leanonly (proof := "{α β : Type} {F : Filter α} {G H : Filter β} {f : α → β} (h : Tendsto f F G) (hG : G ≤ H) : Tendsto f F H") (lemma := "Tendsto.mono_right") (new := "") (uses := "Tendsto, le_trans, tendsto_def, le_def, tendsto_add_atTop_nat, tendsto_id, le_max_left, le_max_right, apply, exact, intro, rw")
 :::en
 *A larger target.*
 :::
@@ -381,7 +381,7 @@ exact hG
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "Tendsto, map_map, le_trans, map_mono, tendsto_def, inter_mem_atTopSets, le_max_left, Tendsto.mono_right, tendsto_add_atTop_nat, apply, exact, intro, rw")
+::::leanonly (proof := "{α β γ : Type} {F : Filter α} {G : Filter β} {H : Filter γ} {f : α → β} {g : β → γ} (hg : Tendsto g G H) (hf : Tendsto f F G) : Tendsto (g ∘ f) F H") (lemma := "Tendsto.comp") (new := "") (uses := "Tendsto, map_map, le_trans, map_mono, tendsto_def, le_max_left, le_max_right, Tendsto.mono_right, tendsto_add_atTop_nat, apply, exact, intro, rw")
 :::en
 *Boss: limits compose* (Formalising Mathematics, lecture 11).
 :::

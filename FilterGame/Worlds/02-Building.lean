@@ -184,7 +184,7 @@ exact inter_mem_principalSets
 :::
 :::::
 
-:::::leanonly (proof := "{α : Type} : (univ : Set α) ∈ cofiniteˢ α") (lemma := "univ_mem_cofiniteSets") (new := "mem_cofiniteSets, compl_univ, finite_empty") (uses := "mem_cofiniteSets, compl_univ, finite_empty, inter_mem_principalSets, principalSets_of_superset, mem_principalSets, principalSets, exact, rw")
+:::::leanonly (proof := "{α : Type} : (univ : Set α) ∈ cofiniteˢ α") (lemma := "univ_mem_cofiniteSets") (new := "mem_cofiniteSets, compl_univ, finite_empty") (uses := "mem_cofiniteSets, compl_univ, finite_empty, Subset.antisymm, subset_univ, subset_inter, exact, rw")
 :::en
 *Cofinite: everything.* `cofiniteˢ α` too is a set of sets, not yet a filter: here comes the first of
 its three properties. `Sᶜ` is the complement of `S`.
@@ -217,7 +217,7 @@ exact finite_empty
 :::
 :::::
 
-::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hUV : U ⊆ V) : V ∈ cofiniteˢ α") (lemma := "cofiniteSets_of_superset") (new := "Finite.subset, compl_subset_compl") (uses := "mem_cofiniteSets, Finite.subset, compl_subset_compl, compl_univ, finite_empty, univ_mem_cofiniteSets, inter_mem_principalSets, apply, exact, rw")
+::::leanonly (proof := "{α : Type} {U V : Set α} (hU : U ∈ cofiniteˢ α) (hUV : U ⊆ V) : V ∈ cofiniteˢ α") (lemma := "cofiniteSets_of_superset") (new := "Finite.subset, compl_subset_compl") (uses := "mem_cofiniteSets, Finite.subset, compl_subset_compl, compl_univ, finite_empty, univ_mem_cofiniteSets, Subset.antisymm, apply, exact, rw")
 :::en
 *Cofinite: larger sets.*
 :::
@@ -300,7 +300,7 @@ exact inter_mem_cofiniteSets
 :::
 ::::
 
-:::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, inter_mem_cofiniteSets, cofiniteSets_of_superset, compl_inter, Finite.union, exact, intro, rw, use")
+:::::leanonly (proof := ": univ ∈ atTopˢ") (lemma := "univ_mem_atTopSets") (new := "mem_atTopSets, use") (uses := "mem_atTopSets, mem_univ, trivial, compl_inter, Finite.union, Finite.subset, compl_subset_compl, exact, intro, rw, use")
 :::en
 *Large numbers: everything.* `atTopˢ` too is a set of sets, not yet a filter: here comes the first of
 its three properties. So the rules of a filter, as `univ_mem`, do not hold for it yet.
@@ -349,7 +349,7 @@ exact mem_univ b
 :::
 :::::
 
-::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hUV : U ⊆ V) : V ∈ atTopˢ") (lemma := "atTopSets_of_superset") (new := "") (uses := "mem_atTopSets, univ_mem_atTopSets, inter_mem_cofiniteSets, compl_inter, Finite.union, apply, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{U V : Set ℕ} (hU : U ∈ atTopˢ) (hUV : U ⊆ V) : V ∈ atTopˢ") (lemma := "atTopSets_of_superset") (new := "") (uses := "mem_atTopSets, univ_mem_atTopSets, compl_inter, Finite.union, Finite.subset, apply, exact, intro, obtain, rw, use")
 :::en
 *Large numbers: larger sets.*
 :::
