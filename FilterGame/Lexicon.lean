@@ -1045,6 +1045,14 @@ Metric.tendsto_atTop :
 :::
 
 :::en
+- Lean does not see the `∘` in `fun n => u n + v n` and guesses the inner map. Undo, and build the composition first with `have`.
+:::
+
+:::de
+- Lean sieht das `∘` in `fun n => u n + v n` nicht und rät die innere Abbildung. Nimm die Zeile zurück und baue die Verkettung zuerst mit `have`.
+:::
+
+:::en
 *Level 11.* *The product.*
 :::
 

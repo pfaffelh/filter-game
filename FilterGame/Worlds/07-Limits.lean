@@ -391,7 +391,7 @@ linarith
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, StrictMono.tendsto_atTop, Tendsto.congr', abs_lt, half_pos, exact, have")
+:::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, StrictMono.tendsto_atTop, Tendsto.congr', abs_lt, half_pos, exact, have")
 :::en
 *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
 :::
@@ -400,6 +400,16 @@ linarith
 *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
 :::
 
+::::hint (anchor := "after:apply")
+:::en
+Lean does not see the `∘` in `fun n => u n + v n` and guesses the inner map. Undo, and build the composition first with `have`.
+:::
+
+:::de
+Lean sieht das `∘` in `fun n => u n + v n` nicht und rät die innere Abbildung. Nimm die Zeile zurück und baue die Verkettung zuerst mit `have`.
+:::
+::::
+
 :::solution
 ```
 have h1 := Tendsto.prodMk_nhds hu hv
@@ -407,14 +417,7 @@ have h2 := Tendsto.comp tendsto_add h1
 exact h2
 ```
 :::
-:::solution
-```
-have h := Tendsto.comp tendsto_add (Tendsto.prodMk_nhds hu hv)
-exact h
-```
-:::
-::::
-
+:::::
 ::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n * v n) atTop (𝓝 (a * b))") (lemma := "Tendsto.mul") (new := "tendsto_mul") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_mul, Tendsto.add, StrictMono.tendsto_atTop, tendsto_add, abs_lt, exact, have")
 :::en
 *The product.*
