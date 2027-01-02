@@ -391,7 +391,7 @@ linarith
 :::
 ::::
 
-:::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, StrictMono.tendsto_atTop, Tendsto.congr', abs_lt, half_pos, exact, have")
+:::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, tendsto_def, StrictMono.tendsto_atTop, Tendsto.congr', abs_lt, half_pos, apply, exact, have, intro, rw")
 :::en
 *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
 :::
@@ -415,6 +415,22 @@ Lean sieht das `∘` in `fun n => u n + v n` nicht und rät die innere Abbildung
 have h1 := Tendsto.prodMk_nhds hu hv
 have h2 := Tendsto.comp tendsto_add h1
 exact h2
+```
+:::
+:::solution
+```
+have h1 := Tendsto.prodMk_nhds hu hv
+apply Tendsto.comp tendsto_add h1
+```
+:::
+:::solution
+```
+rw [tendsto_def]
+intro S hS
+have h1 := Tendsto.prodMk_nhds hu hv
+have h2 := Tendsto.comp tendsto_add h1
+rw [tendsto_def] at h2
+exact h2 S hS
 ```
 :::
 :::::
