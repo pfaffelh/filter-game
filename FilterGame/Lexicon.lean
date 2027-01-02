@@ -1013,43 +1013,51 @@ Metric.tendsto_atTop :
 :::
 
 :::en
-*Level 7.* *Subsequences.*
+*Level 7.* *Strictly increasing.* With `tendsto_atTop_atTop` from Map and Limit.
 :::
 
 :::de
-*Level 7.* *Teilfolgen.*
+*Level 7.* *Streng wachsend.* Mit `tendsto_atTop_atTop` aus „Bild und Grenzwert“.
 :::
 
 :::en
-*Level 8.* *The sum, the usual way:* with `ε / 2` and `max`.
+*Level 8.* *Subsequences.*
 :::
 
 :::de
-*Level 8.* *Die Summe, wie üblich:* mit `ε / 2` und `max`.
+*Level 8.* *Teilfolgen.*
 :::
 
 :::en
-*Level 9.* *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
+*Level 9.* *The sum, the usual way:* with `ε / 2` and `max`.
 :::
 
 :::de
-*Level 9.* *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
+*Level 9.* *Die Summe, wie üblich:* mit `ε / 2` und `max`.
 :::
 
 :::en
-*Level 10.* *The product.*
+*Level 10.* *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
 :::
 
 :::de
-*Level 10.* *Das Produkt.*
+*Level 10.* *Die Summe,* ohne `ε/2`: `(u n, v n)` konvergiert gegen `(a, b)`, und `+` ist stetig.
 :::
 
 :::en
-*Level 11.* *Boss: a product with a subsequence.*
+*Level 11.* *The product.*
 :::
 
 :::de
-*Level 11.* *Boss: ein Produkt mit einer Teilfolge.*
+*Level 11.* *Das Produkt.*
+:::
+
+:::en
+*Level 12.* *Boss: a product with a subsequence.*
+:::
+
+:::de
+*Level 12.* *Boss: ein Produkt mit einer Teilfolge.*
 :::
 
 :::en

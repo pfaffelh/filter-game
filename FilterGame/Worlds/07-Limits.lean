@@ -265,7 +265,38 @@ exact tendsto_add_atTop_nat 1
 :::
 ::::
 
-::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "StrictMono.tendsto_atTop") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', tendsto_const_nhds, Metric.tendsto_atTop, tendsto_add_atTop_nat, apply, exact, have")
+::::leanonly (proof := "(φ : ℕ → ℕ) (hφ : StrictMono φ) : Tendsto φ atTop atTop") (lemma := "StrictMono.tendsto_atTop") (new := "StrictMono.le_apply") (uses := "tendsto_atTop_atTop, le_trans, StrictMono.le_apply, Tendsto.congr', tendsto_const_nhds, le_max_left, le_max_right, apply, exact, have, intro, rw, use")
+:::en
+*Strictly increasing.* With `tendsto_atTop_atTop` from Map and Limit.
+:::
+
+:::de
+*Streng wachsend.* Mit `tendsto_atTop_atTop` aus „Bild und Grenzwert“.
+:::
+
+:::solution
+```
+rw [tendsto_atTop_atTop]
+intro b
+use b
+intro a ha
+apply le_trans ha
+exact StrictMono.le_apply hφ
+```
+:::
+:::solution
+```
+rw [tendsto_atTop_atTop]
+intro b
+use b
+intro a ha
+have h : a ≤ φ a := StrictMono.le_apply hφ
+exact le_trans ha h
+```
+:::
+::::
+
+::::leanonly (proof := "(u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hφ : StrictMono φ) : Tendsto (u ∘ φ) atTop (𝓝 a)") (new := "") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.congr', StrictMono.le_apply, tendsto_const_nhds, tendsto_atTop_atTop, apply, exact, have")
 :::en
 *Subsequences.*
 :::
@@ -293,7 +324,7 @@ exact Tendsto.comp hu h
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, Tendsto.congr', tendsto_const_nhds, StrictMono.tendsto_atTop, Metric.tendsto_atTop, constructor, have, intro, linarith, obtain, rw, use")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - a| < ε) (hv : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |v n - b| < ε) : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n + v n - (a + b)| < ε") (new := "abs_lt, half_pos, linarith") (uses := "half_pos, le_trans, le_max_left, le_max_right, abs_lt, StrictMono.tendsto_atTop, Tendsto.congr', StrictMono.le_apply, tendsto_const_nhds, constructor, have, intro, linarith, obtain, rw, use")
 :::en
 *The sum, the usual way:* with `ε / 2` and `max`.
 :::
@@ -360,7 +391,7 @@ linarith
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, Tendsto.congr', tendsto_const_nhds, abs_lt, half_pos, exact, have")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n + v n) atTop (𝓝 (a + b))") (lemma := "Tendsto.add") (new := "Tendsto.prodMk_nhds, tendsto_add") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_add, StrictMono.tendsto_atTop, Tendsto.congr', abs_lt, half_pos, exact, have")
 :::en
 *The sum,* without `ε/2`: `(u n, v n)` converges to `(a, b)`, and `+` is continuous.
 :::
@@ -384,7 +415,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n * v n) atTop (𝓝 (a * b))") (lemma := "Tendsto.mul") (new := "tendsto_mul") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_mul, Tendsto.add, Tendsto.congr', tendsto_add, abs_lt, exact, have")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) : Tendsto (fun n => u n * v n) atTop (𝓝 (a * b))") (lemma := "Tendsto.mul") (new := "tendsto_mul") (uses := "Tendsto.prodMk_nhds, Tendsto.comp, tendsto_mul, Tendsto.add, StrictMono.tendsto_atTop, tendsto_add, abs_lt, exact, have")
 :::en
 *The product.*
 :::
@@ -408,7 +439,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) (hφ : StrictMono φ) : Tendsto (fun n => u (φ n) * v n) atTop (𝓝 (a * b))") (new := "") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.prodMk_nhds, tendsto_mul, Tendsto.mul, Tendsto.add, tendsto_add, abs_lt, Tendsto.congr', exact, have")
+::::leanonly (proof := "(u v : ℕ → ℝ) (a b : ℝ) (φ : ℕ → ℕ) (hu : Tendsto u atTop (𝓝 a)) (hv : Tendsto v atTop (𝓝 b)) (hφ : StrictMono φ) : Tendsto (fun n => u (φ n) * v n) atTop (𝓝 (a * b))") (new := "") (uses := "Tendsto.comp, StrictMono.tendsto_atTop, Tendsto.prodMk_nhds, tendsto_mul, Tendsto.mul, Tendsto.add, tendsto_add, abs_lt, exact, have")
 :::en
 *Boss: a product with a subsequence.*
 :::
